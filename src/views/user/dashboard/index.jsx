@@ -194,47 +194,33 @@ export default function UserDashboard() {
             <div className="h-px flex-1 bg-gradient-to-r from-transparent via-slate-700 to-transparent" />
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {[
-              { label: "My Groups",    value: data.totalGroups ?? 0,    icon: "👥", from: "from-violet-600/60", to: "to-purple-900/60", border: "border-violet-700/40" },
-              { label: "Total Alarms", value: data.totalAlarms ?? 0,    icon: "⏰", from: "from-amber-600/60",  to: "to-orange-900/60", border: "border-amber-700/40"  },
-              { label: "Active",       value: data.activeAlarms ?? 0,   icon: "🚨", from: "from-red-600/60",    to: "to-red-900/60",    border: "border-red-700/40"    },
-              { label: "Completed",    value: data.completedAlarms ?? 0, icon: "✓", from: "from-slate-600/60", to: "to-slate-800/60",  border: "border-slate-600/40"  },
-            ].map((s) => (
-              <div
-                key={s.label}
-                className={`rounded-2xl p-4 bg-gradient-to-br ${s.from} ${s.to} border ${s.border} relative overflow-hidden hover:scale-[1.02] transition-transform`}
-              >
-                <div className="flex justify-between items-start">
-                  <div>
-                    <p className="text-slate-100/60 text-xs">{s.label}</p>
-                    <p className="text-2xl font-black text-slate-100 mt-1">{s.value}</p>
-                  </div>
-                  <span className="text-xl opacity-80">{s.icon}</span>
-                </div>
-              </div>
-            ))}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <StatCard label="My Groups"    value={data.totalGroups ?? 0}     icon="👥" tone="total" />
+            <StatCard label="Total Alarms" value={data.totalAlarms ?? 0}     icon="⏰" tone="gold" />
+            <StatCard label="Active"       value={data.activeAlarms ?? 0}    icon="🚨" tone="danger" />
+            <StatCard label="Completed"    value={data.completedAlarms ?? 0} icon="✅" tone="neutral" />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="rounded-2xl border border-slate-800/80 p-4 sm:p-5" style={{ background: "rgba(255,255,255,0.8)" }}>
-              <h3 className="font-bold text-sm mb-4 text-slate-100">Alarm status</h3>
-              <AlarmStatusPieChart statusChart={data.statusChart} innerRadius={0} outerRadius={65} />
+            <div className="rounded-2xl border border-[#fed7aa] bg-white p-4 sm:p-5 shadow-[0_6px_18px_-14px_rgba(124,45,18,0.35)]">
+              <h3 className="font-bold text-sm mb-4 text-stone-900 flex items-center gap-2"><span className="h-4 w-1 rounded-full bg-[#ea580c]" />Alarm status</h3>
+              <AlarmStatusPieChart statusChart={data.statusChart} innerRadius={48} outerRadius={72} />
             </div>
 
-            <div className="rounded-2xl border border-slate-800/80 p-4 sm:p-5" style={{ background: "rgba(255,255,255,0.8)" }}>
-              <h3 className="font-bold text-sm mb-3 text-slate-100">My groups</h3>
+            <div className="rounded-2xl border border-[#fed7aa] bg-white p-4 sm:p-5 shadow-[0_6px_18px_-14px_rgba(124,45,18,0.35)]">
+              <h3 className="font-bold text-sm mb-3 text-stone-900 flex items-center gap-2"><span className="h-4 w-1 rounded-full bg-[#ea580c]" />My groups</h3>
               <ul className="space-y-1">
                 {(data.groups || []).slice(0, 5).map((g) => (
-                  <li key={g._id} className="text-sm py-2 border-b border-slate-800/80 last:border-0 text-slate-300 hover:text-slate-100 transition-colors">
-                    {g.groupName}
+                  <li key={g._id} className="flex items-center gap-2.5 text-sm py-2.5 border-b border-[#f3e4d2] last:border-0 text-stone-700 hover:text-[#9a3412] transition-colors">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#fff1e2] text-[13px]">👥</span>
+                    <span className="font-medium truncate">{g.groupName}</span>
                   </li>
                 ))}
                 {(!data.groups || data.groups.length === 0) && (
                   <li className="text-sm text-slate-500 py-3 text-center">No groups assigned.</li>
                 )}
               </ul>
-              <Link to="/user/groups" className="text-xs text-cyan-400 mt-3 inline-block hover:text-cyan-300 transition-colors">
+              <Link to="/user/groups" className="text-xs font-semibold text-[#c2410c] mt-3 inline-block hover:text-[#9a3412] transition-colors">
                 View all groups →
               </Link>
             </div>

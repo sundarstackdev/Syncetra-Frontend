@@ -14,14 +14,14 @@ function ChartTooltip({ active, payload, isPlaceholder }) {
       className="rounded-xl px-3 py-2 text-sm shadow-lg"
       style={{
         background: "rgba(255,255,255, 0.96)",
-        border: "1px solid rgba(120,113,108, 0.35)",
-        boxShadow: "0 8px 24px rgba(0,0,0,0.45)",
+        border: "1px solid #f1d9bf",
+        boxShadow: "0 8px 24px -8px rgba(124,45,18,0.25)",
       }}
     >
       <p className="text-slate-300 font-medium flex items-center gap-2">
         <span
           className="w-2.5 h-2.5 rounded-full shrink-0"
-          style={{ background: color, boxShadow: `0 0 8px ${color}` }}
+          style={{ background: color }}
         />
         {isPlaceholder ? "No alarms recorded" : `${name} : ${value}`}
       </p>
@@ -29,7 +29,7 @@ function ChartTooltip({ active, payload, isPlaceholder }) {
   );
 }
 
-export default function AlarmStatusPieChart({ statusChart, innerRadius = 45, outerRadius = 70 }) {
+export default function AlarmStatusPieChart({ statusChart, innerRadius = 48, outerRadius = 72 }) {
   const { data, isPlaceholder } = alarmPieData(statusChart);
   const legend = alarmLegendRows(statusChart);
 
@@ -46,7 +46,8 @@ export default function AlarmStatusPieChart({ statusChart, innerRadius = 45, out
               cy="50%"
               innerRadius={innerRadius}
               outerRadius={outerRadius}
-              paddingAngle={isPlaceholder ? 0 : 4}
+              paddingAngle={isPlaceholder ? 0 : 3}
+              cornerRadius={4}
               stroke="none"
             >
               {data.map((e, i) => (
@@ -67,10 +68,10 @@ export default function AlarmStatusPieChart({ statusChart, innerRadius = 45, out
       </div>
       <div className="flex flex-wrap gap-2 sm:gap-3 justify-center mt-1">
         {legend.map((s) => (
-          <span key={s.name} className="text-xs flex items-center gap-1.5 text-slate-400">
+          <span key={s.name} className="text-xs flex items-center gap-1.5 text-stone-600">
             <span
               className="w-2.5 h-2.5 rounded-full shrink-0"
-              style={{ background: s.color, boxShadow: `0 0 6px ${s.color}` }}
+              style={{ background: s.color }}
             />
             {s.name}: <span className="text-slate-100 font-semibold">{s.value}</span>
           </span>

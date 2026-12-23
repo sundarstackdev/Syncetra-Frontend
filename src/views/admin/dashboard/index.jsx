@@ -168,12 +168,12 @@ export default function AdminDashboard() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="rounded-2xl border border-slate-800/80 p-5" style={{ background: "rgba(255,255,255,0.8)" }}>
+            <div className="rounded-2xl border border-[#fed7aa] bg-white p-5 shadow-[0_6px_18px_-14px_rgba(124,45,18,0.35)]">
               <h3 className="font-bold text-sm mb-4 text-slate-100">Alarm status</h3>
               <AlarmStatusPieChart statusChart={alarmData.statusChart} />
             </div>
 
-            <div className="rounded-2xl border border-slate-800/80 p-5" style={{ background: "rgba(255,255,255,0.8)" }}>
+            <div className="rounded-2xl border border-[#fed7aa] bg-white p-5 shadow-[0_6px_18px_-14px_rgba(124,45,18,0.35)]">
               <div className="flex justify-between mb-4">
                 <h3 className="font-bold text-sm text-slate-100">Recent alarms</h3>
                 <Link to="/admin/alarms" className="text-xs text-red-400 hover:text-red-300 transition-colors">View all</Link>
@@ -192,7 +192,7 @@ export default function AdminDashboard() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-800/80 p-5" style={{ background: "rgba(255,255,255,0.8)" }}>
+          <div className="rounded-2xl border border-[#fed7aa] bg-white p-5 shadow-[0_6px_18px_-14px_rgba(124,45,18,0.35)]">
             <h3 className="font-bold text-sm mb-4 text-slate-100">Alarm actions</h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <Link to="/admin/alarms/schedule"
