@@ -52,7 +52,7 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
   const bannerVisible = !isOnline || pendingCount > 0 || isSyncing;
 
   return (
-    <div className={`h-screen w-full overflow-hidden flex bg-[#fffaf2] text-stone-900 transition-[padding-top] duration-200 ${bannerVisible ? "pt-9" : ""}`}>
+    <div className={`h-screen w-full overflow-hidden flex bg-[#f4ebdf] text-stone-900 transition-[padding-top] duration-200 ${bannerVisible ? "pt-9" : ""}`}>
       {mobileMenuOpen && (
         <div className={`fixed inset-0 bg-black/50 z-40 sm:hidden ${bannerVisible ? "top-9" : "top-0"}`} onClick={() => setMobileMenuOpen(false)} />
       )}

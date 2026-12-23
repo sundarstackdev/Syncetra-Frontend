@@ -46,10 +46,10 @@ const slate = {
   300: "#463d33",
   400: "#6b6054",
   500: "#8a7e70",
-  600: "#e0bfa0", // borders / faint text (peach)
-  700: "#f3dfca", // raised fills, borders (peach)
+  600: "#d3b08c", // borders / faint text (peach)
+  700: "#ecd5bb", // raised fills, borders (peach)
   800: "#ffffff", // cards
-  900: "#fff8ee", // page
+  900: "#fffdf9", // page
   950: "#fffcf7", // inset / inputs
 };
 

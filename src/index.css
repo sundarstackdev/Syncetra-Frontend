@@ -6,9 +6,9 @@ body {
   @apply text-slate-100 min-h-screen antialiased;
   font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
   background:
-    radial-gradient(1100px 520px at 100% -10%, rgba(251, 191, 36, 0.14), transparent 60%),
+    radial-gradient(1100px 520px at 100% -10%, rgba(251, 191, 36, 0.10), transparent 60%),
     radial-gradient(900px 480px at -10% 0%, rgba(249, 115, 22, 0.10), transparent 55%),
-    #fffaf2;
+    #f4ebdf;
   background-attachment: fixed;
 }
 
