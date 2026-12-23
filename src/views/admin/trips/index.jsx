@@ -70,13 +70,13 @@ function getCountdownTheme(trip) {
 }
 
 const CONFETTI_COLORS = [
-  "#10b981",
+  "#f97316",
   "#f59e0b",
   "#3b82f6",
   "#ec4899",
-  "#8b5cf6",
+  "#f59e0b",
   "#f97316",
-  "#06b6d4",
+  "#f97316",
   "#84cc16",
   "#f43f5e",
 ];
@@ -762,7 +762,7 @@ function TripForm({ initialTrip, onSubmit, onCancel, saving }) {
 
   const isEdit = !!initialTrip;
   const inputCls =
-    "w-full h-11 px-4 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors";
+    "w-full h-11 px-4 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors";
 
   const labelCls = "block text-xs font-medium text-slate-400 mb-1.5";
 
@@ -899,7 +899,7 @@ function TripForm({ initialTrip, onSubmit, onCancel, saving }) {
         <button
           type="submit"
           disabled={saving}
-          className="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 rounded-lg font-medium text-sm transition-colors"
+          className="px-5 py-2 bg-emerald-600 text-white hover:bg-emerald-500 disabled:opacity-50 rounded-lg font-medium text-sm transition-colors"
         >
           {saving ? "Saving…" : isEdit ? "Save changes" : "Create Trip"}
         </button>
@@ -922,9 +922,9 @@ function TripStatusText({ type, compact = false }) {
   const icon = isCompleted ? "🏁" : "🚀";
   const grad = isCompleted
     ? "linear-gradient(90deg,#f59e0b,#fcd34d,#f59e0b,#d97706,#f59e0b)"
-    : "linear-gradient(90deg,#10b981,#6ee7b7,#10b981,#059669,#10b981)";
-  const border = isCompleted ? "1px solid rgba(245,158,11,0.35)"  : "1px solid rgba(16,185,129,0.35)";
-  const bg     = isCompleted ? "rgba(245,158,11,0.07)"            : "rgba(16,185,129,0.07)";
+    : "linear-gradient(90deg,#f97316,#c2410c,#f97316,#ea580c,#f97316)";
+  const border = isCompleted ? "1px solid rgba(245,158,11,0.35)"  : "1px solid rgba(249,115,22,0.35)";
+  const bg     = isCompleted ? "rgba(245,158,11,0.07)"            : "rgba(249,115,22,0.07)";
 
   const shimmer = {
     background: grad,
@@ -946,7 +946,7 @@ function TripStatusText({ type, compact = false }) {
   }
 
   return (
-    <div className="rounded-2xl p-5 flex items-center gap-4" style={{ border, background: `linear-gradient(135deg,${bg} 0%,rgba(15,23,42,0.9) 100%)` }}>
+    <div className="rounded-2xl p-5 flex items-center gap-4" style={{ border, background: `linear-gradient(135deg,${bg} 0%,rgba(255,255,255,0.9) 100%)` }}>
       <span className="text-3xl leading-none">{icon}</span>
       <div>
         <p className="text-[10px] uppercase tracking-widest text-slate-500 mb-1.5 font-semibold">Trip Status</p>
@@ -1039,7 +1039,7 @@ function TripCountdownFull({ trip }) {
     <div
       className="rounded-2xl p-5 relative overflow-hidden"
       style={{
-        background: `linear-gradient(135deg, rgba(${glow}, 0.12) 0%, rgba(15,23,42,0.9) 60%, rgba(${glow}, 0.06) 100%)`,
+        background: `linear-gradient(135deg, rgba(${glow}, 0.12) 0%, rgba(255,255,255,0.9) 60%, rgba(${glow}, 0.06) 100%)`,
         border: `1px solid rgba(${glow}, 0.25)`,
         boxShadow: `0 0 30px rgba(${glow}, 0.1)`,
         backgroundSize: "300% 300%",
@@ -1150,7 +1150,7 @@ function TripCreationSuccessPopup({ data, onClose }) {
             {/* Close X */}
             <button
               onClick={handleClose}
-              className="absolute top-5 right-5 p-1.5 rounded-full hover:bg-white/10 text-white/40 hover:text-white transition-colors z-10"
+              className="absolute top-5 right-5 p-1.5 rounded-full hover:bg-slate-100/5 text-slate-100/40 hover:text-slate-100 transition-colors z-10"
             >
               <IconClose />
             </button>
@@ -1241,7 +1241,7 @@ function TripCreationSuccessPopup({ data, onClose }) {
 
             {/* ── Headline ── */}
             <div className="slide-up-2 text-center mb-1">
-              <h2 className="text-2xl font-bold text-white">
+              <h2 className="text-2xl font-bold text-slate-100">
                 {isUpdated ? (isOffline ? "Saved Offline! 📡" : "Trip Updated! ✨") : "Trip Created! 🚀"}
               </h2>
             </div>
@@ -1387,7 +1387,7 @@ function TripViewModal({ trip, onClose, onEdit }) {
       onClick={onClose}
     >
       <div
-        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
+        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] overflow-hidden max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cover banner */}
@@ -1406,13 +1406,13 @@ function TripViewModal({ trip, onClose, onEdit }) {
               <IconClose />
             </button>
             <div className="absolute bottom-0 left-0 right-0 px-5 pb-4 pointer-events-none">
-              <h2 className="text-2xl font-bold text-white">{trip.tripName}</h2>
+              <h2 className="text-2xl font-bold text-slate-100">{trip.tripName}</h2>
             </div>
           </div>
         ) : (
           <div className="flex items-center justify-between px-5 pt-5 pb-3 border-b border-slate-800">
             <div>
-              <h2 className="text-xl font-bold text-white">{trip.tripName}</h2>
+              <h2 className="text-xl font-bold text-slate-100">{trip.tripName}</h2>
             </div>
             <button
               onClick={onClose}
@@ -1528,7 +1528,7 @@ function TripEditModal({ trip, onClose, onSaved, saving }) {
       onClick={onClose}
     >
       <div
-        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden"
+        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] max-h-[90vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-5 pt-5 pb-3 border-b border-slate-800 shrink-0">
@@ -1646,7 +1646,7 @@ function EpassViewModal({ trip, onClose }) {
             </div>
             <button
               onClick={handleClose}
-              className="p-1.5 rounded-full hover:bg-white/10 text-white/50 hover:text-white transition-colors shrink-0"
+              className="p-1.5 rounded-full hover:bg-slate-100/5 text-slate-100/50 hover:text-slate-100 transition-colors shrink-0"
             >
               <IconClose />
             </button>
@@ -1713,8 +1713,8 @@ function TripCard({ trip, onView, onEdit, onDelete, onCoverChange, onTasks, onEp
           title={trip.coverImage ? "Change photo" : "Add cover photo"}
           className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-black/55 opacity-0 group-hover:opacity-100 sm:group-hover:opacity-100 active:opacity-100 transition-opacity cursor-pointer z-10"
         >
-          <span className="text-white text-lg">📷</span>
-          <span className="text-[10px] text-white/80">
+          <span className="text-slate-100 text-lg">📷</span>
+          <span className="text-[10px] text-slate-100/80">
             {trip.coverImage ? "Change" : "Add"}
           </span>
           <input
@@ -1726,7 +1726,7 @@ function TripCard({ trip, onView, onEdit, onDelete, onCoverChange, onTasks, onEp
         </label>
         {trip.coverImage && (
           <div className="absolute bottom-0 left-0 right-0 bg-black/60 px-2 py-1 z-[5] hidden sm:block">
-            <p className="text-[10px] text-white/90 truncate">
+            <p className="text-[10px] text-slate-100/90 truncate">
               {trip.tripName}
             </p>
           </div>
@@ -1902,7 +1902,7 @@ export default function AdminTrips() {
         !showCreate ? (
           <button
             onClick={() => setShowCreate(true)}
-            className="flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 bg-emerald-600 hover:bg-emerald-500 rounded-xl text-sm font-medium transition-colors w-full sm:w-auto"
+            className="flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 bg-emerald-600 text-white hover:bg-emerald-500 rounded-xl text-sm font-medium transition-colors w-full sm:w-auto"
           >
             <IconPlus /> Add New Trip
           </button>

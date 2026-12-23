@@ -61,7 +61,7 @@ function phaseMarkerColors(phase) {
   if (phase === "completed") {
     return { mc: "#fbbf24", rgb: "251,191,36", dark: "#78350f" };
   }
-  return { mc: "#94a3b8", rgb: "148,163,184", dark: "#334155" };
+  return { mc: "#78716c", rgb: "148,163,184", dark: "#334155" };
 }
 
 const ACTIVE_SPARKLE_CSS = `
@@ -85,11 +85,11 @@ function injectActiveSparkleCSS() {
 
 const SPARK_DEFS = [
   { anim: "tm-sp1", dur: 1.9, delay: 0,    color: "#86efac", size: 4 },
-  { anim: "tm-sp2", dur: 2.0, delay: 0.28, color: "#fde047", size: 3 },
+  { anim: "tm-sp2", dur: 2.0, delay: 0.28, color: "#b45309", size: 3 },
   { anim: "tm-sp3", dur: 1.8, delay: 0.55, color: "#4ade80", size: 4 },
   { anim: "tm-sp4", dur: 2.1, delay: 0.82, color: "#a3e635", size: 3 },
   { anim: "tm-sp5", dur: 1.9, delay: 1.10, color: "#86efac", size: 5 },
-  { anim: "tm-sp6", dur: 2.0, delay: 1.38, color: "#fde047", size: 3 },
+  { anim: "tm-sp6", dur: 2.0, delay: 1.38, color: "#b45309", size: 3 },
   { anim: "tm-sp7", dur: 1.8, delay: 1.65, color: "#4ade80", size: 4 },
   { anim: "tm-sp8", dur: 2.2, delay: 0.42, color: "#a3e635", size: 3 },
 ];
@@ -159,7 +159,7 @@ function TripPopup({ trip, phase }) {
       )}
       <div className="trip-map-popup__body">
         <div className="flex items-center justify-between gap-2 mb-1.5">
-          <p style={{ fontWeight: 800, fontSize: 13, color: "#f1f5f9", margin: 0, flex: 1 }}>{trip.tripName}</p>
+          <p style={{ fontWeight: 800, fontSize: 13, color: "#1c1917", margin: 0, flex: 1 }}>{trip.tripName}</p>
           <span
             style={{
               fontSize: 9,
@@ -176,13 +176,13 @@ function TripPopup({ trip, phase }) {
           </span>
         </div>
         {(trip.startDate || trip.endDate) && (
-          <p style={{ fontSize: 11, color: "#64748b", margin: "0 0 8px" }}>
+          <p style={{ fontSize: 11, color: "#78716c", margin: "0 0 8px" }}>
             📅 {fmtTripDateShort(trip.startDate)}
             {trip.endDate ? ` → ${fmtTripDateShort(trip.endDate)}` : ""}
           </p>
         )}
         {trip.location?.name && (
-          <p style={{ fontSize: 10, color: "#475569", margin: "0 0 6px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+          <p style={{ fontSize: 10, color: "#57534e", margin: "0 0 6px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
             📍 {trip.location.name.split(",").slice(0, 2).join(", ")}
           </p>
         )}
@@ -244,14 +244,14 @@ export default function TripsMapSection({ trips, selectedTripId, tripsLink = "/a
     >
       <div className="flex flex-wrap items-center gap-3 px-5 py-3 border-b cmd-header-grad">
         <span className="w-2 h-2 rounded-full bg-orange-400 shrink-0 animate-live-dot" />
-        <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "#fb923c" }}>
+        <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "#c2410c" }}>
           Trip Locations
         </span>
         <div className="flex items-center gap-3 ml-2">
           {[
             { color: "#22c55e", label: "Active", count: activeCount },
             { color: "#38bdf8", label: "Upcoming", count: upcomingCount },
-            { color: "#fbbf24", label: "Done", count: tripsWithLoc.filter((t) => tripPhase(t) === "completed").length },
+            { color: "#b45309", label: "Done", count: tripsWithLoc.filter((t) => tripPhase(t) === "completed").length },
           ]
             .filter((l) => l.count > 0)
             .map((l) => (
@@ -275,14 +275,14 @@ export default function TripsMapSection({ trips, selectedTripId, tripsLink = "/a
             {tripsWithLoc.length}/{trips.length} mapped
           </span>
           {canEdit && (
-            <Link to={tripsLink} className="text-[10px] font-semibold transition-colors" style={{ color: "#fb923c" }}>
+            <Link to={tripsLink} className="text-[10px] font-semibold transition-colors" style={{ color: "#c2410c" }}>
               + Add location →
             </Link>
           )}
         </div>
       </div>
 
-      <div style={{ height: 440, position: "relative", background: "#0c1220" }}>
+      <div style={{ height: 440, position: "relative", background: "#fff3e0" }}>
         {tripsWithLoc.length === 0 && (
           <div
             style={{
@@ -296,15 +296,15 @@ export default function TripsMapSection({ trips, selectedTripId, tripsLink = "/a
               gap: 10,
               padding: "8px 16px",
               borderRadius: 12,
-              background: "rgba(4,8,16,0.82)",
+              background: "rgba(255,255,255,0.82)",
               border: "1px solid rgba(249,115,22,0.25)",
               pointerEvents: "auto",
             }}
           >
             <span style={{ fontSize: 18, opacity: 0.7 }}>🗺️</span>
             <div>
-              <p style={{ color: "#94a3b8", fontWeight: 600, margin: 0, fontSize: 12 }}>No trip locations pinned yet</p>
-              <p style={{ color: "#475569", fontSize: 11, margin: "2px 0 0" }}>
+              <p style={{ color: "#78716c", fontWeight: 600, margin: 0, fontSize: 12 }}>No trip locations pinned yet</p>
+              <p style={{ color: "#57534e", fontSize: 11, margin: "2px 0 0" }}>
                 {canEdit ? "Add a location on a trip to see markers" : "Locations appear when admin pins them on trips"}
               </p>
             </div>
@@ -318,7 +318,7 @@ export default function TripsMapSection({ trips, selectedTripId, tripsLink = "/a
                   borderRadius: 8,
                   background: "rgba(249,115,22,0.15)",
                   border: "1px solid rgba(249,115,22,0.35)",
-                  color: "#fb923c",
+                  color: "#c2410c",
                   textDecoration: "none",
                   whiteSpace: "nowrap",
                 }}
@@ -334,7 +334,7 @@ export default function TripsMapSection({ trips, selectedTripId, tripsLink = "/a
           zoom={mapZoom}
           minZoom={3}
           maxZoom={18}
-          style={{ height: "100%", width: "100%", background: "#0c1220", zIndex: 1 }}
+          style={{ height: "100%", width: "100%", background: "#fff3e0", zIndex: 1 }}
           className="dash-map dash-map--satellite"
           zoomControl
           attributionControl

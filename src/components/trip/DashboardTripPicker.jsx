@@ -27,7 +27,7 @@ function TripThumb({ trip, size = "sm" }) {
     <div
       className={`${dims} rounded-lg bg-gradient-to-br from-indigo-800 to-slate-800 flex items-center justify-center shrink-0 border border-slate-600/80`}
     >
-      <span className="text-white text-xs font-bold">{trip?.tripName?.[0]?.toUpperCase() || "T"}</span>
+      <span className="text-slate-100 text-xs font-bold">{trip?.tripName?.[0]?.toUpperCase() || "T"}</span>
     </div>
   );
 }
@@ -117,7 +117,7 @@ export default function DashboardTripPicker({ className = "" }) {
       >
         <TripThumb trip={t} size="md" />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-white leading-snug break-words">{t.tripName}</p>
+          <p className="text-sm font-semibold text-slate-100 leading-snug break-words">{t.tripName}</p>
           <p className="text-[10px] text-slate-500 mt-0.5 capitalize">
             {t.status || "planned"}
             {(t.startDate || t.endDate) && (
@@ -190,13 +190,13 @@ export default function DashboardTripPicker({ className = "" }) {
             <div
               className="relative z-10 w-full max-h-[min(70vh,520px)] rounded-t-2xl overflow-hidden flex flex-col"
               style={{
-                background: "rgba(15,23,42,0.98)",
-                border: "1px solid rgba(99,102,241,0.35)",
+                background: "rgba(255,255,255,0.98)",
+                border: "1px solid rgba(251,191,36,0.35)",
                 boxShadow: "0 -8px 40px rgba(0,0,0,0.55)",
               }}
             >
               <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800 shrink-0">
-                <p className="text-sm font-semibold text-white">Select trip</p>
+                <p className="text-sm font-semibold text-slate-100">Select trip</p>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
@@ -219,8 +219,8 @@ export default function DashboardTripPicker({ className = "" }) {
           <div
             className="hidden sm:block absolute top-full left-0 right-0 mt-1.5 z-50 rounded-xl overflow-hidden"
             style={{
-              background: "rgba(15,23,42,0.98)",
-              border: "1px solid rgba(99,102,241,0.35)",
+              background: "rgba(255,255,255,0.98)",
+              border: "1px solid rgba(251,191,36,0.35)",
               boxShadow: "0 16px 40px rgba(0,0,0,0.55)",
             }}
           >

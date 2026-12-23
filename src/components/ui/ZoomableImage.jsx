@@ -77,7 +77,7 @@ export default function ZoomableImage({
               onDoubleClick={closeZoom}
               draggable={false}
             />
-            <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-xs text-white/60 pointer-events-none">
+            <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-xs text-slate-100/60 pointer-events-none">
               Double-click or tap outside to zoom out
             </p>
           </div>,

@@ -96,14 +96,14 @@ export default function ProfileDropdown({ base }) {
 
         {/* Dropdown panel */}
         <div
-          className={`absolute right-0 top-full mt-2 w-64 bg-slate-900 border border-slate-700/60 rounded-2xl shadow-2xl shadow-black/40 transition-all duration-200 origin-top-right z-50
+          className={`absolute right-0 top-full mt-2 w-64 bg-slate-900 border border-slate-700/60 rounded-2xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] shadow-black/40 transition-all duration-200 origin-top-right z-50
             ${open ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-95 pointer-events-none"}`}
         >
           {/* Header */}
           <div className="flex items-center gap-3 px-4 py-4 border-b border-slate-800">
             <Avatar user={user} size="md" />
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-white truncate">{user?.name}</p>
+              <p className="text-sm font-semibold text-slate-100 truncate">{user?.name}</p>
               <p className="text-xs text-slate-400 truncate">{user?.email}</p>
             </div>
           </div>
@@ -116,7 +116,7 @@ export default function ProfileDropdown({ base }) {
                 setOpen(false);
                 navigate(`${base}/profile`);
               }}
-              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors text-left"
+              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-slate-800 hover:text-slate-100 transition-colors text-left"
             >
               <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -146,14 +146,14 @@ export default function ProfileDropdown({ base }) {
       {/* Logout confirmation dialog — rendered via portal to escape sticky header stacking context */}
       {showConfirm && createPortal(
         <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/70 backdrop-blur-sm px-4">
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-sm shadow-2xl p-6 text-center space-y-4">
+          <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-sm shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] p-6 text-center space-y-4">
             <div className="mx-auto w-14 h-14 rounded-full bg-red-950/60 border border-red-800/50 flex items-center justify-center">
               <svg className="w-7 h-7 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v1" />
               </svg>
             </div>
             <div>
-              <h2 className="text-lg font-semibold text-white">Sign out?</h2>
+              <h2 className="text-lg font-semibold text-slate-100">Sign out?</h2>
               <p className="text-sm text-slate-400 mt-1">
                 You'll need to sign in again to access your account.
               </p>

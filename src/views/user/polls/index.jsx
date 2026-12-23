@@ -120,10 +120,10 @@ function TapVoteIcon() {
         className="relative z-10 px-2.5 py-1 rounded-lg text-[11px] font-black tracking-widest uppercase"
         style={{
           background:
-            "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
+            "linear-gradient(135deg, #ea580c 0%, #f97316 50%, #c2410c 100%)",
           color: "#fff",
           boxShadow:
-            "0 0 6px rgba(16,185,129,0.4), 0 0 12px rgba(16,185,129,0.15), inset 0 1px 0 rgba(255,255,255,0.2)",
+            "0 0 6px rgba(249,115,22,0.4), 0 0 12px rgba(249,115,22,0.15), inset 0 1px 0 rgba(255,255,255,0.2)",
           textShadow: "0 1px 3px rgba(0,0,0,0.4)",
           letterSpacing: "0.12em",
         }}
@@ -136,11 +136,11 @@ function TapVoteIcon() {
 
 // ─── Confetti ─────────────────────────────────────────────────────────────────
 const CONFETTI_COLORS = [
-  "#10b981",
+  "#f97316",
   "#f59e0b",
   "#3b82f6",
   "#ec4899",
-  "#8b5cf6",
+  "#f59e0b",
   "#f97316",
 ];
 
@@ -217,7 +217,7 @@ function ElectricCanvas({ active }) {
     const COLS = [
       "#d946ef",
       "#a855f7",
-      "#7c3aed",
+      "#d97706",
       "#ec4899",
       "#c026d3",
       "#f0abfc",
@@ -452,7 +452,7 @@ function VoteConfirmDialog({
 }) {
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
-      <div className="bg-slate-900 border border-slate-700 rounded-2xl p-6 max-w-sm w-full shadow-2xl">
+      <div className="bg-slate-900 border border-slate-700 rounded-2xl p-6 max-w-sm w-full shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)]">
         <div className="flex items-center gap-3 mb-4">
           <div className="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center shrink-0">
             <svg
@@ -470,7 +470,7 @@ function VoteConfirmDialog({
             </svg>
           </div>
           <div>
-            <h3 className="font-semibold text-white text-sm">
+            <h3 className="font-semibold text-slate-100 text-sm">
               Confirm Your Choice
             </h3>
             <p className="text-slate-400 text-xs mt-0.5">{poll.title}</p>
@@ -478,7 +478,7 @@ function VoteConfirmDialog({
         </div>
         <div className="bg-slate-800 rounded-xl px-4 py-3 mb-4">
           <p className="text-xs text-slate-400 mb-1">Your selected option</p>
-          <p className="text-sm font-medium text-white">{optionLabel}</p>
+          <p className="text-sm font-medium text-slate-100">{optionLabel}</p>
         </div>
         <p className="text-sm text-slate-300 text-center mb-5 leading-relaxed">
           This poll is non-reversible.
@@ -615,7 +615,7 @@ function PollViewModal({ poll, userId, trips, onClose }) {
       onClick={onClose}
     >
       <div
-        className="bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-4xl shadow-2xl max-h-[94vh] overflow-y-auto"
+        className="bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-4xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] max-h-[94vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
         style={{ animation: "pollFadeUp 0.3s ease both" }}
       >
@@ -623,7 +623,7 @@ function PollViewModal({ poll, userId, trips, onClose }) {
         <div className="sticky top-0 z-10 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-5 pt-5 pb-4">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
-              <h2 className="font-bold text-lg sm:text-xl text-white leading-snug break-words mb-2">
+              <h2 className="font-bold text-lg sm:text-xl text-slate-100 leading-snug break-words mb-2">
                 {poll.title}
               </h2>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -642,9 +642,9 @@ function PollViewModal({ poll, userId, trips, onClose }) {
                       <span
                         className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full"
                         style={{
-                          background: "rgba(139,92,246,0.12)",
-                          border: "1px solid rgba(139,92,246,0.3)",
-                          boxShadow: "0 0 8px rgba(139,92,246,0.12)",
+                          background: "rgba(245,158,11,0.12)",
+                          border: "1px solid rgba(245,158,11,0.3)",
+                          boxShadow: "0 0 8px rgba(245,158,11,0.12)",
                         }}
                       >
                         <span
@@ -718,17 +718,17 @@ function PollViewModal({ poll, userId, trips, onClose }) {
           <div
             className="rounded-xl overflow-hidden"
             style={{
-              border: "1px solid rgba(16,185,129,0.18)",
+              border: "1px solid rgba(249,115,22,0.18)",
               background:
-                "linear-gradient(135deg,rgba(16,185,129,0.05) 0%,rgba(2,6,23,0.6) 100%)",
+                "linear-gradient(135deg,rgba(249,115,22,0.05) 0%,rgba(255,247,237,0.6) 100%)",
             }}
           >
             <div
               className="flex items-center gap-2.5 px-4 py-2.5"
               style={{
                 background:
-                  "linear-gradient(90deg,rgba(16,185,129,0.14) 0%,rgba(16,185,129,0.03) 80%,transparent 100%)",
-                borderBottom: "1px solid rgba(16,185,129,0.12)",
+                  "linear-gradient(90deg,rgba(249,115,22,0.14) 0%,rgba(249,115,22,0.03) 80%,transparent 100%)",
+                borderBottom: "1px solid rgba(249,115,22,0.12)",
               }}
             >
               <svg
@@ -736,7 +736,7 @@ function PollViewModal({ poll, userId, trips, onClose }) {
                 height="13"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#10b981"
+                stroke="#f97316"
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -749,7 +749,7 @@ function PollViewModal({ poll, userId, trips, onClose }) {
                 className="text-[10px] font-black tracking-[0.28em] uppercase"
                 style={{
                   background:
-                    "linear-gradient(90deg,#10b981,#34d399,#6ee7b7,#34d399,#10b981)",
+                    "linear-gradient(90deg,#f97316,#c2410c,#c2410c,#c2410c,#f97316)",
                   backgroundSize: "200% auto",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
@@ -765,7 +765,7 @@ function PollViewModal({ poll, userId, trips, onClose }) {
                 className="w-0.5 rounded-full shrink-0 mt-1 self-stretch"
                 style={{
                   background:
-                    "linear-gradient(180deg,#10b981,#34d399,transparent)",
+                    "linear-gradient(180deg,#f97316,#c2410c,transparent)",
                 }}
               />
               <p className="text-sm sm:text-base text-slate-200 leading-relaxed whitespace-pre-wrap">
@@ -830,7 +830,7 @@ function PollViewModal({ poll, userId, trips, onClose }) {
                 const barGradient = isWinner
                   ? "linear-gradient(90deg,#92400e,#f59e0b,#fde047,#f59e0b)"
                   : isLeading && !isClosed
-                    ? "linear-gradient(90deg,#065f46,#10b981,#34d399)"
+                    ? "linear-gradient(90deg,#065f46,#f97316,#c2410c)"
                     : isVoted
                       ? "linear-gradient(90deg,#065f46,#047857)"
                       : "linear-gradient(90deg,#334155,#475569)";
@@ -838,7 +838,7 @@ function PollViewModal({ poll, userId, trips, onClose }) {
                 return (
                   <div
                     key={i}
-                    className={`rounded-2xl overflow-hidden transition-all ${pollOptionGlowClass(i)} ${isVoted ? "ring-2 ring-emerald-500/40 shadow-[0_0_20px_rgba(16,185,129,0.18)]" : ""}`}
+                    className={`rounded-2xl overflow-hidden transition-all ${pollOptionGlowClass(i)} ${isVoted ? "ring-2 ring-emerald-500/40 shadow-[0_0_20px_rgba(249,115,22,0.18)]" : ""}`}
                     style={{
                       animation: "pollOptIn 0.4s ease both",
                       animationDelay: `${i * 70}ms`,
@@ -855,8 +855,8 @@ function PollViewModal({ poll, userId, trips, onClose }) {
                           <span
                             className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-xs font-black transition-all ${
                               isVoted
-                                ? "bg-emerald-500 text-white shadow-[0_0_12px_rgba(16,185,129,0.55)]"
-                                : "text-slate-900 font-black"
+                                ? "bg-emerald-500 text-white shadow-[0_0_12px_rgba(249,115,22,0.55)]"
+                                : "text-stone-900 font-black"
                             }`}
                             style={
                               isVoted
@@ -916,7 +916,7 @@ function PollViewModal({ poll, userId, trips, onClose }) {
                                 isLeading && totalVotes > 0
                                   ? isWinner
                                     ? "0 0 10px rgba(245,158,11,0.55)"
-                                    : "0 0 10px rgba(16,185,129,0.5)"
+                                    : "0 0 10px rgba(249,115,22,0.5)"
                                   : barPct > 0
                                   ? `0 0 6px ${OPT_COLORS[i % 8]}55`
                                   : "none",
@@ -1022,7 +1022,7 @@ function PollCard({ poll, userId, trips, onVoteConfirm, onView, index }) {
         {/* ── Header row ── */}
         <div className="flex items-start gap-3">
           <div className="min-w-0 flex-1">
-            <h3 className="font-bold text-base sm:text-lg text-white leading-snug break-words mb-1.5">
+            <h3 className="font-bold text-base sm:text-lg text-slate-100 leading-snug break-words mb-1.5">
               {poll.title}
             </h3>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -1041,9 +1041,9 @@ function PollCard({ poll, userId, trips, onVoteConfirm, onView, index }) {
                     <span
                       className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full"
                       style={{
-                        background: "rgba(139,92,246,0.12)",
-                        border: "1px solid rgba(139,92,246,0.3)",
-                        boxShadow: "0 0 8px rgba(139,92,246,0.12)",
+                        background: "rgba(245,158,11,0.12)",
+                        border: "1px solid rgba(245,158,11,0.3)",
+                        boxShadow: "0 0 8px rgba(245,158,11,0.12)",
                       }}
                     >
                       <span
@@ -1108,7 +1108,7 @@ function PollCard({ poll, userId, trips, onVoteConfirm, onView, index }) {
             <button
               type="button"
               onClick={() => onView(poll)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-[11px] font-medium transition-colors border border-slate-700/60"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-slate-100 text-[11px] font-medium transition-colors border border-slate-700/60"
             >
               <IconEye /> View
             </button>
@@ -1172,14 +1172,14 @@ function PollCard({ poll, userId, trips, onVoteConfirm, onView, index }) {
             const barFill = isWinner
               ? "linear-gradient(90deg,#92400e,#f59e0b,#fde047,#f59e0b)"
               : isLeading && !isClosed
-              ? "linear-gradient(90deg,#065f46,#10b981,#34d399)"
+              ? "linear-gradient(90deg,#065f46,#f97316,#c2410c)"
               : isVoted
               ? "linear-gradient(90deg,#065f46,#047857)"
               : `linear-gradient(90deg,${accentColor}99,${accentColor})`;
             const barGlow = isWinner
               ? "0 0 8px rgba(245,158,11,0.55)"
               : isLeading && !isClosed
-              ? "0 0 8px rgba(16,185,129,0.55)"
+              ? "0 0 8px rgba(249,115,22,0.55)"
               : barPct > 0
               ? `0 0 6px ${accentColor}55`
               : "none";
@@ -1190,8 +1190,8 @@ function PollCard({ poll, userId, trips, onVoteConfirm, onView, index }) {
                   <span
                     className={`shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-black ${
                       isVoted
-                        ? "bg-emerald-500 text-white shadow-[0_0_8px_rgba(16,185,129,0.5)]"
-                        : "text-slate-900"
+                        ? "bg-emerald-500 text-white shadow-[0_0_8px_rgba(249,115,22,0.5)]"
+                        : "text-stone-900"
                     }`}
                     style={
                       isVoted

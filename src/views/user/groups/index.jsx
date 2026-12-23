@@ -24,14 +24,14 @@ const STATUS_COVER_GLOW = {
 };
 
 const TRIP_LINK_BADGE = {
-  planned:   "bg-blue-600/20 text-blue-400 border-blue-700/40 shadow-[0_0_14px_rgba(56,189,248,0.28)]",
-  active:    "bg-emerald-600/20 text-emerald-400 border-emerald-700/40 shadow-[0_0_14px_rgba(52,211,153,0.32)]",
+  planned:   "bg-blue-600/20 text-blue-400 border-blue-700/40 shadow-[0_0_14px_rgba(251,191,36,0.28)]",
+  active:    "bg-emerald-600/20 text-emerald-400 border-emerald-700/40 shadow-[0_0_14px_rgba(251,146,60,0.32)]",
   completed: "bg-amber-600/20 text-amber-300 border-amber-700/40 shadow-[0_0_14px_rgba(251,191,36,0.32)]",
   cancelled: "bg-red-600/20 text-red-400 border-red-700/40 shadow-[0_0_14px_rgba(239,68,68,0.28)]",
 };
 
 const MEMBER_BADGE =
-  "bg-violet-600/20 text-violet-300 border-violet-700/40 shadow-[0_0_14px_rgba(139,92,246,0.28)]";
+  "bg-violet-600/20 text-violet-300 border-violet-700/40 shadow-[0_0_14px_rgba(245,158,11,0.28)]";
 
 const actionBtn =
   "flex items-center justify-center gap-1.5 px-2.5 py-2 sm:px-3 sm:py-1.5 rounded-lg text-xs font-medium transition-colors w-full sm:w-auto";
@@ -55,7 +55,7 @@ function GroupViewModal({ group, trip, onClose }) {
       onClick={onClose}
     >
       <div
-        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
+        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] overflow-hidden max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {trip?.coverImage ? (
@@ -74,16 +74,16 @@ function GroupViewModal({ group, trip, onClose }) {
               <IconClose />
             </button>
             <div className="absolute bottom-0 left-0 right-0 px-5 pb-4 pointer-events-none">
-              <h2 className="text-2xl font-bold text-white">{group.groupName}</h2>
+              <h2 className="text-2xl font-bold text-slate-100">{group.groupName}</h2>
               {trip && (
-                <p className="text-sm text-white/80 mt-0.5">✈️ {trip.tripName}</p>
+                <p className="text-sm text-slate-100/80 mt-0.5">✈️ {trip.tripName}</p>
               )}
             </div>
           </div>
         ) : (
           <div className="flex items-center justify-between px-5 pt-5 pb-3 border-b border-slate-800">
             <div>
-              <h2 className="text-xl font-bold text-white">{group.groupName}</h2>
+              <h2 className="text-xl font-bold text-slate-100">{group.groupName}</h2>
               {trip && (
                 <p className="text-sm text-slate-400 mt-0.5">✈️ {trip.tripName}</p>
               )}

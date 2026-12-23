@@ -46,7 +46,7 @@ export default function ChecklistViewModal({ tripId, item, tripMembers = [], isA
       onClick={onClose}
     >
       <div
-        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg shadow-2xl max-h-[90vh] overflow-y-auto"
+        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-5 pt-5 pb-3 border-b border-slate-800">
@@ -71,7 +71,7 @@ export default function ChecklistViewModal({ tripId, item, tripMembers = [], isA
           </div>
           <div>
             <p className="text-[10px] uppercase tracking-wide text-slate-500 mb-0.5">Item</p>
-            <p className="text-lg font-medium text-white">{detail?.item}</p>
+            <p className="text-lg font-medium text-slate-100">{detail?.item}</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
             <div>

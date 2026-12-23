@@ -64,13 +64,13 @@ const calcEndTime = (time24, dh, dm) => {
 };
 
 const inputCls =
-  "w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors";
+  "w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors";
 
 /* ─── Keyframes (injected once) ─────────────────────────────────────────────── */
 const ITIN_KF = `
 @keyframes itinFadeUpCard   { from{opacity:0;transform:translateY(16px) scale(0.98)} to{opacity:1;transform:translateY(0) scale(1)} }
 @keyframes itinDayContentIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
-@keyframes itinTabGlow      { 0%,100%{box-shadow:0 8px 20px -4px rgba(16,185,129,0.45)} 50%{box-shadow:0 10px 30px -2px rgba(16,185,129,0.7)} }
+@keyframes itinTabGlow      { 0%,100%{box-shadow:0 8px 20px -4px rgba(249,115,22,0.45)} 50%{box-shadow:0 10px 30px -2px rgba(249,115,22,0.7)} }
 @keyframes itinTabGlowAmber { 0%,100%{box-shadow:0 8px 20px -4px rgba(245,158,11,0.45)} 50%{box-shadow:0 10px 30px -2px rgba(245,158,11,0.7)} }
 @keyframes itinShimmerSweep { 0%{transform:translateX(-120%)} 100%{transform:translateX(280%)} }
 @keyframes itinReachedPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
@@ -94,8 +94,8 @@ function PathConnector({ reached }) {
       <div className="relative w-[3px] h-full rounded-full bg-slate-800/80 overflow-hidden">
         {reached ? (
           <>
-            <div className="absolute inset-0 bg-gradient-to-b from-emerald-500 via-emerald-400 to-teal-400 rounded-full shadow-[0_0_6px_rgba(16,185,129,0.5)]" />
-            <div className="itin-travel-dot absolute left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_8px_3px_rgba(16,185,129,0.75)]" />
+            <div className="absolute inset-0 bg-gradient-to-b from-emerald-500 via-emerald-400 to-teal-400 rounded-full shadow-[0_0_6px_rgba(249,115,22,0.5)]" />
+            <div className="itin-travel-dot absolute left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_8px_3px_rgba(249,115,22,0.75)]" />
           </>
         ) : (
           <div className="absolute inset-0 itin-dash-track" />
@@ -143,7 +143,7 @@ function ClockTimeInput({ value, onChange }) {
   const stepH = (d) => { let n = h12 + d; if (n > 12) n = 1; if (n < 1) n = 12; emit(n, m, ap); };
   const stepM = (d) => { let n = m + d;   if (n > 59) n = 0; if (n < 0) n = 59; emit(h12, n, ap); };
   const adj = "w-6 h-6 flex items-center justify-center text-slate-500 hover:text-emerald-400 transition-colors text-sm rounded-md hover:bg-slate-800 select-none shrink-0";
-  const num = "w-8 text-center bg-transparent text-white font-bold text-base outline-none tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";
+  const num = "w-8 text-center bg-transparent text-slate-100 font-bold text-base outline-none tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";
   return (
     <div className="flex items-center h-11 gap-1.5 px-3 rounded-lg bg-slate-950 border border-slate-700 focus-within:border-emerald-600/60 transition-colors overflow-hidden">
       <div className="w-6 h-6 rounded-md bg-emerald-900/30 border border-emerald-700/30 flex items-center justify-center shrink-0 mr-1">
@@ -212,7 +212,7 @@ function MultiImageUpload({ images, onChange, onPreview }) {
                 <ZoomableImage src={src} alt={`img-${idx}`} className="w-full h-full object-cover" />
               </button>
               <button type="button" onClick={() => remove(idx)}
-                className="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600/90 text-white text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow">×</button>
+                className="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600/90 text-slate-100 text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow">×</button>
             </div>
           ))}
           <button type="button" onClick={() => inputRef.current?.click()} disabled={busy}
@@ -242,7 +242,7 @@ function ImagePreview({ src, onClose }) {
   return createPortal(
     <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/85 backdrop-blur-sm px-4" onClick={onClose}>
       <div className="relative max-w-lg w-full" onClick={(e) => e.stopPropagation()}>
-        <ZoomableImage src={src} alt="Preview" className="w-full rounded-2xl shadow-2xl border border-slate-700" />
+        <ZoomableImage src={src} alt="Preview" className="w-full rounded-2xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] border border-slate-700" />
         <button type="button" onClick={onClose}
           className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-red-600/80 transition-colors">×</button>
       </div>
@@ -258,14 +258,14 @@ function LocationCard({ value, onChange }) {
     <div className={`rounded-xl overflow-hidden border transition-all duration-200 ${open ? "border-emerald-700/40" : "border-slate-700/50"}`}>
       <button type="button" onClick={() => setOpen((v) => !v)}
         className={`w-full flex items-center gap-3 px-4 py-3 transition-all ${open ? "bg-emerald-950/40" : "bg-slate-800/50 hover:bg-slate-800"}`}>
-        <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all ${open ? "bg-emerald-500/20 shadow-[0_0_14px_rgba(16,185,129,0.25)]" : "bg-slate-700/80"}`}>
+        <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all ${open ? "bg-emerald-500/20 shadow-[0_0_14px_rgba(249,115,22,0.25)]" : "bg-slate-700/80"}`}>
           <svg className={`w-5 h-5 transition-colors ${open ? "text-emerald-400" : "text-slate-400"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
         </div>
         <div className="flex-1 text-left min-w-0">
-          <p className="text-sm font-semibold text-white leading-tight">{value?.name ? "Location Pinned" : "Pin on Map"}</p>
+          <p className="text-sm font-semibold text-slate-100 leading-tight">{value?.name ? "Location Pinned" : "Pin on Map"}</p>
           <p className="text-xs text-slate-400 truncate mt-0.5">{value?.name ? value.name.split(",").slice(0, 2).join(",") : "Search or click on the map to drop a pin"}</p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
@@ -338,7 +338,7 @@ function SatelliteMapView({ lat, lng, name, compact = false }) {
       ).addTo(mapInstance);
 
       const icon = L.divIcon({
-        html: `<div style="width:14px;height:14px;background:#10b981;border:2.5px solid #fff;border-radius:50%;box-shadow:0 0 0 4px rgba(16,185,129,0.35);"></div>`,
+        html: `<div style="width:14px;height:14px;background:#f97316;border:2.5px solid #fff;border-radius:50%;box-shadow:0 0 0 4px rgba(249,115,22,0.35);"></div>`,
         iconSize: [14, 14], iconAnchor: [7, 7], className: "",
       });
       L.marker([lat, lng], { icon, interactive: false }).addTo(mapInstance);
@@ -357,12 +357,12 @@ function SatelliteMapView({ lat, lng, name, compact = false }) {
       {!compact && (
         <div className="absolute top-2 left-2 flex items-center gap-1.5 bg-black/70 backdrop-blur-sm rounded-lg px-2.5 py-1 pointer-events-none">
           <span className="text-emerald-400 text-[10px]">🛰</span>
-          <span className="text-[10px] font-semibold text-white/80 uppercase tracking-wide">Satellite View</span>
+          <span className="text-[10px] font-semibold text-slate-100/80 uppercase tracking-wide">Satellite View</span>
         </div>
       )}
       {name && (
         <div className="absolute bottom-2 left-2 right-2 bg-black/70 backdrop-blur-sm rounded-lg px-2.5 py-1.5 pointer-events-none">
-          <p className="text-xs text-white/80 truncate">📍 {name}</p>
+          <p className="text-xs text-slate-100/80 truncate">📍 {name}</p>
         </div>
       )}
     </div>
@@ -395,7 +395,7 @@ function ItineraryFormModal({ initial, defaultVisitDate, onClose, onSave }) {
   };
 
   const durAdj = "w-6 h-6 flex items-center justify-center text-slate-500 hover:text-emerald-400 transition-colors text-sm rounded-md hover:bg-slate-800 select-none shrink-0";
-  const durNum = "w-10 text-center bg-transparent text-white font-bold text-base outline-none tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";
+  const durNum = "w-10 text-center bg-transparent text-slate-100 font-bold text-base outline-none tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";
 
   return createPortal(
     <div className="fixed inset-0 z-[200] flex items-start justify-center bg-black/75 backdrop-blur-sm px-4 py-6 overflow-y-auto">
@@ -410,12 +410,12 @@ function ItineraryFormModal({ initial, defaultVisitDate, onClose, onSave }) {
               </svg>
             </div>
             <div>
-              <p className="font-bold text-white text-sm">{initial ? "Edit Itinerary Point" : "Add Itinerary Point"}</p>
+              <p className="font-bold text-slate-100 text-sm">{initial ? "Edit Itinerary Point" : "Add Itinerary Point"}</p>
               <p className="text-[11px] text-slate-500">Fill in the stop details below</p>
             </div>
           </div>
           <button type="button" onClick={onClose}
-            className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-white transition-colors">×</button>
+            className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-slate-100 transition-colors">×</button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-5 space-y-5">
@@ -448,15 +448,15 @@ function ItineraryFormModal({ initial, defaultVisitDate, onClose, onSave }) {
                   onClick={() => set("isReached", !form.isReached)}
                   className={`w-full h-[38px] rounded-lg border text-sm font-semibold transition-all flex items-center justify-center gap-2 ${
                     form.isReached
-                      ? "bg-emerald-900/30 border-emerald-500/60 text-emerald-400 shadow-[0_0_16px_rgba(16,185,129,0.35)]"
+                      ? "bg-emerald-900/30 border-emerald-500/60 text-emerald-400 shadow-[0_0_16px_rgba(249,115,22,0.35)]"
                       : "bg-slate-950 border-slate-700 text-slate-500 hover:border-slate-600"
                   }`}
                 >
                   <span className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${
-                    form.isReached ? "bg-emerald-500 border-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.7)]" : "border-slate-600"
+                    form.isReached ? "bg-emerald-500 border-emerald-400 shadow-[0_0_8px_rgba(249,115,22,0.7)]" : "border-slate-600"
                   }`}>
                     {form.isReached && (
-                      <svg className="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                      <svg className="w-2.5 h-2.5 text-slate-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                       </svg>
                     )}
@@ -545,7 +545,7 @@ function ItineraryFormModal({ initial, defaultVisitDate, onClose, onSave }) {
 
           <div className="flex gap-3 pt-2 border-t border-slate-800">
             <button type="submit" disabled={saving}
-              className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-50 text-white font-semibold text-sm transition-all shadow-[0_4px_14px_rgba(16,185,129,0.25)]">
+              className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-50 text-white font-semibold text-sm transition-all shadow-[0_4px_14px_rgba(249,115,22,0.25)]">
               {saving ? "Saving…" : initial ? "Save Changes" : "Add Itinerary Point"}
             </button>
             <button type="button" onClick={onClose}
@@ -578,13 +578,13 @@ function ItineraryViewModal({ item, onClose, onPreview }) {
         {/* Header */}
         <div className="flex items-start gap-3 px-5 py-4 border-b border-slate-800/80">
           <div className={`w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm shrink-0 ${
-            reached ? "bg-emerald-600/20 border-emerald-500/60 text-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.4)]"
+            reached ? "bg-emerald-600/20 border-emerald-500/60 text-emerald-400 shadow-[0_0_12px_rgba(249,115,22,0.4)]"
                     : "bg-slate-800/80 border-slate-600 text-slate-300"
           }`}>
             {item.orderNo ?? 0}
           </div>
           <div className="flex-1 min-w-0">
-            <p className={`font-bold text-lg leading-tight ${reached ? "line-through text-slate-400" : "text-white"}`}>{item.pointName}</p>
+            <p className={`font-bold text-lg leading-tight ${reached ? "line-through text-slate-400" : "text-slate-100"}`}>{item.pointName}</p>
             {item.locationName && <p className="text-xs text-slate-500 mt-0.5 truncate">📍 {item.locationName}</p>}
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -592,7 +592,7 @@ function ItineraryViewModal({ item, onClose, onPreview }) {
               <span className="text-sm font-bold px-3 py-1 rounded-full bg-emerald-900/40 border border-emerald-600/50 text-emerald-400">✓ Reached</span>
             )}
             <button type="button" onClick={onClose}
-              className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-white transition-colors">×</button>
+              className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-slate-100 transition-colors">×</button>
           </div>
         </div>
 
@@ -616,7 +616,7 @@ function ItineraryViewModal({ item, onClose, onPreview }) {
               {item.visitTime && (
                 <div className="flex flex-col items-center gap-1">
                   <span className="text-[9px] font-bold uppercase tracking-widest text-emerald-500/70">Start Time</span>
-                  <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-900/20 border border-emerald-600/40 shadow-[0_0_10px_rgba(16,185,129,0.25)]">
+                  <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-900/20 border border-emerald-600/40 shadow-[0_0_10px_rgba(249,115,22,0.25)]">
                     <svg className="w-3 h-3 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <circle cx="12" cy="12" r="9" /><path strokeLinecap="round" d="M12 7v5l3 3" />
                     </svg>
@@ -750,7 +750,7 @@ function ItineraryCard({ item, index, total, onView, onEdit, onDelete, onPreview
       <div className="flex flex-col items-center shrink-0">
         <div className={`w-7 h-7 rounded-full border-2 flex items-center justify-center font-bold text-[11px] shrink-0 transition-all duration-300 hover:scale-110 ${
           reached
-            ? "bg-emerald-600/20 border-emerald-500/60 text-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.35)]"
+            ? "bg-emerald-600/20 border-emerald-500/60 text-emerald-400 shadow-[0_0_10px_rgba(249,115,22,0.35)]"
             : "bg-slate-800/80 border-slate-600 text-slate-400"
         }`}>
           {item.orderNo ?? 0}
@@ -762,7 +762,7 @@ function ItineraryCard({ item, index, total, onView, onEdit, onDelete, onPreview
       <div className="flex-1 min-w-0 pb-2.5">
         <div className={`flex items-start gap-2.5 rounded-xl border p-2.5 transition-all duration-300 hover:-translate-y-0.5 ${
           reached
-            ? "border-emerald-600/50 shadow-[0_0_14px_rgba(16,185,129,0.12)] bg-emerald-950/10"
+            ? "border-emerald-600/50 shadow-[0_0_14px_rgba(249,115,22,0.12)] bg-emerald-950/10"
             : "border-slate-800 bg-slate-900/80 shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
         }`}>
 
@@ -792,7 +792,7 @@ function ItineraryCard({ item, index, total, onView, onEdit, onDelete, onPreview
           <div className="flex items-start gap-2">
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <p className={`font-bold text-sm leading-tight ${reached ? "line-through text-slate-400" : "text-white"}`}>
+                <p className={`font-bold text-sm leading-tight ${reached ? "line-through text-slate-400" : "text-slate-100"}`}>
                   {item.pointName}
                 </p>
                 {reached && (
@@ -912,7 +912,7 @@ function DayTabs({ days, unscheduled, activeDay, onSelect }) {
   const activeAmber   = "bg-gradient-to-br from-amber-600 to-orange-600 border-amber-400/60 text-white -translate-y-0.5 scale-[1.03] itin-tab-glow-amber";
   const inactive      = "bg-slate-800 border-slate-700 text-slate-400 hover:border-emerald-700/50 hover:bg-slate-700/80 hover:text-slate-200 hover:-translate-y-0.5 hover:scale-[1.02]";
 
-  const Shine = () => <span className="absolute inset-y-0 w-1/3 bg-white/25 blur-sm itin-shimmer pointer-events-none" />;
+  const Shine = () => <span className="absolute inset-y-0 w-1/3 bg-slate-100/15 blur-sm itin-shimmer pointer-events-none" />;
 
   return (
     <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-3">
@@ -926,12 +926,12 @@ function DayTabs({ days, unscheduled, activeDay, onSelect }) {
               className={`${tabBase} ${active ? activeEmerald : inactive}`}>
               {active && <Shine />}
               <span className={`relative z-10 text-[9px] font-bold uppercase tracking-widest ${active ? "text-emerald-100" : "text-slate-500"}`}>Day {d.dayNo}</span>
-              <span className={`relative z-10 text-sm font-bold leading-none ${active ? "text-white" : "text-slate-300"}`}>
+              <span className={`relative z-10 text-sm font-bold leading-none ${active ? "text-slate-100" : "text-slate-300"}`}>
                 {d.date.toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
               </span>
               {d.items.length > 0 ? (
-                <span className={`relative z-10 mt-0.5 flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full ${active ? "bg-white/20 text-white" : "bg-slate-700/70 text-slate-300"}`}>
-                  {allReached && <span className={`${active ? "text-white" : "text-emerald-400"} itin-reached-pulse inline-block`}>✓</span>}
+                <span className={`relative z-10 mt-0.5 flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full ${active ? "bg-slate-100/10 text-slate-100" : "bg-slate-700/70 text-slate-300"}`}>
+                  {allReached && <span className={`${active ? "text-slate-100" : "text-emerald-400"} itin-reached-pulse inline-block`}>✓</span>}
                   {d.items.length} stop{d.items.length !== 1 ? "s" : ""}
                 </span>
               ) : (
@@ -947,7 +947,7 @@ function DayTabs({ days, unscheduled, activeDay, onSelect }) {
             {activeDay === "unscheduled" && <Shine />}
             <span className={`relative z-10 text-[9px] font-bold uppercase tracking-widest ${activeDay === "unscheduled" ? "text-amber-100" : "text-slate-500"}`}>Other</span>
             <span className="relative z-10 text-sm font-bold leading-none">Unscheduled</span>
-            <span className={`relative z-10 mt-0.5 text-[10px] font-semibold px-2 py-0.5 rounded-full ${activeDay === "unscheduled" ? "bg-white/20 text-white" : "bg-slate-700/70 text-slate-300"}`}>
+            <span className={`relative z-10 mt-0.5 text-[10px] font-semibold px-2 py-0.5 rounded-full ${activeDay === "unscheduled" ? "bg-slate-100/10 text-slate-100" : "bg-slate-700/70 text-slate-300"}`}>
               {unscheduled.length} stop{unscheduled.length !== 1 ? "s" : ""}
             </span>
           </button>
@@ -1106,7 +1106,7 @@ export default function AdminItinerary() {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-white leading-none">{items.length} Stop{items.length !== 1 ? "s" : ""}</p>
+                    <p className="text-sm font-bold text-slate-100 leading-none">{items.length} Stop{items.length !== 1 ? "s" : ""}</p>
                     <p className="text-[11px] text-slate-500 mt-1">{reachedCount} reached · {grouped.days.length || 0} day{grouped.days.length !== 1 ? "s" : ""} planned</p>
                   </div>
                 </div>
@@ -1116,7 +1116,7 @@ export default function AdminItinerary() {
                       className="relative h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500 overflow-hidden"
                       style={{ width: `${(reachedCount / items.length) * 100}%` }}
                     >
-                      {reachedCount > 0 && <div className="absolute inset-y-0 w-1/3 bg-white/50 blur-[2px] itin-shimmer" />}
+                      {reachedCount > 0 && <div className="absolute inset-y-0 w-1/3 bg-slate-100/25 blur-[2px] itin-shimmer" />}
                     </div>
                   </div>
                   <span className="text-[11px] font-semibold text-emerald-400 shrink-0">{Math.round((reachedCount / items.length) * 100)}%</span>
@@ -1127,7 +1127,7 @@ export default function AdminItinerary() {
             )}
 
             <button type="button" onClick={() => setShowForm(true)}
-              className="ml-auto flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-sm font-semibold transition-all shadow-[0_4px_14px_rgba(16,185,129,0.25)] hover:shadow-[0_6px_18px_rgba(16,185,129,0.35)] hover:-translate-y-0.5">
+              className="ml-auto flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-sm font-semibold transition-all shadow-[0_4px_14px_rgba(249,115,22,0.25)] hover:shadow-[0_6px_18px_rgba(249,115,22,0.35)] hover:-translate-y-0.5">
               <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
               </svg>

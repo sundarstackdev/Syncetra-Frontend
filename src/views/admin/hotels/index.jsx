@@ -38,7 +38,7 @@ const MAX_MEDIA = 10;
 
 // Matches the height/shape of SearchableSelect's trigger (SYNC_SELECT_TRIGGER) so
 // dropdowns and text/number inputs line up in the same grid row.
-const inputCls = "w-full min-h-[2.75rem] px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors";
+const inputCls = "w-full min-h-[2.75rem] px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors";
 const labelCls = "block text-xs font-medium text-slate-400 mb-1.5";
 
 const emptyFood = () => ({ available: false, menu: [], perPersonCost: "" });
@@ -288,9 +288,9 @@ function ComplimentaryEditor({ tripId, items, onChange }) {
         <SingleImageUploader tripId={tripId} value={pendingImage} onChange={setPendingImage} />
         <input value={name} onChange={(e) => setName(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); add(); } }}
-          placeholder="Amenity name (e.g. Free WiFi)" className="flex-1 bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none" />
+          placeholder="Amenity name (e.g. Free WiFi)" className="flex-1 bg-transparent text-sm text-slate-100 placeholder-slate-500 focus:outline-none" />
         <button type="button" onClick={add} disabled={!name.trim()}
-          className="shrink-0 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-sm transition-colors">
+          className="shrink-0 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:text-slate-100 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-sm transition-colors">
           Add
         </button>
       </div>
@@ -332,7 +332,7 @@ function MenuItemEditor({ items, onChange }) {
                     if (e.key === "Enter") { e.preventDefault(); saveEdit(); }
                     if (e.key === "Escape") setEditingIndex(null);
                   }}
-                  className="bg-transparent text-xs text-white focus:outline-none w-20"
+                  className="bg-transparent text-xs text-slate-100 focus:outline-none w-20"
                 />
                 <button type="button" onClick={saveEdit} title="Save"
                   className="w-5 h-5 rounded-full bg-emerald-600/80 hover:bg-emerald-500 text-white flex items-center justify-center shrink-0 transition-colors">
@@ -379,7 +379,7 @@ function MenuItemEditor({ items, onChange }) {
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); add(); } }}
           placeholder="Type a dish name and press Enter…"
-          className="flex-1 min-w-0 bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none py-1"
+          className="flex-1 min-w-0 bg-transparent text-sm text-slate-100 placeholder-slate-500 focus:outline-none py-1"
         />
         <button type="button" onClick={add} disabled={!draft.trim()}
           className="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-30 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors">
@@ -418,7 +418,7 @@ function FoodDetailsEditor({ value, onChange }) {
                     placeholder="e.g. 150"
                     value={m.perPersonCost}
                     onChange={(e) => setMeal(meal, { perPersonCost: e.target.value })}
-                    className="w-28 min-h-[2.25rem] px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors"
+                    className="w-28 min-h-[2.25rem] px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors"
                   />
                 </div>
               )}
@@ -624,13 +624,13 @@ function HotelCard({ hotel, memberCount, onView, onEdit, onDelete }) {
         <div className="min-w-0 flex-1 flex flex-col">
           <div className="flex items-start justify-between gap-3 flex-wrap">
             <div className="min-w-0">
-              <p className="text-base font-bold text-white truncate">{hotel.hotelName}</p>
+              <p className="text-base font-bold text-slate-100 truncate">{hotel.hotelName}</p>
               {hotel.locationName && <p className="text-xs text-slate-500 mt-0.5 truncate">📍 {hotel.locationName}</p>}
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <PaymentStatusBadge hotel={hotel} />
               <div className="text-right px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-600/30"
-                style={{ boxShadow: "0 0 14px rgba(16,185,129,0.16)" }}>
+                style={{ boxShadow: "0 0 14px rgba(249,115,22,0.16)" }}>
                 <p className="text-[9px] text-emerald-400/80 uppercase tracking-wide">Total Cost</p>
                 <p className="font-black text-emerald-400 font-mono text-base leading-tight">{fmt(totalCost)}</p>
               </div>
@@ -647,7 +647,7 @@ function HotelCard({ hotel, memberCount, onView, onEdit, onDelete }) {
           <div className="flex items-center gap-2 mt-auto pt-3">
             <div className="flex items-center gap-2 ml-auto">
               <button type="button" onClick={() => onView(hotel)}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-700 hover:border-slate-600 text-xs font-medium transition-colors">
+                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:text-slate-100 hover:bg-slate-700 hover:border-slate-600 text-xs font-medium transition-colors">
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
@@ -655,7 +655,7 @@ function HotelCard({ hotel, memberCount, onView, onEdit, onDelete }) {
                 View
               </button>
               <button type="button" onClick={() => onEdit(hotel)}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-700 hover:border-slate-600 text-xs font-medium transition-colors">
+                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:text-slate-100 hover:bg-slate-700 hover:border-slate-600 text-xs font-medium transition-colors">
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                 </svg>

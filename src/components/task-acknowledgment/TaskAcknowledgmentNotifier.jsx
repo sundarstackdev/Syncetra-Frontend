@@ -183,7 +183,7 @@ function TaskCard({ task, onResponded, onClose }) {
 
         {/* Task info card */}
         <div className="rounded-xl p-3.5 border border-amber-700/20" style={{ background: "rgba(120,53,15,0.12)" }}>
-          <p className="font-bold text-white text-sm leading-snug">{task.title}</p>
+          <p className="font-bold text-slate-100 text-sm leading-snug">{task.title}</p>
           {task.description && (
             <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">{task.description}</p>
           )}
@@ -200,7 +200,7 @@ function TaskCard({ task, onResponded, onClose }) {
             onChange={(e) => { setComment(e.target.value); setError(""); }}
             placeholder="Add your acknowledgment comment…"
             rows={2}
-            className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:border-amber-600/60 focus:outline-none transition-colors resize-none"
+            className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:border-amber-600/60 focus:outline-none transition-colors resize-none"
           />
           {error && <p className="text-red-400 text-[11px] mt-1">{error}</p>}
         </div>
@@ -321,7 +321,7 @@ export default function TaskAcknowledgmentNotifier() {
   return (
     <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm px-3 py-4 sm:px-4">
       <div
-        className="w-full max-w-md flex flex-col rounded-2xl overflow-hidden shadow-2xl"
+        className="w-full max-w-md flex flex-col rounded-2xl overflow-hidden shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)]"
         style={{
           background: "linear-gradient(160deg,#080e1a,#0f1926)",
           border: "1px solid rgba(245,158,11,0.2)",
@@ -337,7 +337,7 @@ export default function TaskAcknowledgmentNotifier() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500" />
             </span>
-            <h2 className="font-bold text-sm text-white">Task Assignments</h2>
+            <h2 className="font-bold text-sm text-slate-100">Task Assignments</h2>
             <span className="text-[10px] bg-amber-700/30 text-amber-400 border border-amber-700/40 px-2 py-0.5 rounded-full font-semibold">
               {visibleTasks.length} pending
             </span>

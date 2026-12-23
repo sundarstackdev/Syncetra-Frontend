@@ -54,7 +54,7 @@ const FUND_SOURCE_LABEL = {
   sponsor: "Sponsor Fund",
 };
 
-const inputCls = "w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors";
+const inputCls = "w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors";
 
 /* ─── Image helpers ──────────────────────────────────────────────────────────── */
 const toBase64 = (file) =>
@@ -117,7 +117,7 @@ function ImageField({ value, onChange, onPreview }) {
               <button
                 type="button"
                 onClick={() => inputRef.current?.click()}
-                className="text-[10px] px-2 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-colors"
+                className="text-[10px] px-2 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-300 hover:text-slate-100 transition-colors"
               >
                 Replace
               </button>
@@ -198,10 +198,10 @@ function EditModal({ expense, tripId, onClose, onSaved, onPreview }) {
 
   return createPortal(
     <div className="fixed inset-0 z-[200] flex items-start justify-center bg-black/70 backdrop-blur-sm px-4 py-6 overflow-y-auto">
-      <div className="bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden my-auto">
+      <div className="bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-md shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] overflow-hidden my-auto">
         <div className="h-1 bg-gradient-to-r from-amber-500 to-orange-400" />
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
-          <p className="font-bold text-white">Edit Expense</p>
+          <p className="font-bold text-slate-100">Edit Expense</p>
           <button type="button" onClick={onClose}
             className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-400 transition-colors">
             ×
@@ -296,7 +296,7 @@ function ImagePreviewModal({ src, onClose }) {
       onClick={onClose}
     >
       <div className="relative max-w-lg w-full" onClick={(e) => e.stopPropagation()}>
-        <ZoomableImage src={src} alt="Receipt" className="w-full rounded-2xl shadow-2xl border border-slate-700" />
+        <ZoomableImage src={src} alt="Receipt" className="w-full rounded-2xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] border border-slate-700" />
         <div className="absolute top-2 right-2 flex gap-2">
           <button type="button" onClick={handleDownload}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/70 hover:bg-emerald-700/90 text-white text-xs font-medium transition-colors backdrop-blur-sm">
@@ -499,7 +499,7 @@ export default function AdminExpenses() {
                     <div className="h-full rounded-full transition-all duration-700"
                       style={{
                         width: `${sponsorPct}%`,
-                        background: sponsorPct >= 90 ? "linear-gradient(90deg,#dc2626,#ef4444)" : "linear-gradient(90deg,#7c3aed,#a78bfa,#c4b5fd)",
+                        background: sponsorPct >= 90 ? "linear-gradient(90deg,#dc2626,#ef4444)" : "linear-gradient(90deg,#d97706,#d97706,#c4b5fd)",
                       }} />
                   </div>
                   <div className="flex justify-between mt-2 text-[10px] text-slate-500">
@@ -599,10 +599,10 @@ export default function AdminExpenses() {
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 rounded-lg text-sm font-medium transition-colors flex items-center gap-2"
+              className="px-5 py-2 bg-emerald-600 text-white hover:bg-emerald-500 disabled:opacity-60 rounded-lg text-sm font-medium transition-colors flex items-center gap-2"
             >
               {saving && (
-                <svg className="animate-spin w-4 h-4 text-white" fill="none" viewBox="0 0 24 24">
+                <svg className="animate-spin w-4 h-4 text-slate-100" fill="none" viewBox="0 0 24 24">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
                 </svg>
@@ -663,7 +663,7 @@ export default function AdminExpenses() {
                         >
                           <img src={x.imageUrl} alt="receipt" className="w-full h-full object-cover" />
                           <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                            <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                            <svg className="w-3.5 h-3.5 text-slate-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                               <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                               <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                             </svg>
@@ -674,7 +674,7 @@ export default function AdminExpenses() {
                         <button
                           type="button"
                           onClick={() => setEditExp(x)}
-                          className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white hover:bg-slate-700 text-xs font-medium transition-colors"
+                          className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-slate-100 hover:bg-slate-700 text-xs font-medium transition-colors"
                         >
                           <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />

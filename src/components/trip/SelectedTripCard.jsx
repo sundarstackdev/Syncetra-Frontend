@@ -19,14 +19,14 @@ export default function SelectedTripCard({
     <div
       className="rounded-2xl border animate-fade-in"
       style={{
-        background: "linear-gradient(135deg,rgba(15,23,42,0.95) 0%,rgba(30,41,59,0.9) 100%)",
-        border: "1px solid rgba(99,102,241,0.25)",
-        boxShadow: "0 0 0 1px rgba(99,102,241,0.1), 0 8px 32px rgba(0,0,0,0.4)",
+        background: "linear-gradient(135deg,rgba(255,255,255,0.95) 0%,rgba(255,255,255,0.9) 100%)",
+        border: "1px solid rgba(251,191,36,0.25)",
+        boxShadow: "0 0 0 1px rgba(251,191,36,0.1), 0 8px 32px rgba(0,0,0,0.4)",
       }}
     >
       <div
         className="border-b border-slate-800/80"
-        style={{ background: "linear-gradient(90deg,rgba(99,102,241,0.08) 0%,transparent 100%)" }}
+        style={{ background: "linear-gradient(90deg,rgba(251,191,36,0.08) 0%,transparent 100%)" }}
       >
         <div className="flex items-center justify-between gap-3 px-4 sm:px-5 pt-3 pb-2">
           <div className="flex items-center gap-2 min-w-0">
@@ -66,7 +66,7 @@ export default function SelectedTripCard({
           <div className="flex-1 p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
-                <h2 className="text-xl font-black text-white truncate">{selectedTrip.tripName}</h2>
+                <h2 className="text-xl font-black text-slate-100 truncate">{selectedTrip.tripName}</h2>
                 {selectedTrip.location?.name && (
                   <a
                     href={selectedTrip.location.url}

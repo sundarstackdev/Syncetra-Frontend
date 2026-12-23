@@ -15,13 +15,13 @@ function ScheduledAlarmToast({ toasts, onDismiss }) {
       {toasts.map((t) => (
         <div
           key={t.id}
-          className="pointer-events-auto bg-slate-800 border border-blue-500/50 rounded-xl px-4 py-3 shadow-2xl flex items-start gap-3 animate-slide-in"
+          className="pointer-events-auto bg-slate-800 border border-blue-500/50 rounded-xl px-4 py-3 shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] flex items-start gap-3 animate-slide-in"
           style={{ boxShadow: "0 0 24px rgba(59,130,246,0.25)" }}
         >
           <span className="text-2xl shrink-0">📅</span>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-semibold text-blue-300">New Alarm Scheduled</p>
-            <p className="text-sm text-white font-medium truncate">{t.title}</p>
+            <p className="text-sm text-slate-100 font-medium truncate">{t.title}</p>
             {t.description ? (
               <p className="text-xs text-slate-400 mt-0.5 truncate">{t.description}</p>
             ) : null}

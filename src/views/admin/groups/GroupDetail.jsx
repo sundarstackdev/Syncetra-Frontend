@@ -15,8 +15,8 @@ import { useTrip } from "../../../context/TripContext";
 import ZoomableImage from "../../../components/ui/ZoomableImage";
 
 const TRIP_LINK_BADGE = {
-  planned: "bg-blue-600/20 text-blue-400 border-blue-700/40 shadow-[0_0_14px_rgba(56,189,248,0.28)]",
-  active: "bg-emerald-600/20 text-emerald-400 border-emerald-700/40 shadow-[0_0_14px_rgba(52,211,153,0.32)]",
+  planned: "bg-blue-600/20 text-blue-400 border-blue-700/40 shadow-[0_0_14px_rgba(251,191,36,0.28)]",
+  active: "bg-emerald-600/20 text-emerald-400 border-emerald-700/40 shadow-[0_0_14px_rgba(251,146,60,0.32)]",
   completed: "bg-amber-600/20 text-amber-300 border-amber-700/40 shadow-[0_0_14px_rgba(251,191,36,0.32)]",
   cancelled: "bg-red-600/20 text-red-400 border-red-700/40 shadow-[0_0_14px_rgba(239,68,68,0.28)]",
 };
@@ -70,7 +70,7 @@ const INPUT_CLS =
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 const AVATAR_COLORS = [
-  ["#7c3aed","#a78bfa"], ["#0369a1","#38bdf8"], ["#065f46","#34d399"],
+  ["#d97706","#d97706"], ["#0369a1","#38bdf8"], ["#065f46","#c2410c"],
   ["#92400e","#fbbf24"], ["#9d174d","#f472b6"], ["#1e3a5f","#60a5fa"],
   ["#3b0764","#c084fc"], ["#7f1d1d","#f87171"],
 ];
@@ -90,7 +90,7 @@ function Avatar({ name, size = 28 }) {
   const [from, to] = avatarColor(name);
   return (
     <span
-      className="shrink-0 rounded-full flex items-center justify-center font-bold text-white"
+      className="shrink-0 rounded-full flex items-center justify-center font-bold text-slate-100"
       style={{
         width: size, height: size, fontSize: size * 0.36,
         background: `linear-gradient(135deg,${from},${to})`,
@@ -146,7 +146,7 @@ function UserPicker({ users, selectedUsers, onAdd, onRemove }) {
             return (
               <span
                 key={u.id}
-                className="inline-flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full text-xs font-semibold text-white transition-all"
+                className="inline-flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full text-xs font-semibold text-slate-100 transition-all"
                 style={{
                   background: `linear-gradient(135deg,${from}33,${to}22)`,
                   border: `1px solid ${to}55`,
@@ -158,7 +158,7 @@ function UserPicker({ users, selectedUsers, onAdd, onRemove }) {
                 <button
                   type="button"
                   onClick={() => onRemove(u)}
-                  className="ml-0.5 w-4 h-4 rounded-full flex items-center justify-center text-white/60 hover:text-white hover:bg-white/20 transition-colors text-[11px] leading-none"
+                  className="ml-0.5 w-4 h-4 rounded-full flex items-center justify-center text-slate-100/60 hover:text-slate-100 hover:bg-slate-100/10 transition-colors text-[11px] leading-none"
                   title="Remove"
                 >
                   ✕
@@ -198,7 +198,7 @@ function UserPicker({ users, selectedUsers, onAdd, onRemove }) {
 
       {/* Dropdown */}
       {open && (
-        <ul className="absolute z-40 left-0 right-0 top-full mt-1 max-h-56 overflow-y-auto bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl shadow-black/40 divide-y divide-slate-800/60">
+        <ul className="absolute z-40 left-0 right-0 top-full mt-1 max-h-56 overflow-y-auto bg-slate-900 border border-slate-700/80 rounded-2xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] shadow-black/40 divide-y divide-slate-800/60">
           {filtered.length === 0 ? (
             <li className="flex items-center gap-3 px-4 py-4 text-slate-500 text-sm">
               <span className="text-xl">🔍</span>
@@ -214,7 +214,7 @@ function UserPicker({ users, selectedUsers, onAdd, onRemove }) {
                 >
                   <Avatar name={u.name} size={34} />
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-white group-hover:text-cyan-300 transition-colors truncate">
+                    <p className="text-sm font-semibold text-slate-100 group-hover:text-cyan-300 transition-colors truncate">
                       {u.name}
                     </p>
                     <p className="text-xs text-slate-500 truncate">
@@ -352,7 +352,7 @@ export default function GroupDetail() {
     <div className="w-full max-w-none space-y-6">
       {popup}
       {/* Breadcrumb */}
-      <Link to="/admin/groups" className="text-sm text-slate-400 hover:text-white transition-colors">
+      <Link to="/admin/groups" className="text-sm text-slate-400 hover:text-slate-100 transition-colors">
         ← Groups
       </Link>
 
@@ -456,25 +456,25 @@ export default function GroupDetail() {
       <div className="relative rounded-2xl overflow-hidden border border-slate-700/80"
         style={{ background: "linear-gradient(135deg,#0f172a 60%,#0c1a2e 100%)" }}>
         {/* Accent top bar */}
-        <div className="h-0.5 w-full" style={{ background: "linear-gradient(90deg,#06b6d4,#818cf8,#ec4899)" }} />
+        <div className="h-0.5 w-full" style={{ background: "linear-gradient(90deg,#f97316,#d97706,#ec4899)" }} />
 
         <div className="p-5 sm:p-6">
           {/* Header */}
           <div className="flex items-center gap-3 mb-5">
             <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-              style={{ background: "linear-gradient(135deg,#164e63,#0e7490)", boxShadow: "0 0 16px rgba(6,182,212,0.3)" }}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              style={{ background: "linear-gradient(135deg,#164e63,#0e7490)", boxShadow: "0 0 16px rgba(249,115,22,0.3)" }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c2410c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
                 <line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
               </svg>
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="font-bold text-white text-base leading-tight">Add Members</h3>
+              <h3 className="font-bold text-slate-100 text-base leading-tight">Add Members</h3>
               <p className="text-xs text-slate-500 mt-0.5">Select one or more registered users to add to this group</p>
             </div>
             {selectedUsers.length > 0 && (
-              <span className="shrink-0 inline-flex items-center justify-center min-w-[1.6rem] h-6 px-2 rounded-full text-[11px] font-bold text-white"
-                style={{ background: "linear-gradient(135deg,#0891b2,#6366f1)" }}>
+              <span className="shrink-0 inline-flex items-center justify-center min-w-[1.6rem] h-6 px-2 rounded-full text-[11px] font-bold text-slate-100"
+                style={{ background: "linear-gradient(135deg,#0891b2,#fbbf24)" }}>
                 {selectedUsers.length}
               </span>
             )}
@@ -499,12 +499,12 @@ export default function GroupDetail() {
               <button
                 type="submit"
                 disabled={!selectedUsers.length || addLoading}
-                className="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed overflow-hidden"
+                className="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm text-slate-100 transition-all disabled:opacity-40 disabled:cursor-not-allowed overflow-hidden"
                 style={{
                   background: selectedUsers.length
-                    ? "linear-gradient(135deg,#0891b2,#6366f1)"
+                    ? "linear-gradient(135deg,#0891b2,#fbbf24)"
                     : "linear-gradient(135deg,#334155,#475569)",
-                  boxShadow: selectedUsers.length ? "0 0 20px rgba(6,182,212,0.35)" : "none",
+                  boxShadow: selectedUsers.length ? "0 0 20px rgba(249,115,22,0.35)" : "none",
                 }}
               >
                 {addLoading ? (

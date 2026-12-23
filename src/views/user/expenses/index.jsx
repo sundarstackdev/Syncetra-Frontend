@@ -29,7 +29,7 @@ function ImagePreviewModal({ src, onClose }) {
       onClick={onClose}
     >
       <div className="relative max-w-lg w-full" onClick={(e) => e.stopPropagation()}>
-        <ZoomableImage src={src} alt="Receipt" className="w-full rounded-2xl shadow-2xl border border-slate-700" />
+        <ZoomableImage src={src} alt="Receipt" className="w-full rounded-2xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] border border-slate-700" />
         <div className="absolute top-2 right-2 flex gap-2">
           <button type="button" onClick={handleDownload}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/70 hover:bg-emerald-700/90 text-white text-xs font-medium transition-colors backdrop-blur-sm">
@@ -120,7 +120,7 @@ export default function UserExpenses() {
                 <div className="h-full rounded-full transition-all duration-700"
                   style={{
                     width: `${sponsorPct}%`,
-                    background: sponsorPct >= 90 ? "linear-gradient(90deg,#dc2626,#ef4444)" : "linear-gradient(90deg,#7c3aed,#a78bfa,#c4b5fd)",
+                    background: sponsorPct >= 90 ? "linear-gradient(90deg,#dc2626,#ef4444)" : "linear-gradient(90deg,#d97706,#d97706,#c4b5fd)",
                   }} />
               </div>
               <div className="flex justify-between mt-2 text-[10px] text-slate-500">
@@ -188,7 +188,7 @@ export default function UserExpenses() {
                       className="shrink-0 w-12 h-12 rounded-xl overflow-hidden border border-slate-700 hover:border-emerald-600/60 transition-colors relative group">
                       <ZoomableImage src={x.imageUrl} alt="receipt" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                        <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <svg className="w-4 h-4 text-slate-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                         </svg>

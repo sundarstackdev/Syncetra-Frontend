@@ -50,8 +50,8 @@ export default defineConfig(({ mode }) => {
         name: "Syncetra",
         short_name: "Syncetra",
         description: "Smart trip coordination — alarms, expenses, attendance & more",
-        theme_color: "#059669",
-        background_color: "#0f172a",
+        theme_color: "#f97316",
+        background_color: "#fffaf2",
         display: "standalone",
         orientation: "portrait",
         // start_url with standalone display lets the app open as a full-screen

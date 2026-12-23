@@ -5,12 +5,12 @@ export function pollOptionGlowClass(index) {
 
 /** Per-option accent color — matches the glow color for that index. */
 export const OPT_COLORS = [
-  "#22d3ee", // 0 cyan
+  "#ea580c", // 0 cyan
   "#d946ef", // 1 fuchsia
   "#f59e0b", // 2 amber
-  "#34d399", // 3 emerald
+  "#c2410c", // 3 emerald
   "#fb7185", // 4 rose
-  "#818cf8", // 5 indigo
+  "#d97706", // 5 indigo
   "#fb923c", // 6 orange
   "#38bdf8", // 7 sky
 ];
@@ -19,7 +19,7 @@ export const OPT_COLORS = [
 export function pollOptionHeaderStyle(index) {
   const c = OPT_COLORS[Number(index) % 8];
   return {
-    background: `linear-gradient(110deg, ${c}28 0%, ${c}10 35%, rgba(2,6,23,0.92) 65%, rgba(15,23,42,0.6) 100%)`,
+    background: `linear-gradient(110deg, ${c}28 0%, ${c}10 35%, rgba(255,247,237,0.92) 65%, rgba(255,255,255,0.6) 100%)`,
     backgroundSize: "200% 100%",
     animation: "pollOptHeaderShimmer 5s ease-in-out infinite alternate",
   };

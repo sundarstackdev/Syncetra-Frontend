@@ -17,7 +17,7 @@ const introAfterAuth = (destination) => ({
 // ─── Shared field styles ──────────────────────────────────────────────────────
 const INPUT_CLS =
   "w-full mt-2 px-4 py-3 sm:py-3.5 rounded-xl bg-slate-950 border border-slate-600 " +
-  "focus:border-red-500 focus:ring-2 focus:ring-red-500/30 text-sm text-white placeholder-slate-500 outline-none transition-colors";
+  "focus:border-red-500 focus:ring-2 focus:ring-red-500/30 text-sm text-slate-100 placeholder-slate-500 outline-none transition-colors";
 const LABEL_CLS = "text-xs font-medium text-slate-400 uppercase tracking-wide";
 const LOGIN_BG_CSS = `
 @keyframes sl-liquid {
@@ -69,7 +69,7 @@ const LOGIN_BG_CSS = `
   100% { transform: scale(1) rotate(0deg); opacity: 1; }
 }
 .reg-shimmer-text {
-  background: linear-gradient(90deg, #f97316 0%, #fbbf24 25%, #fb923c 50%, #fbbf24 75%, #f97316 100%);
+  background: linear-gradient(90deg, #ea580c 0%, #d97706 25%, #f97316 50%, #d97706 75%, #ea580c 100%);
   background-size: 300% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -87,7 +87,7 @@ const LOGIN_BG_CSS = `
 @keyframes sb-fade-up   { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
 @keyframes sb-bar-drain { from{width:100%} to{width:0%} }
 .sb-title {
-  background: linear-gradient(90deg,#fbbf24,#fb923c,#fde047,#f59e0b,#fbbf24);
+  background: linear-gradient(90deg,#d97706,#ea580c,#f59e0b,#c2410c,#d97706);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -110,7 +110,7 @@ function SubmitBtn({ loading, label, loadingLabel }) {
     <button
       type="submit"
       disabled={loading}
-      className="w-full py-3 sm:py-3.5 rounded-xl font-bold text-white disabled:opacity-50 text-sm sm:text-base bg-gradient-to-r from-red-600 to-orange-500 hover:opacity-90 transition-opacity"
+      className="w-full py-3 sm:py-3.5 rounded-xl font-bold text-white disabled:opacity-50 text-sm sm:text-base bg-gradient-to-r from-orange-600 to-amber-500 hover:opacity-90 transition-opacity"
     >
       {loading ? loadingLabel : label}
     </button>
@@ -167,9 +167,9 @@ function SolarBurstRegPopup({ devSetupUrl, onClose }) {
   useEffect(() => { const t = setTimeout(onClose, 5000); return () => clearTimeout(t); }, [onClose]);
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center px-4"
-      style={{ background: "rgba(0,0,0,0.91)", backdropFilter: "blur(10px)", animation: "sb-backdrop 0.35s ease both" }}>
+      style={{ background: "rgba(255,247,237,0.88)", backdropFilter: "blur(10px)", animation: "sb-backdrop 0.35s ease both" }}>
       <div className="relative w-full max-w-sm rounded-3xl text-center overflow-hidden"
-        style={{ background: "linear-gradient(160deg,#0d0500 0%,#100802 100%)", border: "1px solid rgba(251,191,36,0.25)", boxShadow: "0 0 80px rgba(245,158,11,0.18), 0 0 40px rgba(249,115,22,0.1), 0 40px 80px rgba(0,0,0,0.85)", animation: "sb-card-pop 0.65s cubic-bezier(0.22,1.2,0.36,1) both" }}>
+        style={{ background: "linear-gradient(160deg,#ffffff 0%,#fff7ed 100%)", border: "1px solid rgba(251,146,60,0.35)", boxShadow: "0 24px 70px rgba(234,88,12,0.18), 0 8px 24px rgba(245,158,11,0.15)", animation: "sb-card-pop 0.65s cubic-bezier(0.22,1.2,0.36,1) both" }}>
         <SbEmberCanvas active />
         <div style={{ height: 2, background: "linear-gradient(90deg,transparent,#f59e0b,#fb923c,#f59e0b,transparent)" }} />
 
@@ -224,7 +224,7 @@ function SolarBurstRegPopup({ devSetupUrl, onClose }) {
           </div>
 
           <button onClick={onClose}
-            className="inline-flex items-center gap-2 px-7 py-2.5 rounded-xl text-sm font-bold text-slate-900 transition-all"
+            className="inline-flex items-center gap-2 px-7 py-2.5 rounded-xl text-sm font-bold text-stone-900 transition-all"
             style={{ background: "linear-gradient(135deg,#fbbf24,#f97316)", boxShadow: "0 0 24px rgba(245,158,11,0.45), 0 4px 12px rgba(249,115,22,0.3)", animation: "sb-fade-up 0.5s ease 0.9s both", opacity: 0 }}>
             🌟 Back to Sign In
           </button>
@@ -292,7 +292,7 @@ function ForgotPasswordFlow({ onBack }) {
   return (
     <div className="space-y-4 animate-slide-up">
       <div className="text-center">
-        <p className="text-sm font-semibold text-white">
+        <p className="text-sm font-semibold text-slate-100">
           {step === "email" ? "Forgot Password" : "Enter OTP"}
         </p>
         <p className="text-xs text-slate-500 mt-1">
@@ -447,13 +447,13 @@ export default function Login() {
   return (
     <div className="min-h-screen relative overflow-hidden flex items-center justify-center p-4 sm:p-6">
       {loading && (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-slate-950/85 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-white/80 backdrop-blur-sm">
           <SyncetraLoader size="md" />
           <p className="text-sm text-slate-300 font-medium">Signing in…</p>
         </div>
       )}
       <style>{LOGIN_BG_CSS}</style>
-      <div className="absolute inset-0 bg-gradient-to-br from-[#05090f] via-[#0c1124] to-[#1a0a24]" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#fffaf2] via-[#fff3e0] to-[#ffe8c7]" />
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute left-[14%] top-[24%] w-56 sm:w-80 h-56 sm:h-80 rounded-[48%_52%_40%_60%] bg-fuchsia-500/30 blur-3xl sl-liquid-a" />
         <div className="absolute right-[10%] top-[36%] w-64 sm:w-96 h-64 sm:h-96 rounded-[54%_46%_64%_36%] bg-cyan-500/28 blur-3xl sl-liquid-b" />
@@ -490,7 +490,7 @@ export default function Login() {
           </p>
         </div>
 
-        <div className="bg-slate-900/80 backdrop-blur-xl rounded-2xl border border-slate-700/80 shadow-2xl overflow-hidden">
+        <div className="bg-slate-900/80 backdrop-blur-xl rounded-2xl border border-slate-700/80 shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] overflow-hidden">
           {/* Tab bar — hidden in forgot mode */}
           {mode !== "forgot" && (
             <div className="flex p-1.5 m-3 rounded-xl bg-slate-800/80">
@@ -498,7 +498,7 @@ export default function Login() {
                 <button key={m} type="button" onClick={() => switchMode(m)}
                   className={`flex-1 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all capitalize ${
                     mode === m
-                      ? "bg-gradient-to-r from-red-600 to-orange-500 text-white shadow-lg"
+                      ? "bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-lg"
                       : "text-slate-400 hover:text-slate-300"
                   }`}>
                   {m === "login" ? "Sign In" : "Register"}

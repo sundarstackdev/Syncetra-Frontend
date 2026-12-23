@@ -337,7 +337,7 @@ function PollStatusSelect({ status, pollId, onStatusChange }) {
                 onClick={() => pick(s)}
                 className={`w-full flex items-center gap-2 px-2 py-1.5 text-left text-[11px] transition-colors ${
                   s === status
-                    ? "bg-slate-800 text-white"
+                    ? "bg-slate-800 text-slate-100"
                     : "text-slate-200 hover:bg-slate-800/80"
                 }`}
               >
@@ -387,18 +387,18 @@ function AnalyticsModal({ pollId, onClose }) {
       onClick={onClose}
     >
       <div
-        className="bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-2xl shadow-2xl max-h-[90vh] overflow-y-auto"
+        className="bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-2xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
         style={{
           boxShadow:
-            "0 0 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(148,163,184,0.08)",
+            "0 0 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(120,113,108,0.08)",
         }}
       >
         {/* ── Header ── */}
         <div className="sticky top-0 bg-slate-900/95 backdrop-blur-sm border-b border-slate-800 px-5 pt-5 pb-4 rounded-t-2xl z-10">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h3 className="font-bold text-lg text-white tracking-tight">
+              <h3 className="font-bold text-lg text-slate-100 tracking-tight">
                 Poll Analytics
               </h3>
               {data?.poll && (
@@ -427,7 +427,7 @@ function AnalyticsModal({ pollId, onClose }) {
               <p className="text-xs text-slate-400 leading-relaxed mb-1.5">
                 {data.poll.question}
               </p>
-              <p className="text-base font-bold text-white leading-snug">
+              <p className="text-base font-bold text-slate-100 leading-snug">
                 {data.poll.title}
               </p>
             </div>
@@ -445,7 +445,7 @@ function AnalyticsModal({ pollId, onClose }) {
                 </div>
                 <div
                   className="rounded-xl p-4 text-center border border-emerald-700/30"
-                  style={{ background: "rgba(16,185,129,0.06)" }}
+                  style={{ background: "rgba(249,115,22,0.06)" }}
                 >
                   <p className="text-3xl font-black text-emerald-400 tabular-nums leading-none mb-1.5">
                     {data.totalVotes}
@@ -470,7 +470,7 @@ function AnalyticsModal({ pollId, onClose }) {
                       className="h-full rounded-full bg-gradient-to-r from-emerald-700 to-emerald-400 transition-all duration-700"
                       style={{
                         width: `${participationPct}%`,
-                        boxShadow: "0 0 8px rgba(16,185,129,0.4)",
+                        boxShadow: "0 0 8px rgba(249,115,22,0.4)",
                       }}
                     />
                   </div>
@@ -509,7 +509,7 @@ function AnalyticsModal({ pollId, onClose }) {
                 const barGradient = isLeadingOpt
                   ? isCompleted
                     ? "linear-gradient(90deg,#92400e,#f59e0b,#fde047,#f59e0b)"
-                    : "linear-gradient(90deg,#065f46,#10b981,#34d399)"
+                    : "linear-gradient(90deg,#065f46,#f97316,#c2410c)"
                   : "linear-gradient(90deg,#334155,#475569)";
 
                 return (
@@ -525,9 +525,9 @@ function AnalyticsModal({ pollId, onClose }) {
                     style={{
                       background: isLeadingOpt
                         ? isCompleted
-                          ? "linear-gradient(135deg,rgba(120,53,15,0.15) 0%,rgba(15,23,42,0.9) 100%)"
-                          : "linear-gradient(135deg,rgba(6,78,59,0.15) 0%,rgba(15,23,42,0.9) 100%)"
-                        : "rgba(30,41,59,0.4)",
+                          ? "linear-gradient(135deg,rgba(120,53,15,0.15) 0%,rgba(255,255,255,0.9) 100%)"
+                          : "linear-gradient(135deg,rgba(6,78,59,0.15) 0%,rgba(255,255,255,0.9) 100%)"
+                        : "rgba(255,255,255,0.4)",
                     }}
                   >
                     <div className="p-4">
@@ -544,7 +544,7 @@ function AnalyticsModal({ pollId, onClose }) {
                             {isCompleted ? "Winner" : "Leading"}
                           </span>
                         )}
-                        <span className="text-sm font-semibold text-white flex-1 leading-snug min-w-0 break-words">
+                        <span className="text-sm font-semibold text-slate-100 flex-1 leading-snug min-w-0 break-words">
                           {opt.label}
                         </span>
                         <span
@@ -571,7 +571,7 @@ function AnalyticsModal({ pollId, onClose }) {
                             boxShadow: isLeadingOpt
                               ? isCompleted
                                 ? "0 0 10px rgba(245,158,11,0.5)"
-                                : "0 0 10px rgba(16,185,129,0.45)"
+                                : "0 0 10px rgba(249,115,22,0.45)"
                               : "none",
                           }}
                         />
@@ -663,7 +663,7 @@ function ViewPollModal({ poll, trips, onClose }) {
       onClick={onClose}
     >
       <div
-        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-4xl shadow-2xl max-h-[92vh] overflow-y-auto"
+        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-4xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] max-h-[92vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-3 border-b border-slate-800">
@@ -681,9 +681,9 @@ function ViewPollModal({ poll, trips, onClose }) {
                 <span
                   className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full"
                   style={{
-                    background: "rgba(139,92,246,0.12)",
-                    border: "1px solid rgba(139,92,246,0.3)",
-                    boxShadow: "0 0 8px rgba(139,92,246,0.12)",
+                    background: "rgba(245,158,11,0.12)",
+                    border: "1px solid rgba(245,158,11,0.3)",
+                    boxShadow: "0 0 8px rgba(245,158,11,0.12)",
                   }}
                 >
                   <span
@@ -722,9 +722,9 @@ function ViewPollModal({ poll, trips, onClose }) {
           <div
             className="rounded-xl overflow-hidden"
             style={{
-              border: "1px solid rgba(16,185,129,0.18)",
+              border: "1px solid rgba(249,115,22,0.18)",
               background:
-                "linear-gradient(135deg,rgba(16,185,129,0.05) 0%,rgba(2,6,23,0.6) 100%)",
+                "linear-gradient(135deg,rgba(249,115,22,0.05) 0%,rgba(255,247,237,0.6) 100%)",
             }}
           >
             {/* Header strip */}
@@ -732,8 +732,8 @@ function ViewPollModal({ poll, trips, onClose }) {
               className="flex items-center gap-2.5 px-4 py-2.5"
               style={{
                 background:
-                  "linear-gradient(90deg,rgba(16,185,129,0.14) 0%,rgba(16,185,129,0.03) 80%,transparent 100%)",
-                borderBottom: "1px solid rgba(16,185,129,0.12)",
+                  "linear-gradient(90deg,rgba(249,115,22,0.14) 0%,rgba(249,115,22,0.03) 80%,transparent 100%)",
+                borderBottom: "1px solid rgba(249,115,22,0.12)",
               }}
             >
               <svg
@@ -741,7 +741,7 @@ function ViewPollModal({ poll, trips, onClose }) {
                 height="13"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#10b981"
+                stroke="#f97316"
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -754,7 +754,7 @@ function ViewPollModal({ poll, trips, onClose }) {
                 className="text-[10px] font-black tracking-[0.28em] uppercase"
                 style={{
                   background:
-                    "linear-gradient(90deg,#10b981,#34d399,#6ee7b7,#34d399,#10b981)",
+                    "linear-gradient(90deg,#f97316,#c2410c,#c2410c,#c2410c,#f97316)",
                   backgroundSize: "200% auto",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
@@ -771,7 +771,7 @@ function ViewPollModal({ poll, trips, onClose }) {
                 className="w-0.5 rounded-full shrink-0 mt-1 self-stretch"
                 style={{
                   background:
-                    "linear-gradient(180deg,#10b981,#34d399,transparent)",
+                    "linear-gradient(180deg,#f97316,#c2410c,transparent)",
                   animation: "qBorderPulse 2.5s ease-in-out infinite",
                 }}
               />
@@ -808,7 +808,7 @@ function ViewPollModal({ poll, trips, onClose }) {
                     >
                       <div className="flex items-center gap-3 mb-2">
                         <span
-                          className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-black text-slate-900"
+                          className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-black text-stone-900"
                           style={{
                             background: `linear-gradient(135deg, ${OPT_COLORS[i % 8]}, ${OPT_COLORS[i % 8]}88)`,
                             boxShadow: `0 0 10px ${OPT_COLORS[i % 8]}55`,
@@ -979,7 +979,7 @@ function EditPollModal({ poll, trips, onClose, onSaved, isSuperAdmin }) {
   };
 
   const inputCls =
-    "w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500";
+    "w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder-slate-500";
   const trip =
     poll.tripId && trips.find((t) => String(t._id) === String(poll.tripId));
 
@@ -989,7 +989,7 @@ function EditPollModal({ poll, trips, onClose, onSaved, isSuperAdmin }) {
       onClick={onClose}
     >
       <div
-        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-4xl shadow-2xl max-h-[95vh] overflow-y-auto"
+        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-4xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] max-h-[95vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-5 pt-5 pb-3 border-b border-slate-800">
@@ -1166,7 +1166,7 @@ function EditPollModal({ poll, trips, onClose, onSaved, isSuperAdmin }) {
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 rounded-lg font-medium text-sm"
+              className="px-5 py-2 bg-emerald-600 text-white hover:bg-emerald-500 disabled:opacity-50 rounded-lg font-medium text-sm"
             >
               {saving ? "Saving…" : "Save changes"}
             </button>
@@ -1264,7 +1264,7 @@ function CreatePollModal({ onClose, onCreated, trips }) {
   };
 
   const inputCls =
-    "w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500";
+    "w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder-slate-500";
 
   return (
     <div
@@ -1272,7 +1272,7 @@ function CreatePollModal({ onClose, onCreated, trips }) {
       onClick={onClose}
     >
       <div
-        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-4xl shadow-2xl max-h-[95vh] overflow-y-auto"
+        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-4xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] max-h-[95vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-5 pt-5 pb-3 border-b border-slate-800">
@@ -1416,7 +1416,7 @@ function CreatePollModal({ onClose, onCreated, trips }) {
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 rounded-lg font-medium text-sm"
+              className="px-5 py-2 bg-emerald-600 text-white hover:bg-emerald-500 disabled:opacity-50 rounded-lg font-medium text-sm"
             >
               {saving ? "Creating…" : "Create Poll"}
             </button>
@@ -1491,7 +1491,7 @@ function PollCard({
           {/* Title row — stats pinned top-right */}
           <div className="flex items-start justify-between gap-3 mb-2">
             <div className="min-w-0 flex-1 pr-1">
-              <h3 className="font-semibold text-base sm:text-lg text-white leading-snug break-words">
+              <h3 className="font-semibold text-base sm:text-lg text-slate-100 leading-snug break-words">
                 {poll.title}
               </h3>
               <div className="flex flex-wrap items-center gap-2 mt-2">
@@ -1510,9 +1510,9 @@ function PollCard({
                       <span
                         className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full shrink-0"
                         style={{
-                          background: "rgba(139,92,246,0.12)",
-                          border: "1px solid rgba(139,92,246,0.3)",
-                          boxShadow: "0 0 8px rgba(139,92,246,0.12)",
+                          background: "rgba(245,158,11,0.12)",
+                          border: "1px solid rgba(245,158,11,0.3)",
+                          boxShadow: "0 0 8px rgba(245,158,11,0.12)",
                         }}
                       >
                         <span
@@ -1622,7 +1622,7 @@ function PollCard({
                       <div className="flex items-center gap-2.5 mb-2">
                         {/* Colored number circle */}
                         <span
-                          className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-black text-slate-900"
+                          className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-black text-stone-900"
                           style={{
                             background: `linear-gradient(135deg, ${OPT_COLORS[i % 8]}, ${OPT_COLORS[i % 8]}88)`,
                             boxShadow: `0 0 8px ${OPT_COLORS[i % 8]}50`,
@@ -1675,7 +1675,7 @@ function PollCard({
                               isLeading && status === "completed"
                                 ? "0 0 8px rgba(245,158,11,0.5)"
                                 : isLeading
-                                  ? "0 0 8px rgba(16,185,129,0.5)"
+                                  ? "0 0 8px rgba(249,115,22,0.5)"
                                   : "none",
                           }}
                         />
@@ -1827,7 +1827,7 @@ export default function AdminPolls() {
         isSuperAdmin ? (
           <button
             onClick={() => setShowCreate(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 rounded-xl text-sm font-medium transition-colors"
+            className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white hover:bg-emerald-500 rounded-xl text-sm font-medium transition-colors"
           >
             <IconPlus /> New Poll
           </button>

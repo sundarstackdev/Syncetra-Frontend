@@ -21,7 +21,7 @@ export default function TaskNotificationPopup() {
 
   return createPortal(
     <div className="fixed inset-0 z-[500] flex items-center justify-center bg-black/70 backdrop-blur-sm px-4">
-      <div className="bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden animate-[fadeSlideUp_0.3s_ease-out_both]">
+      <div className="bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-sm shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] overflow-hidden animate-[fadeSlideUp_0.3s_ease-out_both]">
         <style>{`
           @keyframes fadeSlideUp {
             0% { opacity: 0; transform: translateY(24px) scale(0.97); }
@@ -40,7 +40,7 @@ export default function TaskNotificationPopup() {
             </svg>
           </div>
           <div>
-            <p className="text-white font-bold text-sm">New Task Assigned</p>
+            <p className="text-slate-100 font-bold text-sm">New Task Assigned</p>
             <p className="text-emerald-400 text-xs font-medium">Action required</p>
           </div>
           {notifications.length > 1 && (
@@ -57,7 +57,7 @@ export default function TaskNotificationPopup() {
               <span className="text-emerald-300 font-semibold">{firstName}</span>
               {" "}has assigned you a task
               {current.tripName ? (
-                <> for <span className="text-white font-semibold">{current.tripName}</span></>
+                <> for <span className="text-slate-100 font-semibold">{current.tripName}</span></>
               ) : null}
               . Kindly respond now.
             </p>
@@ -65,7 +65,7 @@ export default function TaskNotificationPopup() {
             {current.title && (
               <div className="flex items-start gap-2">
                 <span className="w-0.5 self-stretch bg-emerald-500 rounded-full shrink-0 mt-0.5" />
-                <p className="text-white text-sm font-medium">{current.title}</p>
+                <p className="text-slate-100 text-sm font-medium">{current.title}</p>
               </div>
             )}
           </div>

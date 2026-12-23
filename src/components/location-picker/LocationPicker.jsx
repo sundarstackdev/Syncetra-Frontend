@@ -139,7 +139,7 @@ export default function LocationPicker({ value, onChange }) {
             onChange={handleInput}
             onFocus={() => query.length >= 3 && doSearch(query)}
             placeholder="Search location (city, landmark…)"
-            className="w-full pl-9 pr-8 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors"
+            className="w-full pl-9 pr-8 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors"
           />
           {(searching) && (
             <span className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs animate-pulse">…</span>
@@ -148,7 +148,7 @@ export default function LocationPicker({ value, onChange }) {
             <button
               type="button"
               onClick={clear}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white text-lg leading-none"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-100 text-lg leading-none"
             >
               ×
             </button>
@@ -157,7 +157,7 @@ export default function LocationPicker({ value, onChange }) {
 
         {/* Search results dropdown */}
         {results.length > 0 && (
-          <ul className="absolute z-[9999] top-full left-0 right-0 mt-1 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl overflow-hidden">
+          <ul className="absolute z-[9999] top-full left-0 right-0 mt-1 bg-slate-900 border border-slate-700 rounded-xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] overflow-hidden">
             {results.map((r) => (
               <li key={r.place_id}>
                 <button
@@ -165,7 +165,7 @@ export default function LocationPicker({ value, onChange }) {
                   onMouseDown={() => pickResult(r)}
                   className="w-full text-left px-4 py-2.5 hover:bg-slate-800 transition-colors border-b border-slate-800 last:border-0"
                 >
-                  <p className="text-sm text-white truncate">{r.display_name.split(",")[0]}</p>
+                  <p className="text-sm text-slate-100 truncate">{r.display_name.split(",")[0]}</p>
                   <p className="text-xs text-slate-500 truncate mt-0.5">{r.display_name}</p>
                 </button>
               </li>
@@ -180,8 +180,8 @@ export default function LocationPicker({ value, onChange }) {
         style={{
           height: 300,
           position: "relative",
-          border: "2px solid rgba(99,102,241,0.35)",
-          boxShadow: "0 0 0 1px rgba(99,102,241,0.1), 0 4px 20px rgba(0,0,0,0.3)",
+          border: "2px solid rgba(251,191,36,0.35)",
+          boxShadow: "0 0 0 1px rgba(251,191,36,0.1), 0 4px 20px rgba(0,0,0,0.3)",
         }}
         onClick={() => setResults([])}
       >
@@ -222,7 +222,7 @@ export default function LocationPicker({ value, onChange }) {
         <div className="flex items-start gap-3 px-3.5 py-3 rounded-xl bg-emerald-900/20 border border-emerald-700/30 animate-fade-in">
           <span className="text-emerald-400 text-lg shrink-0 mt-0.5">📍</span>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-white truncate">{value.name.split(",")[0]}</p>
+            <p className="text-sm font-semibold text-slate-100 truncate">{value.name.split(",")[0]}</p>
             <p className="text-xs text-slate-400 mt-0.5 truncate">{value.name}</p>
             <p className="text-[11px] text-slate-500 font-mono mt-1">
               {value.lat.toFixed(5)}, {value.lng.toFixed(5)}

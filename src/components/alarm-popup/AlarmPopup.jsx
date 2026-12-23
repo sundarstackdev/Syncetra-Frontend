@@ -170,13 +170,13 @@ export default function AlarmPopup({ alarm, onStopped }) {
     <div className="fixed inset-0 z-[9999] bg-red-700 flex flex-col items-center justify-center p-6">
       <div className="text-center mb-8">
         <div className="text-6xl mb-4">🚨</div>
-        <h2 className="text-3xl font-black uppercase tracking-wide text-white">
+        <h2 className="text-3xl font-black uppercase tracking-wide text-slate-100">
           {alarm.title}
         </h2>
         {alarm.description && (
-          <p className="text-white/90 mt-2 text-lg">{alarm.description}</p>
+          <p className="text-slate-100/90 mt-2 text-lg">{alarm.description}</p>
         )}
-        <p className="text-white/80 mt-4 text-sm">
+        <p className="text-slate-100/80 mt-4 text-sm">
           Enter the 4-digit code from your group admin to stop this alarm
         </p>
       </div>
@@ -202,7 +202,7 @@ export default function AlarmPopup({ alarm, onStopped }) {
         <button
           type="submit"
           disabled={code.length !== 4 || loading}
-          className="w-full mt-4 py-4 rounded-xl bg-slate-900 text-white font-bold text-lg disabled:opacity-50"
+          className="w-full mt-4 py-4 rounded-xl bg-slate-900 text-slate-100 font-bold text-lg disabled:opacity-50"
         >
           {loading ? "Checking..." : "STOP ALARM"}
         </button>

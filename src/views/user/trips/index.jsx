@@ -159,9 +159,9 @@ function TripStatusText({ type, compact = false }) {
   const icon = isCompleted ? "🏁" : "🚀";
   const grad = isCompleted
     ? "linear-gradient(90deg,#f59e0b,#fcd34d,#f59e0b,#d97706,#f59e0b)"
-    : "linear-gradient(90deg,#10b981,#6ee7b7,#10b981,#059669,#10b981)";
-  const border = isCompleted ? "1px solid rgba(245,158,11,0.35)"  : "1px solid rgba(16,185,129,0.35)";
-  const bg     = isCompleted ? "rgba(245,158,11,0.07)"            : "rgba(16,185,129,0.07)";
+    : "linear-gradient(90deg,#f97316,#c2410c,#f97316,#ea580c,#f97316)";
+  const border = isCompleted ? "1px solid rgba(245,158,11,0.35)"  : "1px solid rgba(249,115,22,0.35)";
+  const bg     = isCompleted ? "rgba(245,158,11,0.07)"            : "rgba(249,115,22,0.07)";
   const shimmer = {
     background: grad,
     backgroundSize: "200% auto",
@@ -182,7 +182,7 @@ function TripStatusText({ type, compact = false }) {
   }
 
   return (
-    <div className="rounded-2xl p-5 flex items-center gap-4" style={{ border, background: `linear-gradient(135deg,${bg} 0%,rgba(15,23,42,0.9) 100%)` }}>
+    <div className="rounded-2xl p-5 flex items-center gap-4" style={{ border, background: `linear-gradient(135deg,${bg} 0%,rgba(255,255,255,0.9) 100%)` }}>
       <span className="text-3xl leading-none">{icon}</span>
       <div>
         <p className="text-[10px] uppercase tracking-widest text-slate-500 mb-1.5 font-semibold">Trip Status</p>
@@ -233,7 +233,7 @@ function TripCountdownFull({ trip }) {
     <div
       className="rounded-2xl p-5 relative overflow-hidden"
       style={{
-        background: `linear-gradient(135deg, rgba(${glow}, 0.12) 0%, rgba(15,23,42,0.9) 60%, rgba(${glow}, 0.06) 100%)`,
+        background: `linear-gradient(135deg, rgba(${glow}, 0.12) 0%, rgba(255,255,255,0.9) 60%, rgba(${glow}, 0.06) 100%)`,
         border: `1px solid rgba(${glow}, 0.25)`,
         boxShadow: `0 0 30px rgba(${glow}, 0.1)`,
         backgroundSize: "300% 300%",
@@ -276,7 +276,7 @@ function TripViewModal({ trip, onClose }) {
       onClick={onClose}
     >
       <div
-        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
+        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] overflow-hidden max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cover banner */}
@@ -291,13 +291,13 @@ function TripViewModal({ trip, onClose }) {
               <IconClose />
             </button>
             <div className="absolute bottom-0 left-0 right-0 px-5 pb-4 pointer-events-none">
-              <h2 className="text-2xl font-bold text-white">{trip.tripName}</h2>
+              <h2 className="text-2xl font-bold text-slate-100">{trip.tripName}</h2>
             </div>
           </div>
         ) : (
           <div className="flex items-center justify-between px-5 pt-5 pb-3 border-b border-slate-800">
             <div>
-              <h2 className="text-xl font-bold text-white">{trip.tripName}</h2>
+              <h2 className="text-xl font-bold text-slate-100">{trip.tripName}</h2>
             </div>
             <button onClick={onClose} className="p-1.5 rounded-full hover:bg-slate-800 text-slate-400 transition-colors">
               <IconClose />

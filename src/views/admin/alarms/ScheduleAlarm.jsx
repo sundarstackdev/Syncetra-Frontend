@@ -323,7 +323,7 @@ export default function ScheduleAlarm() {
           <button
             type="submit"
             disabled={loading}
-            className="flex-1 px-6 py-3 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 font-semibold text-white disabled:opacity-50 hover:shadow-lg hover:shadow-red-900/30 transition-all"
+            className="flex-1 px-6 py-3 rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 font-semibold text-white disabled:opacity-50 hover:shadow-lg hover:shadow-red-900/30 transition-all"
           >
             {loading ? "Saving..." : "Schedule Alarm"}
           </button>

@@ -33,7 +33,7 @@ import { groupItineraryByDay } from "../../../utils/itineraryDays";
 const ITIN_KF = `
 @keyframes itinFadeUpCard   { from{opacity:0;transform:translateY(16px) scale(0.98)} to{opacity:1;transform:translateY(0) scale(1)} }
 @keyframes itinDayContentIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
-@keyframes itinTabGlow      { 0%,100%{box-shadow:0 8px 20px -4px rgba(16,185,129,0.45)} 50%{box-shadow:0 10px 30px -2px rgba(16,185,129,0.7)} }
+@keyframes itinTabGlow      { 0%,100%{box-shadow:0 8px 20px -4px rgba(249,115,22,0.45)} 50%{box-shadow:0 10px 30px -2px rgba(249,115,22,0.7)} }
 @keyframes itinTabGlowAmber { 0%,100%{box-shadow:0 8px 20px -4px rgba(245,158,11,0.45)} 50%{box-shadow:0 10px 30px -2px rgba(245,158,11,0.7)} }
 @keyframes itinShimmerSweep { 0%{transform:translateX(-120%)} 100%{transform:translateX(280%)} }
 @keyframes itinReachedPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
@@ -57,8 +57,8 @@ function PathConnector({ reached }) {
       <div className="relative w-[3px] h-full rounded-full bg-slate-800/80 overflow-hidden">
         {reached ? (
           <>
-            <div className="absolute inset-0 bg-gradient-to-b from-emerald-500 via-emerald-400 to-teal-400 rounded-full shadow-[0_0_6px_rgba(16,185,129,0.5)]" />
-            <div className="itin-travel-dot absolute left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_8px_3px_rgba(16,185,129,0.75)]" />
+            <div className="absolute inset-0 bg-gradient-to-b from-emerald-500 via-emerald-400 to-teal-400 rounded-full shadow-[0_0_6px_rgba(249,115,22,0.5)]" />
+            <div className="itin-travel-dot absolute left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_8px_3px_rgba(249,115,22,0.75)]" />
           </>
         ) : (
           <div className="absolute inset-0 itin-dash-track" />
@@ -73,7 +73,7 @@ function ImagePreview({ src, onClose }) {
   return createPortal(
     <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/85 backdrop-blur-sm px-4" onClick={onClose}>
       <div className="relative max-w-lg w-full" onClick={(e) => e.stopPropagation()}>
-        <ZoomableImage src={src} alt="Preview" className="w-full rounded-2xl shadow-2xl border border-slate-700" />
+        <ZoomableImage src={src} alt="Preview" className="w-full rounded-2xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] border border-slate-700" />
         <button type="button" onClick={onClose}
           className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-red-600/80 transition-colors">
           ×
@@ -127,7 +127,7 @@ function SatelliteMapView({ lat, lng, name, compact = false }) {
       ).addTo(mapInstance);
 
       const icon = L.divIcon({
-        html: `<div style="width:14px;height:14px;background:#10b981;border:2.5px solid #fff;border-radius:50%;box-shadow:0 0 0 4px rgba(16,185,129,0.35);"></div>`,
+        html: `<div style="width:14px;height:14px;background:#f97316;border:2.5px solid #fff;border-radius:50%;box-shadow:0 0 0 4px rgba(249,115,22,0.35);"></div>`,
         iconSize: [14, 14], iconAnchor: [7, 7], className: "",
       });
       L.marker([lat, lng], { icon, interactive: false }).addTo(mapInstance);
@@ -145,12 +145,12 @@ function SatelliteMapView({ lat, lng, name, compact = false }) {
       {!compact && (
         <div className="absolute top-2 left-2 flex items-center gap-1.5 bg-black/70 backdrop-blur-sm rounded-lg px-2.5 py-1 pointer-events-none">
           <span className="text-emerald-400 text-[10px]">🛰</span>
-          <span className="text-[10px] font-semibold text-white/80 uppercase tracking-wide">Satellite View</span>
+          <span className="text-[10px] font-semibold text-slate-100/80 uppercase tracking-wide">Satellite View</span>
         </div>
       )}
       {name && (
         <div className="absolute bottom-2 left-2 right-2 bg-black/70 backdrop-blur-sm rounded-lg px-2.5 py-1.5 pointer-events-none">
-          <p className="text-xs text-white/80 truncate">📍 {name}</p>
+          <p className="text-xs text-slate-100/80 truncate">📍 {name}</p>
         </div>
       )}
     </div>
@@ -178,7 +178,7 @@ function ItineraryViewModal({ item, onClose, onPreview }) {
             {item.sequenceOrder ?? item.orderNo ?? 0}
           </div>
           <div className="flex-1 min-w-0">
-            <p className={`font-bold text-lg leading-tight ${reached ? "line-through text-slate-400" : "text-white"}`}>{item.pointName}</p>
+            <p className={`font-bold text-lg leading-tight ${reached ? "line-through text-slate-400" : "text-slate-100"}`}>{item.pointName}</p>
             {item.locationName && <p className="text-xs text-slate-500 mt-0.5 truncate">📍 {item.locationName}</p>}
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -186,7 +186,7 @@ function ItineraryViewModal({ item, onClose, onPreview }) {
               <span className="text-sm font-bold px-3 py-1 rounded-full bg-emerald-900/40 border border-emerald-600/50 text-emerald-400">✓ Reached</span>
             )}
             <button type="button" onClick={onClose}
-              className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-white transition-colors">×</button>
+              className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-slate-100 transition-colors">×</button>
           </div>
         </div>
 
@@ -210,7 +210,7 @@ function ItineraryViewModal({ item, onClose, onPreview }) {
               {item.visitTime && (
                 <div className="flex flex-col items-center gap-1">
                   <span className="text-[9px] font-bold uppercase tracking-widest text-emerald-500/70">Start Time</span>
-                  <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-900/20 border border-emerald-600/40 shadow-[0_0_10px_rgba(16,185,129,0.25)]">
+                  <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-900/20 border border-emerald-600/40 shadow-[0_0_10px_rgba(249,115,22,0.25)]">
                     <svg className="w-3 h-3 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <circle cx="12" cy="12" r="9" /><path strokeLinecap="round" d="M12 7v5l3 3" />
                     </svg>
@@ -359,7 +359,7 @@ function UserTimelineCard({ item, index, total, onView, onPreview }) {
       <div className="flex-1 min-w-0 pb-2.5">
         <div className={`flex items-start gap-2.5 rounded-xl border p-2.5 transition-all duration-300 hover:-translate-y-0.5 ${
           reached
-            ? "border-emerald-600/40 bg-emerald-950/10 shadow-[0_0_12px_rgba(16,185,129,0.1)]"
+            ? "border-emerald-600/40 bg-emerald-950/10 shadow-[0_0_12px_rgba(249,115,22,0.1)]"
             : "border-slate-800 bg-slate-900"
         }`}>
 
@@ -389,7 +389,7 @@ function UserTimelineCard({ item, index, total, onView, onPreview }) {
           <div className="flex items-start gap-2">
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <p className={`font-bold text-sm leading-tight ${reached ? "line-through text-slate-400" : "text-white"}`}>
+                <p className={`font-bold text-sm leading-tight ${reached ? "line-through text-slate-400" : "text-slate-100"}`}>
                   {item.pointName}
                 </p>
                 {reached && (
@@ -493,7 +493,7 @@ function DayTabs({ days, unscheduled, activeDay, onSelect }) {
   const activeAmber   = "bg-gradient-to-br from-amber-600 to-orange-600 border-amber-400/60 text-white -translate-y-0.5 scale-[1.03] itin-tab-glow-amber";
   const inactive      = "bg-slate-800 border-slate-700 text-slate-400 hover:border-emerald-700/50 hover:bg-slate-700/80 hover:text-slate-200 hover:-translate-y-0.5 hover:scale-[1.02]";
 
-  const Shine = () => <span className="absolute inset-y-0 w-1/3 bg-white/25 blur-sm itin-shimmer pointer-events-none" />;
+  const Shine = () => <span className="absolute inset-y-0 w-1/3 bg-slate-100/15 blur-sm itin-shimmer pointer-events-none" />;
 
   return (
     <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-3">
@@ -507,12 +507,12 @@ function DayTabs({ days, unscheduled, activeDay, onSelect }) {
               className={`${tabBase} ${active ? activeEmerald : inactive}`}>
               {active && <Shine />}
               <span className={`relative z-10 text-[9px] font-bold uppercase tracking-widest ${active ? "text-emerald-100" : "text-slate-500"}`}>Day {d.dayNo}</span>
-              <span className={`relative z-10 text-sm font-bold leading-none ${active ? "text-white" : "text-slate-300"}`}>
+              <span className={`relative z-10 text-sm font-bold leading-none ${active ? "text-slate-100" : "text-slate-300"}`}>
                 {d.date.toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
               </span>
               {d.items.length > 0 ? (
-                <span className={`relative z-10 mt-0.5 flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full ${active ? "bg-white/20 text-white" : "bg-slate-700/70 text-slate-300"}`}>
-                  {allReached && <span className={`${active ? "text-white" : "text-emerald-400"} itin-reached-pulse inline-block`}>✓</span>}
+                <span className={`relative z-10 mt-0.5 flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full ${active ? "bg-slate-100/10 text-slate-100" : "bg-slate-700/70 text-slate-300"}`}>
+                  {allReached && <span className={`${active ? "text-slate-100" : "text-emerald-400"} itin-reached-pulse inline-block`}>✓</span>}
                   {d.items.length} stop{d.items.length !== 1 ? "s" : ""}
                 </span>
               ) : (
@@ -528,7 +528,7 @@ function DayTabs({ days, unscheduled, activeDay, onSelect }) {
             {activeDay === "unscheduled" && <Shine />}
             <span className={`relative z-10 text-[9px] font-bold uppercase tracking-widest ${activeDay === "unscheduled" ? "text-amber-100" : "text-slate-500"}`}>Other</span>
             <span className="relative z-10 text-sm font-bold leading-none">Unscheduled</span>
-            <span className={`relative z-10 mt-0.5 text-[10px] font-semibold px-2 py-0.5 rounded-full ${activeDay === "unscheduled" ? "bg-white/20 text-white" : "bg-slate-700/70 text-slate-300"}`}>
+            <span className={`relative z-10 mt-0.5 text-[10px] font-semibold px-2 py-0.5 rounded-full ${activeDay === "unscheduled" ? "bg-slate-100/10 text-slate-100" : "bg-slate-700/70 text-slate-300"}`}>
               {unscheduled.length} stop{unscheduled.length !== 1 ? "s" : ""}
             </span>
           </button>
@@ -599,7 +599,7 @@ export default function UserItinerary() {
                 </svg>
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-bold text-white leading-none">{items.length} Stop{items.length !== 1 ? "s" : ""}</p>
+                <p className="text-sm font-bold text-slate-100 leading-none">{items.length} Stop{items.length !== 1 ? "s" : ""}</p>
                 <p className="text-[11px] text-slate-500 mt-1">{reachedCount} reached · {grouped.days.length || 0} day{grouped.days.length !== 1 ? "s" : ""} planned</p>
               </div>
               <div className="flex items-center gap-2 min-w-[100px] max-w-[140px] w-full">
@@ -608,7 +608,7 @@ export default function UserItinerary() {
                     className="relative h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500 overflow-hidden"
                     style={{ width: `${(reachedCount / items.length) * 100}%` }}
                   >
-                    {reachedCount > 0 && <div className="absolute inset-y-0 w-1/3 bg-white/50 blur-[2px] itin-shimmer" />}
+                    {reachedCount > 0 && <div className="absolute inset-y-0 w-1/3 bg-slate-100/25 blur-[2px] itin-shimmer" />}
                   </div>
                 </div>
                 <span className="text-[11px] font-semibold text-emerald-400 shrink-0">{Math.round((reachedCount / items.length) * 100)}%</span>

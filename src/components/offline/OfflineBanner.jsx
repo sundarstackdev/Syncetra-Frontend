@@ -41,7 +41,7 @@ export default function OfflineBanner() {
   if (isSyncing) {
     return (
       <div className={`${base} bg-blue-600 text-white`}>
-        <span className="w-3.5 h-3.5 shrink-0 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+        <span className="w-3.5 h-3.5 shrink-0 border-2 border-slate-100/20 border-t-white rounded-full animate-spin" />
         Syncing {pendingCount} saved action{pendingCount !== 1 ? 's' : ''} to server…
       </div>
     );
@@ -65,7 +65,7 @@ export default function OfflineBanner() {
   if (pendingCount > 0) {
     return (
       <div className={`${base} bg-green-600 text-white`}>
-        <span className="w-3.5 h-3.5 shrink-0 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+        <span className="w-3.5 h-3.5 shrink-0 border-2 border-slate-100/20 border-t-white rounded-full animate-spin" />
         Back online — syncing {pendingCount} pending action{pendingCount !== 1 ? 's' : ''}…
       </div>
     );

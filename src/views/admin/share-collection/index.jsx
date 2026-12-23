@@ -45,14 +45,14 @@ const STATUS_STYLE = {
 const STATUS_LABEL = { pending: "Pending", partial: "Partial", paid: "Paid", unset: "Not Set" };
 
 const inputCls =
-  "w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors";
+  "w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors";
 
 /* ─── ImagePreviewModal ───────────────────────────────────────────────────── */
 function ImagePreviewModal({ src, onClose }) {
   return createPortal(
     <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/85 backdrop-blur-sm px-4" onClick={onClose}>
       <div className="relative max-w-lg w-full" onClick={(e) => e.stopPropagation()}>
-        <ZoomableImage src={src} alt="Payment proof" className="w-full rounded-2xl shadow-2xl border border-slate-700" />
+        <ZoomableImage src={src} alt="Payment proof" className="w-full rounded-2xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] border border-slate-700" />
         <button type="button" onClick={onClose}
           className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-red-600/80 transition-colors">
           ×
@@ -321,7 +321,7 @@ function MemberCard({
       className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border transition-all ${
         payMode === mode
           ? mode === "offline"
-            ? "bg-slate-700 text-white border-slate-500"
+            ? "bg-slate-700 text-slate-100 border-slate-500"
             : "bg-blue-900/40 text-blue-300 border-blue-700/40"
           : "text-slate-500 border-slate-700 hover:border-slate-600 hover:text-slate-300"
       }`}
@@ -356,7 +356,7 @@ function MemberCard({
 
         {/* Info */}
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-semibold text-white truncate">{displayName}</p>
+          <p className="text-sm font-semibold text-slate-100 truncate">{displayName}</p>
           {record
             ? (
               <div className="flex items-center gap-2 mt-0.5">
@@ -401,7 +401,7 @@ function MemberCard({
               style={{
                 width: `${pct}%`,
                 background: pct >= 100
-                  ? "linear-gradient(90deg,#10b981,#059669)"
+                  ? "linear-gradient(90deg,#f97316,#ea580c)"
                   : pct >= 50
                   ? "linear-gradient(90deg,#3b82f6,#2563eb)"
                   : "linear-gradient(90deg,#f59e0b,#d97706)",
@@ -444,7 +444,7 @@ function MemberCard({
                   <button
                     type="button"
                     onClick={() => { setEditShare(false); setShareAmt(String(record.totalShareAmount || "")); }}
-                    className="px-3 py-2 rounded-lg bg-slate-800 text-slate-400 hover:text-white text-xs font-medium transition-colors shrink-0"
+                    className="px-3 py-2 rounded-lg bg-slate-800 text-slate-400 hover:text-slate-100 text-xs font-medium transition-colors shrink-0"
                   >
                     Cancel
                   </button>
@@ -498,7 +498,7 @@ function MemberCard({
                       placeholder={`Amount (max ${fmt(maxPayable)})`}
                       value={payAmt}
                       onChange={(e) => setPayAmt(e.target.value)}
-                      className="flex-1 min-w-[120px] px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none"
+                      className="flex-1 min-w-[120px] px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none"
                       onKeyDown={(e) => e.key === "Enter" && handleAddPayment()}
                     />
                     <div className="flex gap-1 shrink-0">
@@ -557,14 +557,14 @@ function MemberCard({
                                   placeholder="Amount"
                                   value={editForm.paymentAmount}
                                   onChange={(e) => setEditForm((p) => ({ ...p, paymentAmount: e.target.value }))}
-                                  className="flex-1 min-w-[100px] px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none"
+                                  className="flex-1 min-w-[100px] px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none"
                                 />
                                 <div className="flex gap-1 shrink-0">
                                   <button type="button"
                                     onClick={() => setEditForm((p) => ({ ...p, paymentMode: "offline", imageUrl: "" }))}
                                     className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border transition-all ${
                                       editForm.paymentMode === "offline"
-                                        ? "bg-slate-700 text-white border-slate-500"
+                                        ? "bg-slate-700 text-slate-100 border-slate-500"
                                         : "text-slate-500 border-slate-700 hover:border-slate-600 hover:text-slate-300"
                                     }`}
                                   >💵 Cash</button>
@@ -582,7 +582,7 @@ function MemberCard({
                                 placeholder="Remarks (optional)"
                                 value={editForm.remarks}
                                 onChange={(e) => setEditForm((p) => ({ ...p, remarks: e.target.value }))}
-                                className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none"
+                                className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none"
                               />
                               <div>
                                 <p className="text-[11px] text-slate-500 mb-1">Payment Date &amp; Time</p>
@@ -605,7 +605,7 @@ function MemberCard({
                                   {saving ? "…" : "Save"}
                                 </button>
                                 <button type="button" onClick={cancelEditPayment}
-                                  className="px-3 py-2 rounded-lg bg-slate-800 text-slate-400 hover:text-white text-xs font-medium transition-colors">
+                                  className="px-3 py-2 rounded-lg bg-slate-800 text-slate-400 hover:text-slate-100 text-xs font-medium transition-colors">
                                   Cancel
                                 </button>
                               </div>
@@ -642,7 +642,7 @@ function MemberCard({
 
                                 {tx.paymentDate && (
                                   <div className="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-gradient-to-br from-cyan-950/50 to-slate-900/60 border border-cyan-700/30"
-                                    style={{ boxShadow: "0 0 12px rgba(34,211,238,0.12)" }}>
+                                    style={{ boxShadow: "0 0 12px rgba(251,146,60,0.12)" }}>
                                     <svg className="w-3 h-3 text-cyan-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                                       <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                     </svg>
@@ -665,7 +665,7 @@ function MemberCard({
                                   >
                                     <ZoomableImage src={tx.imageUrl} alt="Payment proof" className="w-full h-full object-cover" />
                                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                      <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                      <svg className="w-3.5 h-3.5 text-slate-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                                       </svg>
@@ -785,12 +785,12 @@ export default function AdminShareCollection() {
           {/* ── Summary bar ── */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {[
-              { label: "Members",        icon: "👥", val: members.length,          sub: `${unsetCount} not set`, cls: "text-slate-200",   glow: "rgba(148,163,184,0.12)" },
-              { label: "Total",          icon: "🎯", val: fmt(totalShareSum),      sub: null,                     cls: "text-slate-200",   glow: "rgba(148,163,184,0.12)" },
-              { label: "Collected",      icon: "✅", val: fmt(totalCollected),     sub: null,                     cls: "text-emerald-400", glow: "rgba(16,185,129,0.14)" },
-              { label: "Pending",        icon: "⏳", val: fmt(totalPending),       sub: null,                     cls: totalPending > 0 ? "text-amber-400" : "text-emerald-400", glow: totalPending > 0 ? "rgba(245,158,11,0.14)" : "rgba(16,185,129,0.14)" },
-              { label: "Paid Members",   icon: "🙌", val: paidCount,               sub: `of ${members.length}`,  cls: "text-emerald-400", glow: "rgba(16,185,129,0.14)" },
-              { label: "Due Members",    icon: "⌛", val: pendingMembersCount,     sub: `of ${members.length}`,  cls: pendingMembersCount > 0 ? "text-amber-400" : "text-emerald-400", glow: pendingMembersCount > 0 ? "rgba(245,158,11,0.14)" : "rgba(16,185,129,0.14)" },
+              { label: "Members",        icon: "👥", val: members.length,          sub: `${unsetCount} not set`, cls: "text-slate-200",   glow: "rgba(120,113,108,0.12)" },
+              { label: "Total",          icon: "🎯", val: fmt(totalShareSum),      sub: null,                     cls: "text-slate-200",   glow: "rgba(120,113,108,0.12)" },
+              { label: "Collected",      icon: "✅", val: fmt(totalCollected),     sub: null,                     cls: "text-emerald-400", glow: "rgba(249,115,22,0.14)" },
+              { label: "Pending",        icon: "⏳", val: fmt(totalPending),       sub: null,                     cls: totalPending > 0 ? "text-amber-400" : "text-emerald-400", glow: totalPending > 0 ? "rgba(245,158,11,0.14)" : "rgba(249,115,22,0.14)" },
+              { label: "Paid Members",   icon: "🙌", val: paidCount,               sub: `of ${members.length}`,  cls: "text-emerald-400", glow: "rgba(249,115,22,0.14)" },
+              { label: "Due Members",    icon: "⌛", val: pendingMembersCount,     sub: `of ${members.length}`,  cls: pendingMembersCount > 0 ? "text-amber-400" : "text-emerald-400", glow: pendingMembersCount > 0 ? "rgba(245,158,11,0.14)" : "rgba(249,115,22,0.14)" },
             ].map(({ label, icon, val, sub, cls, glow }) => (
               <div key={label} className="relative overflow-hidden bg-slate-900/80 border border-slate-800 rounded-xl p-3"
                 style={{ boxShadow: `0 0 18px ${glow}` }}>

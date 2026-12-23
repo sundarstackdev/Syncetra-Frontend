@@ -22,7 +22,7 @@ export default function ActionPopup({
         onClick={onClose}
       />
       <div
-        className={`relative w-full max-w-sm rounded-2xl border shadow-2xl px-6 py-8 text-center
+        className={`relative w-full max-w-sm rounded-2xl border shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] px-6 py-8 text-center
           ${isSuccess
             ? "bg-slate-900 border-emerald-700/60"
             : "bg-slate-900 border-red-700/60"
@@ -55,7 +55,7 @@ export default function ActionPopup({
           className={`mt-6 w-full rounded-xl px-4 py-2.5 text-sm font-medium transition-colors
             ${isSuccess
               ? "bg-emerald-600 hover:bg-emerald-500 text-white"
-              : "bg-slate-700 hover:bg-slate-600 text-white"
+              : "bg-slate-700 hover:bg-slate-600 text-slate-100"
             }`}
         >
           OK

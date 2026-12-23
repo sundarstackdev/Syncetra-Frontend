@@ -230,7 +230,7 @@ export default function AdminTaskManager({ trip, onClose }) {
     }
   };
 
-  const inputCls = "w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors";
+  const inputCls = "w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors";
 
   return (
     <>
@@ -240,7 +240,7 @@ export default function AdminTaskManager({ trip, onClose }) {
         onClick={onClose}
       >
       <div
-        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl shadow-2xl max-h-[90vh] flex flex-col"
+        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -292,7 +292,7 @@ export default function AdminTaskManager({ trip, onClose }) {
             <button
               type="submit"
               disabled={saving}
-              className="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 rounded-lg text-sm font-medium transition-colors"
+              className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white hover:bg-emerald-500 disabled:opacity-50 rounded-lg text-sm font-medium transition-colors"
             >
               {saving ? <><IconSpinner /> Saving…</> : <><IconPlus /> Assign Task</>}
             </button>

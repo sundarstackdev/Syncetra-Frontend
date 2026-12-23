@@ -29,7 +29,7 @@ function TripStatCard({ label, value, icon, delay, variant }) {
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-yellow-100/70">{label}</p>
             <p
-              className="text-4xl font-black text-white mt-1.5 animate-counter-pop"
+              className="text-4xl font-black text-slate-100 mt-1.5 animate-counter-pop"
               style={{
                 animationDelay: `${delay + 100}ms`,
                 textShadow: "0 0 20px rgba(251,191,36,1), 0 0 45px rgba(245,158,11,0.7), 0 2px 6px rgba(0,0,0,0.6)",
@@ -60,10 +60,10 @@ function TripStatCard({ label, value, icon, delay, variant }) {
         </span>
         <div className="relative flex justify-between items-start">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-white/60">{label}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-100/60">{label}</p>
             <p
-              className="text-4xl font-black text-white mt-1.5 animate-counter-pop"
-              style={{ animationDelay: `${delay + 100}ms`, textShadow: "0 0 16px rgba(52,211,153,0.8), 0 2px 4px rgba(0,0,0,0.5)" }}
+              className="text-4xl font-black text-slate-100 mt-1.5 animate-counter-pop"
+              style={{ animationDelay: `${delay + 100}ms`, textShadow: "0 0 16px rgba(251,146,60,0.8), 0 2px 4px rgba(0,0,0,0.5)" }}
             >
               {value}
             </p>
@@ -76,8 +76,8 @@ function TripStatCard({ label, value, icon, delay, variant }) {
   }
 
   const styles = {
-    total:    { bg: "from-violet-600/80 to-purple-900/80", border: "border-violet-500/30", glow: "rgba(139,92,246,0.6)" },
-    upcoming: { bg: "from-sky-600/80 to-blue-900/80",      border: "border-sky-500/30",    glow: "rgba(56,189,248,0.6)"  },
+    total:    { bg: "from-violet-600/80 to-purple-900/80", border: "border-violet-500/30", glow: "rgba(245,158,11,0.6)" },
+    upcoming: { bg: "from-sky-600/80 to-blue-900/80",      border: "border-sky-500/30",    glow: "rgba(251,191,36,0.6)"  },
   };
   const s = styles[variant] || styles.total;
 
@@ -86,9 +86,9 @@ function TripStatCard({ label, value, icon, delay, variant }) {
       <div className="shimmer-child" />
       <div className="relative flex justify-between items-start">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-white/60">{label}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-100/60">{label}</p>
           <p
-            className="text-4xl font-black text-white mt-1.5 animate-counter-pop"
+            className="text-4xl font-black text-slate-100 mt-1.5 animate-counter-pop"
             style={{ animationDelay: `${delay + 100}ms`, textShadow: `0 0 16px ${s.glow}, 0 2px 4px rgba(0,0,0,0.5)` }}
           >
             {value}
@@ -187,7 +187,7 @@ export default function UserDashboard() {
 
       {/* title */}
       <div className="animate-fade-in">
-        <h1 className="text-3xl font-black bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+        <h1 className="text-3xl font-black bg-gradient-to-r from-stone-900 via-stone-800 to-orange-700 bg-clip-text text-transparent">
           Dashboard
         </h1>
         <p className="text-slate-500 text-sm mt-1">Your trips &amp; alarm overview</p>
@@ -198,8 +198,8 @@ export default function UserDashboard() {
         <div className="rounded-2xl p-4 sm:p-5 border border-red-500/80"
           style={{ background: "linear-gradient(135deg,rgba(220,38,38,0.8),rgba(185,28,28,0.7))" }}>
           <p className="font-black text-base sm:text-lg">🚨 Active alarm now</p>
-          <p className="text-white/90 text-sm sm:text-base">{data.activeAlarm.title}</p>
-          <p className="text-xs sm:text-sm text-white/70 mt-1">Open the app to enter stop code</p>
+          <p className="text-slate-100/90 text-sm sm:text-base">{data.activeAlarm.title}</p>
+          <p className="text-xs sm:text-sm text-slate-100/70 mt-1">Open the app to enter stop code</p>
         </div>
       )}
 
@@ -231,10 +231,10 @@ export default function UserDashboard() {
       {trips.length > 0 && (
         <div
           className="rounded-2xl border border-slate-700/60 p-4 sm:p-5 animate-slide-up"
-          style={{ background: "rgba(15,23,42,0.7)" }}
+          style={{ background: "rgba(255,255,255,0.7)" }}
         >
           <div className="flex justify-between items-center mb-4">
-            <h3 className="font-bold text-sm text-white">My Trips</h3>
+            <h3 className="font-bold text-sm text-slate-100">My Trips</h3>
             <Link to="/user/trips" className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors">View all →</Link>
           </div>
           <div className="space-y-2">
@@ -290,8 +290,8 @@ export default function UserDashboard() {
               >
                 <div className="flex justify-between items-start">
                   <div>
-                    <p className="text-white/60 text-xs">{s.label}</p>
-                    <p className="text-2xl font-black text-white mt-1">{s.value}</p>
+                    <p className="text-slate-100/60 text-xs">{s.label}</p>
+                    <p className="text-2xl font-black text-slate-100 mt-1">{s.value}</p>
                   </div>
                   <span className="text-xl opacity-80">{s.icon}</span>
                 </div>
@@ -300,16 +300,16 @@ export default function UserDashboard() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="rounded-2xl border border-slate-800/80 p-4 sm:p-5" style={{ background: "rgba(15,23,42,0.8)" }}>
-              <h3 className="font-bold text-sm mb-4 text-white">Alarm status</h3>
+            <div className="rounded-2xl border border-slate-800/80 p-4 sm:p-5" style={{ background: "rgba(255,255,255,0.8)" }}>
+              <h3 className="font-bold text-sm mb-4 text-slate-100">Alarm status</h3>
               <AlarmStatusPieChart statusChart={data.statusChart} innerRadius={0} outerRadius={65} />
             </div>
 
-            <div className="rounded-2xl border border-slate-800/80 p-4 sm:p-5" style={{ background: "rgba(15,23,42,0.8)" }}>
-              <h3 className="font-bold text-sm mb-3 text-white">My groups</h3>
+            <div className="rounded-2xl border border-slate-800/80 p-4 sm:p-5" style={{ background: "rgba(255,255,255,0.8)" }}>
+              <h3 className="font-bold text-sm mb-3 text-slate-100">My groups</h3>
               <ul className="space-y-1">
                 {(data.groups || []).slice(0, 5).map((g) => (
-                  <li key={g._id} className="text-sm py-2 border-b border-slate-800/80 last:border-0 text-slate-300 hover:text-white transition-colors">
+                  <li key={g._id} className="text-sm py-2 border-b border-slate-800/80 last:border-0 text-slate-300 hover:text-slate-100 transition-colors">
                     {g.groupName}
                   </li>
                 ))}

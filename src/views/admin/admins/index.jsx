@@ -9,7 +9,7 @@ import { useActionPopup } from "../../../hooks/useActionPopup";
 
 const INPUT_CLS =
   "w-full mt-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-600 " +
-  "focus:border-red-500 focus:ring-2 focus:ring-red-500/30 text-sm text-white placeholder-slate-500 outline-none transition-colors";
+  "focus:border-red-500 focus:ring-2 focus:ring-red-500/30 text-sm text-slate-100 placeholder-slate-500 outline-none transition-colors";
 const LABEL_CLS = "text-xs font-medium text-slate-400 uppercase tracking-wide";
 
 // ─── Profile image uploader (same as Members page) ───────────────────────────
@@ -112,10 +112,10 @@ function EditAdminModal({ admin, onSaved, onClose }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-6 animate-slide-up">
+      <div className="relative w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] p-6 animate-slide-up">
         <div className="flex items-center justify-between mb-5">
           <h3 className="font-semibold text-base">Edit Admin</h3>
-          <button type="button" onClick={onClose} className="text-slate-400 hover:text-white text-xl leading-none">×</button>
+          <button type="button" onClick={onClose} className="text-slate-400 hover:text-slate-100 text-xl leading-none">×</button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -166,7 +166,7 @@ function EditAdminModal({ admin, onSaved, onClose }) {
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 py-2.5 rounded-xl font-bold text-white bg-gradient-to-r from-red-600 to-orange-500 disabled:opacity-50 hover:opacity-90 transition-opacity text-sm"
+              className="flex-1 py-2.5 rounded-xl font-bold text-white bg-gradient-to-r from-orange-600 to-amber-500 disabled:opacity-50 hover:opacity-90 transition-opacity text-sm"
             >
               {loading ? "Saving…" : "Save Changes"}
             </button>
@@ -253,7 +253,7 @@ export default function AdminAdmins() {
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         placeholder="Search by name, email or username…"
-        className="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-red-500 focus:ring-2 focus:ring-red-500/30 text-sm text-white placeholder-slate-500 outline-none transition-colors"
+        className="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-red-500 focus:ring-2 focus:ring-red-500/30 text-sm text-slate-100 placeholder-slate-500 outline-none transition-colors"
       />
 
       {loading ? (

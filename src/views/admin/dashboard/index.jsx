@@ -26,7 +26,7 @@ function TripStatCard({ label, value, icon, variant }) {
         <div className="relative flex justify-between items-start">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-yellow-100/70">{label}</p>
-            <p className="text-4xl font-black text-white mt-1.5"
+            <p className="text-4xl font-black text-slate-100 mt-1.5"
               style={{ textShadow: "0 0 20px rgba(251,191,36,1), 0 0 45px rgba(245,158,11,0.7), 0 2px 6px rgba(0,0,0,0.6)" }}>
               {value}
             </p>
@@ -47,9 +47,9 @@ function TripStatCard({ label, value, icon, variant }) {
         </span>
         <div className="relative flex justify-between items-start">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-white/60">{label}</p>
-            <p className="text-4xl font-black text-white mt-1.5"
-              style={{ textShadow: "0 0 16px rgba(52,211,153,0.8), 0 2px 4px rgba(0,0,0,0.5)" }}>
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-100/60">{label}</p>
+            <p className="text-4xl font-black text-slate-100 mt-1.5"
+              style={{ textShadow: "0 0 16px rgba(251,146,60,0.8), 0 2px 4px rgba(0,0,0,0.5)" }}>
               {value}
             </p>
           </div>
@@ -60,8 +60,8 @@ function TripStatCard({ label, value, icon, variant }) {
     );
   }
   const styles = {
-    total:    { bg: "from-violet-600/80 to-purple-900/80", border: "border-violet-500/30", glow: "rgba(139,92,246,0.6)" },
-    upcoming: { bg: "from-sky-600/80 to-blue-900/80",      border: "border-sky-500/30",    glow: "rgba(56,189,248,0.6)"  },
+    total:    { bg: "from-violet-600/80 to-purple-900/80", border: "border-violet-500/30", glow: "rgba(245,158,11,0.6)" },
+    upcoming: { bg: "from-sky-600/80 to-blue-900/80",      border: "border-sky-500/30",    glow: "rgba(251,191,36,0.6)"  },
   };
   const s = styles[variant] || styles.total;
   return (
@@ -69,8 +69,8 @@ function TripStatCard({ label, value, icon, variant }) {
       <div className="shimmer-child" />
       <div className="relative flex justify-between items-start">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-white/60">{label}</p>
-          <p className="text-4xl font-black text-white mt-1.5"
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-100/60">{label}</p>
+          <p className="text-4xl font-black text-slate-100 mt-1.5"
             style={{ textShadow: `0 0 16px ${s.glow}, 0 2px 4px rgba(0,0,0,0.5)` }}>
             {value}
           </p>
@@ -155,7 +155,7 @@ export default function AdminDashboard() {
 
       {/* title */}
       <div className="animate-fade-in">
-        <h1 className="text-3xl font-black bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+        <h1 className="text-3xl font-black bg-gradient-to-r from-stone-900 via-stone-800 to-orange-700 bg-clip-text text-transparent">
           Dashboard
         </h1>
         <p className="text-slate-500 text-sm mt-1">Trip overview &amp; operations centre</p>
@@ -182,9 +182,9 @@ export default function AdminDashboard() {
 
       {/* all trips */}
       {trips.length > 0 && (
-        <div className="rounded-2xl border border-slate-700/60 p-4 sm:p-5 animate-slide-up" style={{ background: "rgba(15,23,42,0.7)" }}>
+        <div className="rounded-2xl border border-slate-700/60 p-4 sm:p-5 animate-slide-up" style={{ background: "rgba(255,255,255,0.7)" }}>
           <div className="flex justify-between items-center mb-4">
-            <h3 className="font-bold text-sm text-white">All Trips</h3>
+            <h3 className="font-bold text-sm text-slate-100">All Trips</h3>
             <Link to="/admin/trips" className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors">Manage →</Link>
           </div>
           <div className="space-y-2">
@@ -233,8 +233,8 @@ export default function AdminDashboard() {
               <div key={s.label} className={`rounded-2xl p-4 bg-gradient-to-br ${s.from} ${s.to} border ${s.border} relative overflow-hidden hover:scale-[1.02] transition-transform`}>
                 <div className="flex justify-between items-start">
                   <div>
-                    <p className="text-white/60 text-xs">{s.label}</p>
-                    <p className="text-2xl font-black text-white mt-1">{s.value}</p>
+                    <p className="text-slate-100/60 text-xs">{s.label}</p>
+                    <p className="text-2xl font-black text-slate-100 mt-1">{s.value}</p>
                   </div>
                   <span className="text-xl opacity-80">{s.icon}</span>
                 </div>
@@ -243,20 +243,20 @@ export default function AdminDashboard() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="rounded-2xl border border-slate-800/80 p-5" style={{ background: "rgba(15,23,42,0.8)" }}>
-              <h3 className="font-bold text-sm mb-4 text-white">Alarm status</h3>
+            <div className="rounded-2xl border border-slate-800/80 p-5" style={{ background: "rgba(255,255,255,0.8)" }}>
+              <h3 className="font-bold text-sm mb-4 text-slate-100">Alarm status</h3>
               <AlarmStatusPieChart statusChart={alarmData.statusChart} />
             </div>
 
-            <div className="rounded-2xl border border-slate-800/80 p-5" style={{ background: "rgba(15,23,42,0.8)" }}>
+            <div className="rounded-2xl border border-slate-800/80 p-5" style={{ background: "rgba(255,255,255,0.8)" }}>
               <div className="flex justify-between mb-4">
-                <h3 className="font-bold text-sm text-white">Recent alarms</h3>
+                <h3 className="font-bold text-sm text-slate-100">Recent alarms</h3>
                 <Link to="/admin/alarms" className="text-xs text-red-400 hover:text-red-300 transition-colors">View all</Link>
               </div>
               <ul className="space-y-1">
                 {(alarmData.recentAlarms || []).slice(0, 6).map((a) => (
                   <li key={a._id} className="flex justify-between items-center py-2 border-b border-slate-800/80 last:border-0 group">
-                    <span className="text-sm text-slate-300 group-hover:text-white transition-colors truncate flex-1 mr-2">{a.title}</span>
+                    <span className="text-sm text-slate-300 group-hover:text-slate-100 transition-colors truncate flex-1 mr-2">{a.title}</span>
                     <AlarmStatusBadge status={a.status} />
                   </li>
                 ))}
@@ -267,11 +267,11 @@ export default function AdminDashboard() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-800/80 p-5" style={{ background: "rgba(15,23,42,0.8)" }}>
-            <h3 className="font-bold text-sm mb-4 text-white">Alarm actions</h3>
+          <div className="rounded-2xl border border-slate-800/80 p-5" style={{ background: "rgba(255,255,255,0.8)" }}>
+            <h3 className="font-bold text-sm mb-4 text-slate-100">Alarm actions</h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <Link to="/admin/alarms/schedule"
-                className="p-3.5 rounded-xl border border-red-700/60 text-center text-xs font-bold text-white transition-all hover:scale-[1.02]"
+                className="p-3.5 rounded-xl border border-red-700/60 text-center text-xs font-bold text-slate-100 transition-all hover:scale-[1.02]"
                 style={{ background: "linear-gradient(135deg,rgba(220,38,38,0.5),rgba(185,28,28,0.4))" }}>
                 🔔 Schedule Alarm
               </Link>
@@ -281,8 +281,8 @@ export default function AdminDashboard() {
                 { to: "/admin/groups",        label: "👥 Manage Groups" },
               ].map((a) => (
                 <Link key={a.to} to={a.to}
-                  className="p-3.5 rounded-xl border border-slate-700/60 text-center text-xs font-semibold text-slate-300 hover:bg-slate-700/60 hover:text-white hover:border-slate-600 hover:scale-[1.03] transition-all"
-                  style={{ background: "rgba(30,41,59,0.6)" }}>
+                  className="p-3.5 rounded-xl border border-slate-700/60 text-center text-xs font-semibold text-slate-300 hover:bg-slate-700/60 hover:text-slate-100 hover:border-slate-600 hover:scale-[1.03] transition-all"
+                  style={{ background: "rgba(255,255,255,0.6)" }}>
                   {a.label}
                 </Link>
               ))}

@@ -37,7 +37,7 @@ export default function SponsorWall({ sponsors = [], onPreview }) {
       <div className="flex gap-2.5 overflow-x-auto pb-1 -mx-1 px-1" style={{ scrollbarWidth: "thin" }}>
         {ranked.map((sp, i) => {
           const isTop = i < 3 && Number(sp.amount) > 0;
-          const ringBg = isTop ? RING[i] : "linear-gradient(135deg,#a78bfa,#7c3aed)";
+          const ringBg = isTop ? RING[i] : "linear-gradient(135deg,#d97706,#d97706)";
           return (
             <button
               type="button"
@@ -47,12 +47,12 @@ export default function SponsorWall({ sponsors = [], onPreview }) {
               className="sw-chip-in shrink-0 flex flex-col items-center gap-1.5 w-[76px] group rounded-2xl px-2 py-2.5 border transition-all duration-300 hover:-translate-y-0.5"
               style={{
                 animationDelay: `${Math.min(i, 10) * 60}ms`,
-                background: isTop ? "linear-gradient(160deg,rgba(245,158,11,0.1),rgba(30,27,58,0.7))" : "rgba(15,23,42,0.55)",
-                borderColor: isTop ? "rgba(245,158,11,0.3)" : "rgba(51,65,85,0.8)",
+                background: isTop ? "linear-gradient(160deg,rgba(245,158,11,0.1),rgba(30,27,58,0.7))" : "rgba(255,255,255,0.55)",
+                borderColor: isTop ? "rgba(245,158,11,0.3)" : "rgba(214,196,170,0.8)",
               }}
             >
               <div className="relative w-12 h-12 flex items-center justify-center">
-                <div className="sw-halo-spin absolute w-[52px] h-[52px] rounded-full" style={{ top: "50%", left: "50%", background: `conic-gradient(from 0deg, ${isTop ? "#f59e0b,#fde68a,transparent,#f59e0b" : "#a78bfa,#7c3aed,transparent,#a78bfa"})`, opacity: 0.6, filter: "blur(1.5px)" }} />
+                <div className="sw-halo-spin absolute w-[52px] h-[52px] rounded-full" style={{ top: "50%", left: "50%", background: `conic-gradient(from 0deg, ${isTop ? "#f59e0b,#fde68a,transparent,#f59e0b" : "#d97706,#d97706,transparent,#d97706"})`, opacity: 0.6, filter: "blur(1.5px)" }} />
                 <div className="relative w-11 h-11 rounded-full p-[2px] transition-transform group-hover:scale-110" style={{ background: ringBg }}>
                   <div className="w-full h-full rounded-full bg-slate-950 flex items-center justify-center overflow-hidden">
                     {sp.imageUrl ? (

@@ -97,7 +97,7 @@ function MediaFullscreenModal({ media, startIndex, onClose }) {
     <div className="fixed inset-0 z-[500] bg-black flex flex-col animate-lightbox-in" onClick={onClose}>
       {/* Top bar */}
       <div className="flex items-center justify-between px-5 py-3 shrink-0" onClick={(e) => e.stopPropagation()}>
-        <span className={`text-sm text-white/60 font-medium tabular-nums ${total <= 1 ? "invisible" : ""}`}>
+        <span className={`text-sm text-slate-100/60 font-medium tabular-nums ${total <= 1 ? "invisible" : ""}`}>
           {idx + 1} / {total}
         </span>
         <button type="button" onClick={onClose}
@@ -117,11 +117,11 @@ function MediaFullscreenModal({ media, startIndex, onClose }) {
         {total > 1 && (
           <>
             <button type="button" onClick={goPrev}
-              className="absolute left-2 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 text-white text-3xl flex items-center justify-center transition-colors">
+              className="absolute left-2 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-slate-100/5 hover:bg-slate-100/15 text-slate-100 text-3xl flex items-center justify-center transition-colors">
               ‹
             </button>
             <button type="button" onClick={goNext}
-              className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 text-white text-3xl flex items-center justify-center transition-colors">
+              className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-slate-100/5 hover:bg-slate-100/15 text-slate-100 text-3xl flex items-center justify-center transition-colors">
               ›
             </button>
           </>
@@ -134,7 +134,7 @@ function MediaFullscreenModal({ media, startIndex, onClose }) {
           {media.map((m, i) => (
             <button key={i} type="button" onClick={() => setIdx(i)}
               title={m.type === "video" ? "Video" : "Photo"}
-              className={`rounded-full transition-all flex items-center justify-center ${i === idx ? "bg-white w-5 h-2" : "bg-white/30 hover:bg-white/60 w-2 h-2"}`} />
+              className={`rounded-full transition-all flex items-center justify-center ${i === idx ? "bg-white w-5 h-2" : "bg-slate-100/15 hover:bg-slate-100/30 w-2 h-2"}`} />
           ))}
         </div>
       )}
@@ -191,7 +191,7 @@ export default function HotelDetailModal({ hotel, onClose }) {
         <MediaFullscreenModal media={media} startIndex={idx} onClose={() => setFullscreen(false)} />
       )}
 
-      <div className="animate-modal-pop bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-4xl shadow-2xl overflow-hidden my-auto flex flex-col max-h-[95vh]"
+      <div className="animate-modal-pop bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-4xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] overflow-hidden my-auto flex flex-col max-h-[95vh]"
         style={{ boxShadow: `0 30px 90px rgba(0,0,0,.7), 0 0 60px rgba(${statusStyle.rgb},0.1)` }}
         onClick={(e) => e.stopPropagation()}>
         <div className="h-1 shrink-0" style={{ background: `linear-gradient(90deg, rgba(${statusStyle.rgb},0.9), rgba(${statusStyle.rgb},0.4))` }} />
@@ -240,7 +240,7 @@ export default function HotelDetailModal({ hotel, onClose }) {
                   <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
                     {media.map((m, i) => (
                       <button key={i} type="button" onClick={() => setIdx(i)}
-                        className={`rounded-full transition-all ${i === idx ? "w-4 h-1.5 bg-white" : "w-1.5 h-1.5 bg-white/40 hover:bg-white/70"}`} />
+                        className={`rounded-full transition-all ${i === idx ? "w-4 h-1.5 bg-white" : "w-1.5 h-1.5 bg-slate-100/20 hover:bg-slate-100/35"}`} />
                     ))}
                   </div>
                 )}
@@ -273,7 +273,7 @@ export default function HotelDetailModal({ hotel, onClose }) {
             <div className="flex items-start justify-between gap-3 px-4 sm:px-6 pt-5 pb-3 shrink-0">
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="font-black text-white text-lg sm:text-xl truncate">{hotel.hotelName}</h3>
+                  <h3 className="font-black text-slate-100 text-lg sm:text-xl truncate">{hotel.hotelName}</h3>
                   <PaymentStatusBadge hotel={hotel} />
                 </div>
                 {hotel.locationName && (
@@ -286,7 +286,7 @@ export default function HotelDetailModal({ hotel, onClose }) {
                 )}
               </div>
               <button type="button" onClick={onClose}
-                className="shrink-0 w-8 h-8 rounded-full bg-slate-800 hover:bg-red-700/80 text-slate-400 hover:text-white flex items-center justify-center transition-colors text-lg">×</button>
+                className="shrink-0 w-8 h-8 rounded-full bg-slate-800 hover:bg-red-700/80 text-slate-400 hover:text-slate-100 flex items-center justify-center transition-colors text-lg">×</button>
             </div>
 
             <div className="flex-1 overflow-y-auto min-h-0 px-4 sm:px-6 pb-6 space-y-5">
@@ -304,7 +304,7 @@ export default function HotelDetailModal({ hotel, onClose }) {
                   <div><p className="text-[9px] text-slate-500 uppercase tracking-wide">Advance Paid</p><p className="text-xs text-amber-400 font-bold mt-0.5">{fmt(hotel.advanceAmount)}</p></div>
                 </div>
                 <div className="grid grid-cols-2 gap-3 mt-2">
-                  <div className="rounded-xl p-3 border border-emerald-700/30 bg-emerald-500/10" style={{ boxShadow: "0 0 14px rgba(16,185,129,0.14)" }}>
+                  <div className="rounded-xl p-3 border border-emerald-700/30 bg-emerald-500/10" style={{ boxShadow: "0 0 14px rgba(249,115,22,0.14)" }}>
                     <p className="text-[9px] text-emerald-400/80 uppercase tracking-wide">Total Cost</p>
                     <p className="text-sm font-black text-emerald-400 mt-0.5">{fmt(totalCost)}</p>
                   </div>

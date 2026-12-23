@@ -26,7 +26,7 @@ function ChevronRight() {
 const TOGGLE_BTN =
   "hidden sm:flex shrink-0 items-center justify-center w-7 h-7 rounded-full " +
   "bg-slate-800 hover:bg-emerald-700 border border-slate-700 hover:border-emerald-600 " +
-  "text-slate-400 hover:text-white shadow-sm transition-all duration-200";
+  "text-slate-400 hover:text-slate-100 shadow-sm transition-all duration-200";
 
 export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
   const { userInfo } = useAppSelector((s) => s.user);
@@ -91,7 +91,7 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
                 `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
                   isActive
                     ? "bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-lg shadow-emerald-900/30"
-                    : "text-slate-400 hover:bg-slate-800 hover:text-white"
+                    : "text-slate-400 hover:bg-slate-800 hover:text-slate-100"
                 }`
               }
             >

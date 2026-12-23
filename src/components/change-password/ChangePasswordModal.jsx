@@ -3,7 +3,7 @@ import { changePassword } from "../../services/auth";
 
 const INPUT_CLS =
   "w-full mt-1.5 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 " +
-  "focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm text-white placeholder-slate-500 outline-none transition-colors";
+  "focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm text-slate-100 placeholder-slate-500 outline-none transition-colors";
 
 export default function ChangePasswordModal({ onClose }) {
   const [oldPassword, setOldPassword]     = useState("");
@@ -33,9 +33,9 @@ export default function ChangePasswordModal({ onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm px-4" onClick={onClose}>
-      <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-sm shadow-2xl" onClick={(e) => e.stopPropagation()}>
+      <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-sm shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)]" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between px-5 pt-5 pb-3 border-b border-slate-800">
-          <h3 className="font-semibold text-white">Change Password</h3>
+          <h3 className="font-semibold text-slate-100">Change Password</h3>
           <button onClick={onClose} className="p-1.5 rounded-full hover:bg-slate-800 text-slate-400">
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -49,7 +49,7 @@ export default function ChangePasswordModal({ onClose }) {
               <div className="text-4xl">✅</div>
               <p className="text-green-400 font-semibold text-sm">Password changed successfully!</p>
               <p className="text-slate-400 text-xs">A confirmation email has been sent to you.</p>
-              <button onClick={onClose} className="mt-2 px-5 py-2 bg-emerald-600 hover:bg-emerald-500 rounded-lg text-sm font-medium">Done</button>
+              <button onClick={onClose} className="mt-2 px-5 py-2 bg-emerald-600 text-white hover:bg-emerald-500 rounded-lg text-sm font-medium">Done</button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -92,7 +92,7 @@ export default function ChangePasswordModal({ onClose }) {
 
               <div className="flex gap-3 pt-1">
                 <button type="submit" disabled={loading}
-                  className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 rounded-lg font-medium text-sm">
+                  className="flex-1 py-2.5 bg-emerald-600 text-white hover:bg-emerald-500 disabled:opacity-50 rounded-lg font-medium text-sm">
                   {loading ? "Saving…" : "Change Password"}
                 </button>
                 <button type="button" onClick={onClose}

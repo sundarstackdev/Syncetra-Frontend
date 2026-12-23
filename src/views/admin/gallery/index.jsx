@@ -166,7 +166,7 @@ function MediaTile({ item, onView, canDelete, onDelete, isMultiselect, isSelecte
       {/* hover overlay — hidden during multiselect */}
       {!isMultiselect && (
         <div className="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-          <button onClick={(e) => { e.stopPropagation(); onView(item); }} className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/25 text-white text-xs font-medium border border-white/20 backdrop-blur-sm transition-colors">
+          <button onClick={(e) => { e.stopPropagation(); onView(item); }} className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100/5 hover:bg-slate-100/15 text-slate-100 text-xs font-medium border border-slate-100/10 backdrop-blur-sm transition-colors">
             <IconEye /> View
           </button>
           <button onClick={(e) => { e.stopPropagation(); downloadMedia(item.url, item.fileName || `media-${item._id}`); }} className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600/80 hover:bg-emerald-500 text-white text-xs font-medium backdrop-blur-sm transition-colors">
@@ -186,7 +186,7 @@ function MediaTile({ item, onView, canDelete, onDelete, isMultiselect, isSelecte
           <p className="text-[10px] text-slate-500 capitalize">{item.mediaType} · {item.category}</p>
           {!isMultiselect && (
             <div className="flex gap-1">
-              <button onClick={(e) => { e.stopPropagation(); onView(item); }} className="p-1 rounded text-slate-400 hover:text-white hover:bg-slate-700 transition-colors"><IconEye /></button>
+              <button onClick={(e) => { e.stopPropagation(); onView(item); }} className="p-1 rounded text-slate-400 hover:text-slate-100 hover:bg-slate-700 transition-colors"><IconEye /></button>
               <button onClick={(e) => { e.stopPropagation(); downloadMedia(item.url, item.fileName || `media-${item._id}`); }} className="p-1 rounded text-slate-400 hover:text-emerald-400 hover:bg-slate-700 transition-colors"><IconDownload /></button>
               {canDelete && (
                 <button onClick={(e) => { e.stopPropagation(); onDelete(item); }} className="p-1 rounded text-slate-400 hover:text-red-400 hover:bg-slate-700 transition-colors"><IconTrash /></button>
@@ -295,7 +295,7 @@ function MediaViewer({ items, startIndex, tripId, isAdmin, canDeleteItem, onClos
           <button onClick={() => currentUrl && downloadMedia(currentUrl, item.fileName || `media-${item._id}`)}
             title="Download"
             disabled={!currentUrl}
-            className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors disabled:opacity-40">
+            className="p-2 rounded-lg bg-slate-100/5 hover:bg-slate-100/10 text-slate-100 transition-colors disabled:opacity-40">
             <IconDownload />
           </button>
           {canDeleteItem?.(item) && (
@@ -306,7 +306,7 @@ function MediaViewer({ items, startIndex, tripId, isAdmin, canDeleteItem, onClos
             </button>
           )}
           <button onClick={onClose} title="Close (Esc)"
-            className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors">
+            className="p-2 rounded-lg bg-slate-100/5 hover:bg-slate-100/10 text-slate-100 transition-colors">
             <IconClose />
           </button>
         </div>
@@ -338,14 +338,14 @@ function MediaViewer({ items, startIndex, tripId, isAdmin, canDeleteItem, onClos
               src={currentUrl}
               controls
               onEnded={() => { if (isPlaying) goNext(); }}
-              className="max-h-full max-w-full rounded-xl shadow-2xl"
+              className="max-h-full max-w-full rounded-xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)]"
             />
           ) : (
             <ZoomableImage
               key={item._id}
               src={currentUrl}
               alt={item.caption || item.fileName || "media"}
-              className="max-h-full max-w-full rounded-xl shadow-2xl object-contain"
+              className="max-h-full max-w-full rounded-xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] object-contain"
             />
           )}
         </div>
@@ -362,7 +362,7 @@ function MediaViewer({ items, startIndex, tripId, isAdmin, canDeleteItem, onClos
       <div className="bg-gradient-to-t from-black/95 to-transparent absolute bottom-0 left-0 right-0 px-4 pb-4 pt-8 space-y-3">
         {/* caption */}
         {item.caption && (
-          <p className="text-sm text-white/90 text-center">{item.caption}</p>
+          <p className="text-sm text-slate-100/90 text-center">{item.caption}</p>
         )}
 
         {/* slideshow controls — only show when more than 1 item */}
@@ -388,7 +388,7 @@ function MediaViewer({ items, startIndex, tripId, isAdmin, canDeleteItem, onClos
                   max={60}
                   value={timerSec}
                   onChange={(e) => setTimerSec(Math.max(1, Number(e.target.value)))}
-                  className="w-12 bg-transparent text-xs text-white text-center focus:outline-none"
+                  className="w-12 bg-transparent text-xs text-slate-100 text-center focus:outline-none"
                 />
                 <span className="text-xs text-slate-400">sec</span>
               </div>
@@ -408,7 +408,7 @@ function MediaViewer({ items, startIndex, tripId, isAdmin, canDeleteItem, onClos
                   <button
                     key={m._id}
                     onClick={() => { clearTimeout(timerRef.current); setFade(false); setTimeout(() => { setIndex(realI); setFade(true); }, 180); }}
-                    className={`rounded-full transition-all ${realI === index ? "w-4 h-2 bg-white" : "w-2 h-2 bg-white/30 hover:bg-white/60"}`}
+                    className={`rounded-full transition-all ${realI === index ? "w-4 h-2 bg-white" : "w-2 h-2 bg-slate-100/15 hover:bg-slate-100/30"}`}
                   />
                 );
               })}
@@ -445,9 +445,9 @@ function ConfirmUploadPopup({ tripName, category, caption, items, prepErrors, on
   const count = items.length;
   return (
     <Backdrop>
-      <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] overflow-hidden max-h-[90vh] flex flex-col">
         <div className="px-5 pt-5 pb-3 border-b border-slate-800 shrink-0">
-          <h2 className="text-base font-semibold text-white">Confirm Upload</h2>
+          <h2 className="text-base font-semibold text-slate-100">Confirm Upload</h2>
           <p className="text-xs text-slate-400 mt-0.5">
             {count} file{count !== 1 ? "s" : ""} ready — review before uploading
           </p>
@@ -498,10 +498,10 @@ function ProcessingPopup({ current = 0, total = 0, message, progress }) {
     : 0;
   return (
     <Backdrop>
-      <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-xs shadow-2xl p-8 flex flex-col items-center gap-4">
+      <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-xs shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] p-8 flex flex-col items-center gap-4">
         <SyncetraLoader size="md" />
         <div className="text-center">
-          <p className="text-white font-medium">
+          <p className="text-slate-100 font-medium">
             {showProgress ? `Uploading ${current} of ${total}…` : (message || "Processing…")}
           </p>
           <p className="text-xs text-slate-400 mt-1">Please wait, do not close this page</p>
@@ -849,15 +849,15 @@ export default function TripGallery() {
                       border: `1.5px solid rgba(${r},${g},${b},.65)`,
                       color: `rgb(${Math.min(r+120,255)},${Math.min(g+120,255)},${Math.min(b+120,255)})`,
                       boxShadow: `0 0 18px 4px rgba(${r},${g},${b},.25)`,
-                    } : { background:"rgba(15,23,42,.8)", border:"1.5px solid rgba(51,65,85,.7)", color:"#94a3b8" }}>
-                    <span style={{ color: typeFilter !== "all" ? `rgb(${Math.min(r+120,255)},${Math.min(g+120,255)},${Math.min(b+120,255)})` : "#64748b" }}>{active.icon}</span>
+                    } : { background:"rgba(255,255,255,.8)", border:"1.5px solid rgba(214,196,170,.7)", color:"#78716c" }}>
+                    <span style={{ color: typeFilter !== "all" ? `rgb(${Math.min(r+120,255)},${Math.min(g+120,255)},${Math.min(b+120,255)})` : "#78716c" }}>{active.icon}</span>
                     {active.label}
                     <svg className="w-3 h-3 ml-1 transition-transform duration-300" style={{ transform: typeDropdownOpen?"rotate(180deg)":"rotate(0deg)", opacity:.5 }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7"/></svg>
                   </button>
                   {typeDropdownOpen && (
-                    <div className="absolute top-full left-0 mt-2 z-50 rounded-3xl overflow-hidden" style={{ minWidth:220, background:"linear-gradient(160deg,rgba(10,14,35,.98),rgba(6,8,22,.99))", border:"1px solid rgba(99,102,241,.25)", boxShadow:"0 24px 80px rgba(0,0,0,.8),0 0 60px rgba(99,102,241,.08)", animation:"gal-drop-in .2s cubic-bezier(.34,1.4,.64,1) both" }}>
-                      <div className="px-5 py-3.5" style={{ borderBottom:"1px solid rgba(255,255,255,.05)", background:"rgba(99,102,241,.06)" }}>
-                        <p className="text-[10px] font-black tracking-widest uppercase" style={{ background:"linear-gradient(90deg,#a5b4fc,#818cf8)", WebkitBackgroundClip:"text", backgroundClip:"text", WebkitTextFillColor:"transparent" }}>Media Type</p>
+                    <div className="absolute top-full left-0 mt-2 z-50 rounded-3xl overflow-hidden" style={{ minWidth:220, background:"linear-gradient(160deg,rgba(10,14,35,.98),rgba(6,8,22,.99))", border:"1px solid rgba(251,191,36,.25)", boxShadow:"0 24px 80px rgba(0,0,0,.8),0 0 60px rgba(251,191,36,.08)", animation:"gal-drop-in .2s cubic-bezier(.34,1.4,.64,1) both" }}>
+                      <div className="px-5 py-3.5" style={{ borderBottom:"1px solid rgba(255,255,255,.05)", background:"rgba(251,191,36,.06)" }}>
+                        <p className="text-[10px] font-black tracking-widest uppercase" style={{ background:"linear-gradient(90deg,#a5b4fc,#d97706)", WebkitBackgroundClip:"text", backgroundClip:"text", WebkitTextFillColor:"transparent" }}>Media Type</p>
                       </div>
                       {TYPE_OPTS.map(({ value, label, icon, color: [tr,tg,tb] }, idx) => {
                         const cnt = value === "all" ? items.length : items.filter((m) => m.mediaType === value).length;
@@ -867,12 +867,12 @@ export default function TripGallery() {
                             className="w-full flex items-center gap-3.5 px-5 py-3.5 transition-all duration-150 text-left"
                             style={{ animation:`gal-row-in .15s ease ${idx*0.05}s both`, background: sel ? `linear-gradient(90deg,rgba(${tr},${tg},${tb},.2),rgba(${tr},${tg},${tb},.08))` : "transparent", borderBottom:"1px solid rgba(255,255,255,.03)" }}>
                             <div className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-all"
-                              style={{ background: sel ? `linear-gradient(135deg,rgba(${tr},${tg},${tb},.5),rgba(${tr},${tg},${tb},.3))` : "rgba(15,23,42,.8)", border:`1px solid rgba(${tr},${tg},${tb},${sel?.5:.2})`, color: sel ? `rgb(${Math.min(tr+100,255)},${Math.min(tg+100,255)},${Math.min(tb+100,255)})` : "#475569", boxShadow: sel ? `0 0 14px 3px rgba(${tr},${tg},${tb},.4)` : "none" }}>
+                              style={{ background: sel ? `linear-gradient(135deg,rgba(${tr},${tg},${tb},.5),rgba(${tr},${tg},${tb},.3))` : "rgba(255,255,255,.8)", border:`1px solid rgba(${tr},${tg},${tb},${sel?.5:.2})`, color: sel ? `rgb(${Math.min(tr+100,255)},${Math.min(tg+100,255)},${Math.min(tb+100,255)})` : "#57534e", boxShadow: sel ? `0 0 14px 3px rgba(${tr},${tg},${tb},.4)` : "none" }}>
                               {icon}
                             </div>
                             <div className="flex-1">
-                              <p className="text-xs font-bold" style={{ color: sel ? `rgb(${Math.min(tr+130,255)},${Math.min(tg+130,255)},${Math.min(tb+130,255)})` : "#cbd5e1" }}>{label}</p>
-                              <p className="text-[10px] mt-0.5" style={{ color:"#475569" }}>{cnt} item{cnt!==1?"s":""}</p>
+                              <p className="text-xs font-bold" style={{ color: sel ? `rgb(${Math.min(tr+130,255)},${Math.min(tg+130,255)},${Math.min(tb+130,255)})` : "#57534e" }}>{label}</p>
+                              <p className="text-[10px] mt-0.5" style={{ color:"#57534e" }}>{cnt} item{cnt!==1?"s":""}</p>
                             </div>
                             {sel && (
                               <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0" style={{ background:`rgba(${tr},${tg},${tb},.3)`, border:`1.5px solid rgba(${tr},${tg},${tb},.7)`, boxShadow:`0 0 10px rgba(${tr},${tg},${tb},.5)` }}>
@@ -909,15 +909,15 @@ export default function TripGallery() {
                       border: `1.5px solid rgba(${r},${g},${b},.65)`,
                       color: `rgb(${Math.min(r+120,255)},${Math.min(g+120,255)},${Math.min(b+120,255)})`,
                       boxShadow: `0 0 18px 4px rgba(${r},${g},${b},.25)`,
-                    } : { background:"rgba(15,23,42,.8)", border:"1.5px solid rgba(51,65,85,.7)", color:"#94a3b8" }}>
+                    } : { background:"rgba(255,255,255,.8)", border:"1.5px solid rgba(214,196,170,.7)", color:"#78716c" }}>
                     <span className="text-sm leading-none">{active.emoji}</span>
                     {active.label}
                     <svg className="w-3 h-3 ml-1 transition-transform duration-300" style={{ transform: categoryDropdownOpen?"rotate(180deg)":"rotate(0deg)", opacity:.5 }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7"/></svg>
                   </button>
                   {categoryDropdownOpen && (
-                    <div className="absolute top-full left-0 mt-2 z-50 rounded-3xl overflow-hidden" style={{ minWidth:220, background:"linear-gradient(160deg,rgba(10,14,35,.98),rgba(6,8,22,.99))", border:"1px solid rgba(99,102,241,.25)", boxShadow:"0 24px 80px rgba(0,0,0,.8),0 0 60px rgba(99,102,241,.08)", animation:"gal-drop-in .2s cubic-bezier(.34,1.4,.64,1) both" }}>
-                      <div className="px-5 py-3.5" style={{ borderBottom:"1px solid rgba(255,255,255,.05)", background:"rgba(99,102,241,.06)" }}>
-                        <p className="text-[10px] font-black tracking-widest uppercase" style={{ background:"linear-gradient(90deg,#a5b4fc,#818cf8)", WebkitBackgroundClip:"text", backgroundClip:"text", WebkitTextFillColor:"transparent" }}>Category</p>
+                    <div className="absolute top-full left-0 mt-2 z-50 rounded-3xl overflow-hidden" style={{ minWidth:220, background:"linear-gradient(160deg,rgba(10,14,35,.98),rgba(6,8,22,.99))", border:"1px solid rgba(251,191,36,.25)", boxShadow:"0 24px 80px rgba(0,0,0,.8),0 0 60px rgba(251,191,36,.08)", animation:"gal-drop-in .2s cubic-bezier(.34,1.4,.64,1) both" }}>
+                      <div className="px-5 py-3.5" style={{ borderBottom:"1px solid rgba(255,255,255,.05)", background:"rgba(251,191,36,.06)" }}>
+                        <p className="text-[10px] font-black tracking-widest uppercase" style={{ background:"linear-gradient(90deg,#a5b4fc,#d97706)", WebkitBackgroundClip:"text", backgroundClip:"text", WebkitTextFillColor:"transparent" }}>Category</p>
                       </div>
                       {CAT_OPTS.map(({ value, label, emoji, color:[cr,cg,cb] }, idx) => {
                         const cnt = value==="all" ? items.length : value==="mine" ? items.filter((m)=>String(m.uploadedBy)===String(userId)).length : items.filter((m)=>m.category===value).length;
@@ -927,12 +927,12 @@ export default function TripGallery() {
                             className="w-full flex items-center gap-3.5 px-5 py-3 transition-all duration-150 text-left"
                             style={{ animation:`gal-row-in .15s ease ${idx*0.04}s both`, background: sel ? `linear-gradient(90deg,rgba(${cr},${cg},${cb},.2),rgba(${cr},${cg},${cb},.07))` : "transparent", borderBottom:"1px solid rgba(255,255,255,.03)" }}>
                             <div className="w-8 h-8 rounded-xl flex items-center justify-center text-base shrink-0"
-                              style={{ background: sel ? `rgba(${cr},${cg},${cb},.2)` : "rgba(15,23,42,.8)", border:`1px solid rgba(${cr},${cg},${cb},${sel?.5:.15})`, boxShadow: sel ? `0 0 14px 3px rgba(${cr},${cg},${cb},.35)` : "none", transition:"all .2s" }}>
+                              style={{ background: sel ? `rgba(${cr},${cg},${cb},.2)` : "rgba(255,255,255,.8)", border:`1px solid rgba(${cr},${cg},${cb},${sel?.5:.15})`, boxShadow: sel ? `0 0 14px 3px rgba(${cr},${cg},${cb},.35)` : "none", transition:"all .2s" }}>
                               {emoji}
                             </div>
                             <div className="flex-1">
-                              <p className="text-xs font-bold" style={{ color: sel ? `rgb(${Math.min(cr+130,255)},${Math.min(cg+130,255)},${Math.min(cb+130,255)})` : "#cbd5e1" }}>{label}</p>
-                              <p className="text-[10px] mt-0.5" style={{ color:"#475569" }}>{cnt} item{cnt!==1?"s":""}</p>
+                              <p className="text-xs font-bold" style={{ color: sel ? `rgb(${Math.min(cr+130,255)},${Math.min(cg+130,255)},${Math.min(cb+130,255)})` : "#57534e" }}>{label}</p>
+                              <p className="text-[10px] mt-0.5" style={{ color:"#57534e" }}>{cnt} item{cnt!==1?"s":""}</p>
                             </div>
                             {sel && (
                               <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0" style={{ background:`rgba(${cr},${cg},${cb},.3)`, border:`1.5px solid rgba(${cr},${cg},${cb},.7)`, boxShadow:`0 0 10px rgba(${cr},${cg},${cb},.5)` }}>
@@ -963,14 +963,14 @@ export default function TripGallery() {
                 onClick={() => { setUserDropdownOpen((o) => !o); setTypeDropdownOpen(false); setCategoryDropdownOpen(false); }}
                 className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all duration-200"
                 style={userFilters.size > 0 ? {
-                  background: "linear-gradient(135deg,rgba(79,70,229,.6) 0%,rgba(99,102,241,.4) 100%)",
+                  background: "linear-gradient(135deg,rgba(79,70,229,.6) 0%,rgba(251,191,36,.4) 100%)",
                   border: "1.5px solid rgba(165,180,252,.55)",
                   color: "#e0e7ff",
-                  boxShadow: "0 0 24px 6px rgba(99,102,241,.28), inset 0 1px 0 rgba(255,255,255,.08)",
+                  boxShadow: "0 0 24px 6px rgba(251,191,36,.28), inset 0 1px 0 rgba(255,255,255,.08)",
                 } : {
-                  background: "rgba(15,23,42,.8)",
-                  border: "1.5px solid rgba(51,65,85,.7)",
-                  color: "#94a3b8",
+                  background: "rgba(255,255,255,.8)",
+                  border: "1.5px solid rgba(214,196,170,.7)",
+                  color: "#78716c",
                   boxShadow: "inset 0 1px 0 rgba(255,255,255,.04)",
                 }}
               >
@@ -980,7 +980,7 @@ export default function TripGallery() {
                       const hue = name.split("").reduce((a, c) => a + c.charCodeAt(0), 0) % 360;
                       return (
                         <div key={id}
-                          className="w-5 h-5 rounded-full flex items-center justify-center text-[8px] font-black text-white shrink-0"
+                          className="w-5 h-5 rounded-full flex items-center justify-center text-[8px] font-black text-slate-100 shrink-0"
                           style={{ background: `linear-gradient(135deg,hsl(${hue},75%,52%),hsl(${hue},85%,36%))`, border: "1.5px solid rgba(0,0,0,.5)" }}>
                           {name[0].toUpperCase()}
                         </div>
@@ -999,7 +999,7 @@ export default function TripGallery() {
                 </span>
                 {userFilters.size > 0 && (
                   <span className="px-1.5 py-0.5 rounded-full text-[9px] font-black"
-                    style={{ background: "rgba(99,102,241,.4)", color: "#c7d2fe", border: "1px solid rgba(165,180,252,.3)" }}>
+                    style={{ background: "rgba(251,191,36,.4)", color: "#c7d2fe", border: "1px solid rgba(165,180,252,.3)" }}>
                     {userFilters.size}
                   </span>
                 )}
@@ -1016,26 +1016,26 @@ export default function TripGallery() {
                   style={{
                     minWidth: 300,
                     background: "linear-gradient(160deg,rgba(10,14,35,.98) 0%,rgba(6,8,22,.99) 100%)",
-                    border: "1px solid rgba(99,102,241,.3)",
-                    boxShadow: "0 24px 80px rgba(0,0,0,.8), 0 0 0 1px rgba(99,102,241,.1), 0 0 60px rgba(99,102,241,.1)",
+                    border: "1px solid rgba(251,191,36,.3)",
+                    boxShadow: "0 24px 80px rgba(0,0,0,.8), 0 0 0 1px rgba(251,191,36,.1), 0 0 60px rgba(251,191,36,.1)",
                     animation: "gal-drop-in .22s cubic-bezier(.34,1.4,.64,1) both",
                   }}>
 
                   {/* header */}
                   <div className="relative px-5 py-4 flex items-center justify-between overflow-hidden"
-                    style={{ borderBottom: "1px solid rgba(99,102,241,.15)" }}>
+                    style={{ borderBottom: "1px solid rgba(251,191,36,.15)" }}>
                     <div className="absolute inset-0 pointer-events-none"
-                      style={{ background: "linear-gradient(135deg,rgba(99,102,241,.12) 0%,transparent 60%)" }} />
+                      style={{ background: "linear-gradient(135deg,rgba(251,191,36,.12) 0%,transparent 60%)" }} />
                     <div className="relative flex items-center gap-2.5">
                       <div className="w-7 h-7 rounded-xl flex items-center justify-center"
-                        style={{ background: "linear-gradient(135deg,rgba(99,102,241,.5),rgba(67,56,202,.4))", border: "1px solid rgba(129,140,248,.3)" }}>
+                        style={{ background: "linear-gradient(135deg,rgba(251,191,36,.5),rgba(67,56,202,.4))", border: "1px solid rgba(129,140,248,.3)" }}>
                         <svg className="w-3.5 h-3.5 text-indigo-300" fill="currentColor" viewBox="0 0 24 24">
                           <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
                         </svg>
                       </div>
                       <div>
                         <p className="text-xs font-black tracking-widest uppercase"
-                          style={{ background: "linear-gradient(90deg,#a5b4fc,#818cf8)", WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+                          style={{ background: "linear-gradient(90deg,#a5b4fc,#d97706)", WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" }}>
                           Filter by Member
                         </p>
                         <p className="text-[9px] text-slate-600 mt-0.5">{uploaders.length} contributors</p>
@@ -1056,27 +1056,27 @@ export default function TripGallery() {
                     className="w-full flex items-center gap-3 px-5 py-3 transition-all duration-150"
                     style={{
                       background: userFilters.size === uploaders.length
-                        ? "linear-gradient(90deg,rgba(99,102,241,.18),rgba(67,56,202,.08))"
+                        ? "linear-gradient(90deg,rgba(251,191,36,.18),rgba(67,56,202,.08))"
                         : "transparent",
                       borderBottom: "1px solid rgba(255,255,255,.04)",
                     }}>
                     <div className="w-5 h-5 rounded-md flex items-center justify-center transition-all duration-200"
                       style={{
-                        background: userFilters.size === uploaders.length ? "linear-gradient(135deg,#6366f1,#4338ca)" : "rgba(15,23,42,1)",
-                        border: userFilters.size === uploaders.length ? "1.5px solid #818cf8" : "1.5px solid rgba(71,85,105,.5)",
-                        boxShadow: userFilters.size === uploaders.length ? "0 0 12px 3px rgba(99,102,241,.5)" : "none",
+                        background: userFilters.size === uploaders.length ? "linear-gradient(135deg,#fbbf24,#4338ca)" : "rgba(255,255,255,1)",
+                        border: userFilters.size === uploaders.length ? "1.5px solid #d97706" : "1.5px solid rgba(214,196,170,.5)",
+                        boxShadow: userFilters.size === uploaders.length ? "0 0 12px 3px rgba(251,191,36,.5)" : "none",
                       }}>
                       {userFilters.size === uploaders.length && (
-                        <svg style={{ animation: "gal-cb-pop .2s ease both" }} className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <svg style={{ animation: "gal-cb-pop .2s ease both" }} className="w-3 h-3 text-slate-100" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"/>
                         </svg>
                       )}
                     </div>
-                    <span className="text-xs font-bold" style={{ color: userFilters.size === uploaders.length ? "#a5b4fc" : "#64748b" }}>
+                    <span className="text-xs font-bold" style={{ color: userFilters.size === uploaders.length ? "#a5b4fc" : "#78716c" }}>
                       Select All Members
                     </span>
                     <span className="ml-auto text-[10px] font-semibold px-2 py-0.5 rounded-full"
-                      style={{ background: "rgba(30,41,59,.8)", color: "#475569", border: "1px solid rgba(71,85,105,.3)" }}>
+                      style={{ background: "rgba(255,255,255,.8)", color: "#57534e", border: "1px solid rgba(214,196,170,.3)" }}>
                       {uploaders.length}
                     </span>
                   </button>
@@ -1102,7 +1102,7 @@ export default function TripGallery() {
 
                           {/* avatar with ring */}
                           <div className="relative shrink-0">
-                            <div className="w-10 h-10 rounded-2xl flex items-center justify-center text-sm font-black text-white"
+                            <div className="w-10 h-10 rounded-2xl flex items-center justify-center text-sm font-black text-slate-100"
                               style={{
                                 background: `linear-gradient(135deg,hsl(${hue},75%,48%) 0%,hsl(${hue},85%,30%) 100%)`,
                                 boxShadow: checked
@@ -1115,7 +1115,7 @@ export default function TripGallery() {
                             {checked && (
                               <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full flex items-center justify-center"
                                 style={{ background: `hsl(${hue},70%,48%)`, border: "1.5px solid rgba(6,8,22,1)", boxShadow: `0 0 8px hsl(${hue},70%,40%,.8)` }}>
-                                <svg style={{ animation: "gal-cb-pop .22s ease both" }} className="w-2 h-2 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <svg style={{ animation: "gal-cb-pop .22s ease both" }} className="w-2 h-2 text-slate-100" fill="currentColor" viewBox="0 0 20 20">
                                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"/>
                                 </svg>
                               </div>
@@ -1125,23 +1125,23 @@ export default function TripGallery() {
                           {/* name + upload bar */}
                           <div className="flex-1 min-w-0">
                             <p className="text-xs font-bold truncate mb-1.5 transition-colors"
-                              style={{ color: checked ? `hsl(${hue},80%,82%)` : "#e2e8f0" }}>
+                              style={{ color: checked ? `hsl(${hue},80%,82%)` : "#292524" }}>
                               {name}
                             </p>
                             <div className="flex items-center gap-2">
                               <div className="flex-1 h-1.5 rounded-full overflow-hidden"
-                                style={{ background: "rgba(30,41,59,.8)" }}>
+                                style={{ background: "rgba(255,255,255,.8)" }}>
                                 <div className="h-full rounded-full transition-all duration-500"
                                   style={{
                                     width: `${barPct}%`,
                                     background: checked
                                       ? `linear-gradient(90deg,hsl(${hue},80%,55%),hsl(${hue},70%,42%))`
-                                      : `linear-gradient(90deg,rgba(71,85,105,.6),rgba(51,65,85,.4))`,
+                                      : `linear-gradient(90deg,rgba(214,196,170,.6),rgba(214,196,170,.4))`,
                                     boxShadow: checked ? `0 0 6px hsl(${hue},70%,45%,.7)` : "none",
                                   }} />
                               </div>
                               <span className="text-[10px] font-semibold shrink-0"
-                                style={{ color: checked ? `hsl(${hue},70%,70%)` : "#475569" }}>
+                                style={{ color: checked ? `hsl(${hue},70%,70%)` : "#57534e" }}>
                                 {uploadCount}
                               </span>
                             </div>
@@ -1152,14 +1152,14 @@ export default function TripGallery() {
                             style={{
                               background: checked
                                 ? `linear-gradient(135deg,hsl(${hue},70%,48%),hsl(${hue},80%,35%))`
-                                : "rgba(30,41,59,1)",
-                              border: checked ? `1px solid hsl(${hue},70%,60%)` : "1px solid rgba(71,85,105,.4)",
+                                : "rgba(255,255,255,1)",
+                              border: checked ? `1px solid hsl(${hue},70%,60%)` : "1px solid rgba(214,196,170,.4)",
                               boxShadow: checked ? `0 0 14px 3px hsl(${hue},70%,40%,.55)` : "none",
                             }}>
                             <div className="absolute top-0.5 w-4 h-4 rounded-full transition-all duration-250"
                               style={{
                                 left: checked ? "calc(100% - 18px)" : 2,
-                                background: checked ? "#fff" : "rgba(71,85,105,.6)",
+                                background: checked ? "#fff" : "rgba(214,196,170,.6)",
                                 boxShadow: checked ? "0 1px 4px rgba(0,0,0,.4)" : "none",
                               }} />
                           </div>
@@ -1169,13 +1169,13 @@ export default function TripGallery() {
                   </div>
 
                   {/* footer */}
-                  <div className="px-5 py-4" style={{ borderTop: "1px solid rgba(99,102,241,.12)", background: "rgba(99,102,241,.04)" }}>
+                  <div className="px-5 py-4" style={{ borderTop: "1px solid rgba(251,191,36,.12)", background: "rgba(251,191,36,.04)" }}>
                     {userFilters.size > 0 ? (
                       <button onClick={() => setUserDropdownOpen(false)}
-                        className="w-full py-2.5 rounded-2xl text-xs font-black text-white tracking-wide transition-all"
+                        className="w-full py-2.5 rounded-2xl text-xs font-black text-slate-100 tracking-wide transition-all"
                         style={{
-                          background: "linear-gradient(135deg,#6366f1 0%,#4338ca 100%)",
-                          boxShadow: "0 0 24px 6px rgba(99,102,241,.35), inset 0 1px 0 rgba(255,255,255,.15)",
+                          background: "linear-gradient(135deg,#fbbf24 0%,#4338ca 100%)",
+                          boxShadow: "0 0 24px 6px rgba(251,191,36,.35), inset 0 1px 0 rgba(255,255,255,.15)",
                         }}>
                         ✦ Show {filtered.length} result{filtered.length !== 1 ? "s" : ""}
                       </button>
@@ -1189,13 +1189,13 @@ export default function TripGallery() {
           );})()}
 
             {/* ── item count + multiselect ── */}
-            <span className="ml-auto text-xs font-semibold" style={{ color:"#475569" }}>
+            <span className="ml-auto text-xs font-semibold" style={{ color:"#57534e" }}>
               {filtered.length} item{filtered.length !== 1 ? "s" : ""}
             </span>
             {isSuperAdmin && filtered.length > 0 && !multiselect && (
               <button onClick={() => setMultiselect(true)}
                 className="flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold transition-all duration-200"
-                style={{ background:"rgba(15,23,42,.8)", border:"1.5px solid rgba(51,65,85,.7)", color:"#94a3b8" }}>
+                style={{ background:"rgba(255,255,255,.8)", border:"1.5px solid rgba(214,196,170,.7)", color:"#78716c" }}>
                 <IconCheck /> Select
               </button>
             )}
@@ -1203,12 +1203,12 @@ export default function TripGallery() {
               <div className="flex items-center gap-2">
                 <button onClick={toggleSelectAll}
                   className="px-3 py-2 rounded-2xl text-xs font-bold transition-colors"
-                  style={{ background:"rgba(30,41,59,.9)", border:"1px solid rgba(71,85,105,.5)", color:"#cbd5e1" }}>
+                  style={{ background:"rgba(255,255,255,.9)", border:"1px solid rgba(214,196,170,.5)", color:"#57534e" }}>
                   {selectedIds.size === filtered.length ? "Deselect All" : "Select All"}
                 </button>
                 <button onClick={exitMultiselect}
                   className="px-3 py-2 rounded-2xl text-xs font-bold transition-colors"
-                  style={{ background:"rgba(15,23,42,.8)", border:"1px solid rgba(51,65,85,.4)", color:"#64748b" }}>
+                  style={{ background:"rgba(255,255,255,.8)", border:"1px solid rgba(214,196,170,.4)", color:"#78716c" }}>
                   Cancel
                 </button>
               </div>
@@ -1219,8 +1219,8 @@ export default function TripGallery() {
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3 mb-4">
             {/* size limit note */}
             <div style={{
-              background: "linear-gradient(135deg,rgba(15,23,42,1) 0%,rgba(10,14,35,1) 100%)",
-              border: "1px solid rgba(99,102,241,.35)",
+              background: "linear-gradient(135deg,rgba(255,255,255,1) 0%,rgba(10,14,35,1) 100%)",
+              border: "1px solid rgba(251,191,36,.35)",
               borderRadius: 14,
               overflow: "hidden",
             }}>
@@ -1228,10 +1228,10 @@ export default function TripGallery() {
               <div style={{
                 display: "flex", alignItems: "center", gap: 8,
                 padding: "10px 16px",
-                background: "rgba(99,102,241,.1)",
-                borderBottom: "1px solid rgba(99,102,241,.18)",
+                background: "rgba(251,191,36,.1)",
+                borderBottom: "1px solid rgba(251,191,36,.18)",
               }}>
-                <svg style={{ color:"#818cf8", flexShrink:0 }} width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+                <svg style={{ color:"#d97706", flexShrink:0 }} width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
                   <circle cx="12" cy="12" r="10"/><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4m0 4h.01"/>
                 </svg>
                 <span style={{ fontSize: 13, fontWeight: 800, color: "#a5b4fc", letterSpacing: ".04em" }}>
@@ -1254,12 +1254,12 @@ export default function TripGallery() {
                   }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 6 }}>
                       <span style={{ fontSize: 18, lineHeight: 1 }}>{emoji}</span>
-                      <span style={{ fontSize: 12, fontWeight: 700, color: "#cbd5e1" }}>{label}</span>
+                      <span style={{ fontSize: 12, fontWeight: 700, color: "#57534e" }}>{label}</span>
                     </div>
                     <p style={{ fontSize: 15, fontWeight: 900, color: `rgb(${r},${g},${b})`, marginBottom: 3 }}>
                       {value}
                     </p>
-                    <p style={{ fontSize: 11, color: "#64748b" }}>{sub}</p>
+                    <p style={{ fontSize: 11, color: "#78716c" }}>{sub}</p>
                   </div>
                 ))}
               </div>
@@ -1308,9 +1308,9 @@ export default function TripGallery() {
 
           {/* floating batch delete bar (super admin multiselect) */}
           {isSuperAdmin && multiselect && selectedIds.size > 0 && (
-            <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-5 py-3 rounded-2xl border border-red-700/50 shadow-2xl"
+            <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-5 py-3 rounded-2xl border border-red-700/50 shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)]"
               style={{ background: "rgba(10,5,5,0.95)", backdropFilter: "blur(12px)" }}>
-              <span className="text-sm font-semibold text-white">
+              <span className="text-sm font-semibold text-slate-100">
                 {selectedIds.size} item{selectedIds.size !== 1 ? "s" : ""} selected
               </span>
               <button

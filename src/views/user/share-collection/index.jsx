@@ -23,7 +23,7 @@ const fmtTimePart = (iso) => {
 const STATUS_STYLE = {
   pending: { text: "text-amber-400",   bg: "bg-amber-900/20",   border: "border-amber-700/30",   glow: "rgba(245,158,11,0.15)" },
   partial: { text: "text-blue-400",    bg: "bg-blue-900/20",    border: "border-blue-700/30",    glow: "rgba(59,130,246,0.15)" },
-  paid:    { text: "text-emerald-400", bg: "bg-emerald-900/20", border: "border-emerald-700/30", glow: "rgba(16,185,129,0.15)" },
+  paid:    { text: "text-emerald-400", bg: "bg-emerald-900/20", border: "border-emerald-700/30", glow: "rgba(249,115,22,0.15)" },
 };
 
 const STATUS_LABEL  = { pending: "Pending",  partial: "Partially Paid", paid: "Fully Paid" };
@@ -34,7 +34,7 @@ function ImagePreviewModal({ src, onClose }) {
   return createPortal(
     <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/85 backdrop-blur-sm px-4" onClick={onClose}>
       <div className="relative max-w-lg w-full" onClick={(e) => e.stopPropagation()}>
-        <ZoomableImage src={src} alt="Payment proof" className="w-full rounded-2xl shadow-2xl border border-slate-700" />
+        <ZoomableImage src={src} alt="Payment proof" className="w-full rounded-2xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] border border-slate-700" />
         <button type="button" onClick={onClose}
           className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-red-600/80 transition-colors">
           ×
@@ -112,7 +112,7 @@ export default function UserShareCollection() {
                   style={{
                     width: `${pct}%`,
                     background: pct >= 100
-                      ? "linear-gradient(90deg,#10b981,#059669)"
+                      ? "linear-gradient(90deg,#f97316,#ea580c)"
                       : pct >= 50
                       ? "linear-gradient(90deg,#3b82f6,#2563eb)"
                       : "linear-gradient(90deg,#f59e0b,#d97706)",
@@ -181,7 +181,7 @@ export default function UserShareCollection() {
                         {/* Date/time — glowing pill, right-aligned */}
                         {tx.paymentDate && (
                           <div className="shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl bg-gradient-to-br from-cyan-950/50 to-slate-900/60 border border-cyan-700/30"
-                            style={{ boxShadow: "0 0 16px rgba(34,211,238,0.14), inset 0 1px 0 rgba(255,255,255,0.03)" }}>
+                            style={{ boxShadow: "0 0 16px rgba(251,146,60,0.14), inset 0 1px 0 rgba(255,255,255,0.03)" }}>
                             <svg className="w-4 h-4 text-cyan-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                               <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
@@ -202,7 +202,7 @@ export default function UserShareCollection() {
                           >
                             <ZoomableImage src={tx.imageUrl} alt="Payment proof" className="w-full h-full object-cover" />
                             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                              <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                              <svg className="w-4 h-4 text-slate-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                               </svg>

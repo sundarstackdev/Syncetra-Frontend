@@ -7,14 +7,14 @@ function ChartTooltip({ active, payload, isPlaceholder }) {
   const entry = payload[0];
   const name = entry.name || entry.payload?.name || "";
   const value = entry.value ?? 0;
-  const color = entry.payload?.color || "#64748b";
+  const color = entry.payload?.color || "#78716c";
 
   return (
     <div
       className="rounded-xl px-3 py-2 text-sm shadow-lg"
       style={{
-        background: "rgba(15, 23, 42, 0.96)",
-        border: "1px solid rgba(148, 163, 184, 0.35)",
+        background: "rgba(255,255,255, 0.96)",
+        border: "1px solid rgba(120,113,108, 0.35)",
         boxShadow: "0 8px 24px rgba(0,0,0,0.45)",
       }}
     >
@@ -54,7 +54,7 @@ export default function AlarmStatusPieChart({ statusChart, innerRadius = 45, out
               ))}
             </Pie>
             <Tooltip
-              cursor={{ fill: "rgba(148, 163, 184, 0.08)" }}
+              cursor={{ fill: "rgba(120,113,108, 0.08)" }}
               content={<ChartTooltip isPlaceholder={isPlaceholder} />}
             />
           </PieChart>
@@ -72,7 +72,7 @@ export default function AlarmStatusPieChart({ statusChart, innerRadius = 45, out
               className="w-2.5 h-2.5 rounded-full shrink-0"
               style={{ background: s.color, boxShadow: `0 0 6px ${s.color}` }}
             />
-            {s.name}: <span className="text-white font-semibold">{s.value}</span>
+            {s.name}: <span className="text-slate-100 font-semibold">{s.value}</span>
           </span>
         ))}
       </div>

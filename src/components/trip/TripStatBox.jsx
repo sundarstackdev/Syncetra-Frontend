@@ -15,7 +15,7 @@ export function TripStatBox({ label, value, icon, accent = "indigo" }) {
         {icon ? `${icon} ` : ""}
         {label}
       </p>
-      <p className="text-sm sm:text-base font-bold text-white mt-1 truncate">{value}</p>
+      <p className="text-sm sm:text-base font-bold text-slate-100 mt-1 truncate">{value}</p>
     </div>
   );
 }

@@ -68,7 +68,7 @@ function ImageFullscreenModal({ images, initialIndex = 0, onClose }) {
     <div className="fixed inset-0 z-[500] bg-black flex flex-col animate-lightbox-in" onClick={onClose}>
       {/* Top bar */}
       <div className="flex items-center justify-between px-5 py-3 shrink-0" onClick={(e) => e.stopPropagation()}>
-        <span className={`text-sm text-white/60 font-medium tabular-nums ${images.length <= 1 ? "invisible" : ""}`}>
+        <span className={`text-sm text-slate-100/60 font-medium tabular-nums ${images.length <= 1 ? "invisible" : ""}`}>
           {idx + 1} / {images.length}
         </span>
         <button type="button" onClick={onClose}
@@ -90,13 +90,13 @@ function ImageFullscreenModal({ images, initialIndex = 0, onClose }) {
         />
         {idx > 0 && (
           <button type="button" onClick={() => setIdx((p) => p - 1)}
-            className="absolute left-2 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 text-white text-3xl flex items-center justify-center transition-colors">
+            className="absolute left-2 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-slate-100/5 hover:bg-slate-100/15 text-slate-100 text-3xl flex items-center justify-center transition-colors">
             ‹
           </button>
         )}
         {idx < images.length - 1 && (
           <button type="button" onClick={() => setIdx((p) => p + 1)}
-            className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 text-white text-3xl flex items-center justify-center transition-colors">
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-slate-100/5 hover:bg-slate-100/15 text-slate-100 text-3xl flex items-center justify-center transition-colors">
             ›
           </button>
         )}
@@ -107,7 +107,7 @@ function ImageFullscreenModal({ images, initialIndex = 0, onClose }) {
         <div className="flex items-center justify-center gap-2 pt-3 pb-1 shrink-0" onClick={(e) => e.stopPropagation()}>
           {images.map((_, i) => (
             <button key={i} type="button" onClick={() => setIdx(i)}
-              className={`rounded-full transition-all ${i === idx ? "bg-white w-5 h-2" : "bg-white/30 hover:bg-white/60 w-2 h-2"}`} />
+              className={`rounded-full transition-all ${i === idx ? "bg-white w-5 h-2" : "bg-slate-100/15 hover:bg-slate-100/30 w-2 h-2"}`} />
           ))}
         </div>
       )}
@@ -155,7 +155,7 @@ function VehicleDetailModal({ vehicle, onClose }) {
       onClick={onClose}
     >
       <div
-        className="bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden my-auto"
+        className="bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-lg shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="h-1 bg-gradient-to-r from-blue-500 to-cyan-400" />
@@ -179,7 +179,7 @@ function VehicleDetailModal({ vehicle, onClose }) {
                 <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
                   {imgs.map((_, i) => (
                     <button key={i} type="button" onClick={(e) => { e.stopPropagation(); setImgIdx(i); }}
-                      className={`w-2 h-2 rounded-full transition-all ${i === imgIdx ? "bg-white" : "bg-white/40"}`} />
+                      className={`w-2 h-2 rounded-full transition-all ${i === imgIdx ? "bg-white" : "bg-slate-100/20"}`} />
                   ))}
                 </div>
                 {imgIdx > 0 && (
@@ -232,7 +232,7 @@ function VehicleDetailModal({ vehicle, onClose }) {
             <div className="flex items-center gap-3">
               <span className="text-3xl">{icon}</span>
               <div>
-                <p className="font-bold text-white">{vehicle.name || typeLabel}</p>
+                <p className="font-bold text-slate-100">{vehicle.name || typeLabel}</p>
                 <p className="text-xs text-slate-400">{typeLabel}</p>
               </div>
             </div>
@@ -247,7 +247,7 @@ function VehicleDetailModal({ vehicle, onClose }) {
           {/* Name + badges */}
           <div>
             {imgs.length > 0 && (
-              <h3 className="font-bold text-white text-lg mb-1">{vehicle.name || typeLabel}</h3>
+              <h3 className="font-bold text-slate-100 text-lg mb-1">{vehicle.name || typeLabel}</h3>
             )}
             <div className="flex flex-wrap gap-2 mt-1">
               <VehicleMetaBadges vehicle={vehicle} />
@@ -342,7 +342,7 @@ function VehicleCard({ vehicle, onView }) {
               <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
                 {imgs.map((_, i) => (
                   <button key={i} type="button" onClick={(e) => { e.stopPropagation(); setImgIdx(i); }}
-                    className={`w-1.5 h-1.5 rounded-full transition-all ${i === imgIdx ? "bg-white" : "bg-white/40"}`}
+                    className={`w-1.5 h-1.5 rounded-full transition-all ${i === imgIdx ? "bg-white" : "bg-slate-100/20"}`}
                   />
                 ))}
               </div>
@@ -395,7 +395,7 @@ function VehicleCard({ vehicle, onView }) {
           <div className="flex items-start gap-3 min-w-0 flex-1">
             {imgs.length === 0 && <span className="text-2xl shrink-0">{icon}</span>}
             <div className="min-w-0 flex-1">
-              <p className="font-bold text-white text-base sm:text-lg truncate">{vehicle.name || typeLabel}</p>
+              <p className="font-bold text-slate-100 text-base sm:text-lg truncate">{vehicle.name || typeLabel}</p>
               <VehicleMetaBadges vehicle={vehicle} className="mt-2" />
             </div>
           </div>

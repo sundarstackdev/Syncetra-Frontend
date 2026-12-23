@@ -12,7 +12,7 @@ import ActionPopup from "../../components/ui/ActionPopup";
 /* ─── Constants ────────────────────────────────────────────────────────────── */
 const INPUT_CLS =
   "w-full mt-1.5 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 " +
-  "focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm text-white " +
+  "focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm text-slate-100 " +
   "placeholder-slate-500 outline-none transition-colors";
 
 const INPUT_READONLY_CLS =
@@ -146,7 +146,7 @@ export default function UserProfile() {
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors shrink-0"
+          className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-slate-100 transition-colors shrink-0"
           aria-label="Go back"
         >
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -154,7 +154,7 @@ export default function UserProfile() {
           </svg>
         </button>
         <div>
-          <h1 className="text-xl font-bold text-white">User Account</h1>
+          <h1 className="text-xl font-bold text-slate-100">User Account</h1>
           <p className="text-xs text-slate-400 mt-0.5">Manage your profile and security settings</p>
         </div>
       </div>
@@ -162,7 +162,7 @@ export default function UserProfile() {
       {/* ── Profile form card ── */}
       <div className="bg-slate-900/80 border border-slate-700/60 rounded-2xl overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-800">
-          <h3 className="text-sm font-semibold text-white">Profile Information</h3>
+          <h3 className="text-sm font-semibold text-slate-100">Profile Information</h3>
         </div>
         <form onSubmit={handleSave} className="p-6 space-y-5">
           <div>
@@ -274,19 +274,19 @@ export default function UserProfile() {
       {/* ── Security card ── */}
       <div className="bg-slate-900/80 border border-slate-700/60 rounded-2xl overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-800">
-          <h3 className="text-sm font-semibold text-white">Security</h3>
+          <h3 className="text-sm font-semibold text-slate-100">Security</h3>
         </div>
         <div className="p-4 space-y-3">
           {/* Change Password row */}
           <div className="flex items-center justify-between gap-4 bg-slate-800/50 border border-slate-700/50 rounded-xl px-4 py-3.5">
             <div>
-              <p className="text-sm font-medium text-white">Change Password</p>
+              <p className="text-sm font-medium text-slate-100">Change Password</p>
               <p className="text-xs text-slate-400 mt-0.5">Update your current password</p>
             </div>
             <button
               type="button"
               onClick={() => setShowChangePwd(true)}
-              className="shrink-0 px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-sm text-white transition-colors"
+              className="shrink-0 px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-sm text-slate-100 transition-colors"
             >
               Change
             </button>
@@ -295,7 +295,7 @@ export default function UserProfile() {
           {/* Reset Password row */}
           <div className="flex items-center justify-between gap-4 bg-slate-800/50 border border-slate-700/50 rounded-xl px-4 py-3.5">
             <div>
-              <p className="text-sm font-medium text-white">Reset Password</p>
+              <p className="text-sm font-medium text-slate-100">Reset Password</p>
               <p className="text-xs text-slate-400 mt-0.5">Send a reset link to your email</p>
             </div>
             <button
@@ -305,7 +305,7 @@ export default function UserProfile() {
               className={`shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-colors
                 ${resetSent
                   ? "bg-emerald-950 border border-emerald-700 text-emerald-300 cursor-default"
-                  : "bg-slate-700 hover:bg-slate-600 text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                  : "bg-slate-700 hover:bg-slate-600 text-slate-100 disabled:opacity-50 disabled:cursor-not-allowed"
                 }`}
             >
               {resetSent ? "Link Sent" : resetLoading ? "Sending..." : "Send Link"}

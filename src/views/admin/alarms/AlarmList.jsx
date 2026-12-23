@@ -106,7 +106,7 @@ export default function AlarmList() {
       action={
         <Link
           to="/admin/alarms/schedule"
-          className="text-sm px-4 py-2 bg-gradient-to-r from-red-600 to-orange-500 rounded-lg text-white font-medium hover:shadow-lg hover:shadow-red-900/30 transition-all"
+          className="text-sm px-4 py-2 bg-gradient-to-r from-orange-600 to-amber-500 rounded-lg text-white font-medium hover:shadow-lg hover:shadow-red-900/30 transition-all"
         >
           + Schedule new
         </Link>
@@ -179,16 +179,16 @@ export default function AlarmList() {
           onClick={logs.loading ? undefined : closeLogs}
         >
           <div
-            className="bg-slate-800 border border-slate-700 rounded-xl w-full max-w-md max-h-[70vh] flex flex-col overflow-hidden shadow-2xl"
+            className="bg-slate-800 border border-slate-700 rounded-xl w-full max-w-md max-h-[70vh] flex flex-col overflow-hidden shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between px-4 pt-4 pb-3 border-b border-slate-700 shrink-0">
-              <h3 className="font-bold text-white">Alarm Response Logs</h3>
+              <h3 className="font-bold text-slate-100">Alarm Response Logs</h3>
               <button
                 type="button"
                 onClick={closeLogs}
                 disabled={logs.loading}
-                className="p-1.5 rounded-lg hover:bg-slate-700 text-slate-400 hover:text-white transition-colors disabled:opacity-50"
+                className="p-1.5 rounded-lg hover:bg-slate-700 text-slate-400 hover:text-slate-100 transition-colors disabled:opacity-50"
                 aria-label="Close"
               >
                 <IconClose />

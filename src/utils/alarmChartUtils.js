@@ -9,7 +9,7 @@ export function alarmPieData(statusChart) {
   const rows = (statusChart || []).map((s) => ({
     name: s.name,
     value: Number(s.value) || 0,
-    color: s.color || "#64748b",
+    color: s.color || "#78716c",
   }));
   const total = rows.reduce((sum, r) => sum + r.value, 0);
   if (total === 0) {
@@ -23,6 +23,6 @@ export function alarmLegendRows(statusChart) {
   return (statusChart || []).map((s) => ({
     name: s.name,
     value: Number(s.value) || 0,
-    color: s.color || "#64748b",
+    color: s.color || "#78716c",
   }));
 }

@@ -123,7 +123,7 @@ function MemberPickerDropdown({ allMembers, selectedIds, onChange, loading }) {
 
       {/* Dropdown panel */}
       {open && (
-        <div className="absolute z-50 top-full left-0 right-0 mt-1.5 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl overflow-hidden">
+        <div className="absolute z-50 top-full left-0 right-0 mt-1.5 bg-slate-900 border border-slate-700 rounded-xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] overflow-hidden">
           {/* Search */}
           <div className="p-2 border-b border-slate-800">
             <input
@@ -132,7 +132,7 @@ function MemberPickerDropdown({ allMembers, selectedIds, onChange, loading }) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by name or email…"
-              className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:border-red-500/60 focus:outline-none transition-colors"
+              className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:border-red-500/60 focus:outline-none transition-colors"
             />
           </div>
 
@@ -155,7 +155,7 @@ function MemberPickerDropdown({ allMembers, selectedIds, onChange, loading }) {
                     : "border-slate-600"
                 }`}>
                   {allSelected && (
-                    <svg className="w-2.5 h-2.5 text-white" viewBox="0 0 10 8" fill="none" stroke="currentColor" strokeWidth={2}>
+                    <svg className="w-2.5 h-2.5 text-slate-100" viewBox="0 0 10 8" fill="none" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M1 4l3 3 5-5" />
                     </svg>
                   )}
@@ -185,7 +185,7 @@ function MemberPickerDropdown({ allMembers, selectedIds, onChange, loading }) {
                           checked ? "bg-emerald-600 border-emerald-600" : "border-slate-600"
                         }`}>
                           {checked && (
-                            <svg className="w-2.5 h-2.5 text-white" viewBox="0 0 10 8" fill="none" stroke="currentColor" strokeWidth={2}>
+                            <svg className="w-2.5 h-2.5 text-slate-100" viewBox="0 0 10 8" fill="none" stroke="currentColor" strokeWidth={2}>
                               <path strokeLinecap="round" strokeLinejoin="round" d="M1 4l3 3 5-5" />
                             </svg>
                           )}
@@ -288,7 +288,7 @@ export default function CreateGroup() {
     <div className="w-full max-w-2xl mx-auto">
       {popup}
       <div className="mb-6">
-        <h2 className="text-xl sm:text-2xl font-bold text-white">Create Group</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-100">Create Group</h2>
         <p className="text-slate-400 text-sm mt-1">
           Members receive alarms on mobile via FCM. They login with email OTP.
         </p>
@@ -303,7 +303,7 @@ export default function CreateGroup() {
           <input
             value={groupName}
             onChange={(e) => { setGroupName(e.target.value); setError(""); }}
-            className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-red-500 focus:ring-2 focus:ring-red-500/20 outline-none transition-all text-sm text-white placeholder-slate-500"
+            className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-red-500 focus:ring-2 focus:ring-red-500/20 outline-none transition-all text-sm text-slate-100 placeholder-slate-500"
             placeholder="Enter group name"
             required
           />
@@ -350,7 +350,7 @@ export default function CreateGroup() {
         {/* Members dropdown */}
         <div className="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-4 sm:p-5">
           <div className="mb-3">
-            <h3 className="text-sm font-semibold text-white">Members</h3>
+            <h3 className="text-sm font-semibold text-slate-100">Members</h3>
             <p className="text-slate-500 text-xs mt-0.5">
               Select existing registered members to add to this group.
             </p>
@@ -380,7 +380,7 @@ export default function CreateGroup() {
           <button
             type="submit"
             disabled={loading || selectedIds.length === 0}
-            className="flex-1 px-6 py-3 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 font-semibold text-white disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg hover:shadow-red-900/30 transition-all text-sm"
+            className="flex-1 px-6 py-3 rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 font-semibold text-white disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg hover:shadow-red-900/30 transition-all text-sm"
           >
             {loading ? "Creating…" : `Create Group${selectedIds.length > 0 ? ` (${selectedIds.length} member${selectedIds.length > 1 ? "s" : ""})` : ""}`}
           </button>

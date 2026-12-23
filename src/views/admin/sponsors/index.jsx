@@ -13,7 +13,7 @@ import ZoomableImage from "../../../components/ui/ZoomableImage";
 const fmt = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 
 const inputCls =
-  "w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:border-violet-500/60 focus:outline-none transition-colors";
+  "w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500/60 focus:outline-none transition-colors";
 
 /* ─── Keyframes (injected once) ─────────────────────────────────────────────── */
 const KF = `
@@ -26,7 +26,7 @@ const KF = `
 @keyframes shimmer      { 0%{background-position:200% center} 100%{background-position:-200% center} }
 @keyframes glowPulse    { 0%,100%{opacity:0.6} 50%{opacity:1} }
 @keyframes countUp      { from{opacity:0;transform:scale(0.5)} to{opacity:1;transform:scale(1)} }
-@keyframes royalGlow    { 0%,100%{box-shadow:0 0 20px rgba(245,158,11,0.22),0 0 45px rgba(139,92,246,0.16)} 50%{box-shadow:0 0 34px rgba(245,158,11,0.45),0 0 80px rgba(139,92,246,0.32)} }
+@keyframes royalGlow    { 0%,100%{box-shadow:0 0 20px rgba(245,158,11,0.22),0 0 45px rgba(245,158,11,0.16)} 50%{box-shadow:0 0 34px rgba(245,158,11,0.45),0 0 80px rgba(245,158,11,0.32)} }
 @keyframes crownFloat   { 0%,100%{transform:translateY(0) rotate(-5deg)} 50%{transform:translateY(-7px) rotate(5deg)} }
 @keyframes sparkleTwinkle { 0%,100%{opacity:0.15;transform:scale(0.6)} 50%{opacity:1;transform:scale(1.2)} }
 @keyframes fadeUpCard   { from{opacity:0;transform:translateY(18px) scale(0.97)} to{opacity:1;transform:translateY(0) scale(1)} }
@@ -45,7 +45,7 @@ const KF = `
 .sp-card-in     { animation: fadeUpCard 0.5s cubic-bezier(0.22,1,0.36,1) both; }
 .sp-halo-spin   { animation: haloSpin 8s linear infinite; }
 .sp-shimmer-text {
-  background: linear-gradient(90deg,#a78bfa,#f59e0b,#fde68a,#a78bfa,#c4b5fd);
+  background: linear-gradient(90deg,#d97706,#f59e0b,#fde68a,#d97706,#c4b5fd);
   background-size: 300% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -97,7 +97,7 @@ function CoinParticles({ active }) {
       r: Math.random() * 10 + 5,
       rot: Math.random() * Math.PI * 2,
       rotV: (Math.random() - 0.5) * 0.15,
-      color: ["#f59e0b","#fde68a","#fbbf24","#a78bfa","#c4b5fd"][Math.floor(Math.random() * 5)],
+      color: ["#f59e0b","#fde68a","#fbbf24","#d97706","#c4b5fd"][Math.floor(Math.random() * 5)],
       life: 1,
       decay: Math.random() * 0.005 + 0.003,
     }));
@@ -159,7 +159,7 @@ function SponsorSuccessPopup({ sponsor, mode, onClose }) {
           style={{
             background: "linear-gradient(145deg,#0d0a1f,#130d2e,#0f0a1e)",
             border: "1px solid rgba(167,139,250,0.45)",
-            boxShadow: "0 0 80px rgba(139,92,246,0.35),0 0 160px rgba(139,92,246,0.12),0 40px 100px rgba(0,0,0,0.7)",
+            boxShadow: "0 0 80px rgba(245,158,11,0.35),0 0 160px rgba(245,158,11,0.12),0 40px 100px rgba(0,0,0,0.7)",
             opacity: closing ? 0 : 1,
             transform: closing ? "scale(0.9)" : undefined,
             transition: "opacity 0.34s ease,transform 0.34s ease",
@@ -167,16 +167,16 @@ function SponsorSuccessPopup({ sponsor, mode, onClose }) {
           onClick={(e) => e.stopPropagation()}
         >
           {/* Accent line */}
-          <div className="h-1 w-full" style={{ background: "linear-gradient(90deg,transparent,#a78bfa,#f59e0b,#a78bfa,transparent)" }} />
-          <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 50% 0%,rgba(139,92,246,0.22) 0%,transparent 60%)" }} />
+          <div className="h-1 w-full" style={{ background: "linear-gradient(90deg,transparent,#d97706,#f59e0b,#d97706,transparent)" }} />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 50% 0%,rgba(245,158,11,0.22) 0%,transparent 60%)" }} />
 
           <div className="p-7 relative">
-            <button onClick={handleClose} className="absolute top-4 right-4 w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/60 hover:text-white transition-colors">×</button>
+            <button onClick={handleClose} className="absolute top-4 right-4 w-7 h-7 rounded-full bg-slate-100/5 hover:bg-slate-100/10 flex items-center justify-center text-slate-100/60 hover:text-slate-100 transition-colors">×</button>
 
             {/* Title shimmer */}
             <div className="text-center mb-5">
               <p className="text-2xl font-black uppercase tracking-[0.18em]" style={{
-                background: "linear-gradient(90deg,#f59e0b,#fde68a,#a78bfa,#f59e0b,#fde68a)",
+                background: "linear-gradient(90deg,#f59e0b,#fde68a,#d97706,#f59e0b,#fde68a)",
                 backgroundSize: "300% auto",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
@@ -194,12 +194,12 @@ function SponsorSuccessPopup({ sponsor, mode, onClose }) {
                   src={sponsor.imageUrl}
                   alt={sponsor.sponsorName}
                   className="sp-spin-in sp-float-bob w-24 h-24 rounded-2xl object-contain border-2"
-                  style={{ borderColor: "rgba(167,139,250,0.6)", boxShadow: "0 0 40px rgba(139,92,246,0.5),0 0 80px rgba(139,92,246,0.2)" }}
+                  style={{ borderColor: "rgba(167,139,250,0.6)", boxShadow: "0 0 40px rgba(245,158,11,0.5),0 0 80px rgba(245,158,11,0.2)" }}
                 />
               ) : (
                 <div
                   className="sp-spin-in sp-float-bob w-24 h-24 rounded-2xl flex items-center justify-center text-5xl"
-                  style={{ background: "rgba(139,92,246,0.12)", border: "2px solid rgba(167,139,250,0.4)", boxShadow: "0 0 40px rgba(139,92,246,0.35)" }}
+                  style={{ background: "rgba(245,158,11,0.12)", border: "2px solid rgba(167,139,250,0.4)", boxShadow: "0 0 40px rgba(245,158,11,0.35)" }}
                 >
                   🏢
                 </div>
@@ -211,7 +211,7 @@ function SponsorSuccessPopup({ sponsor, mode, onClose }) {
               <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-1">
                 {isEdit ? "Sponsor Updated" : "New Sponsor"}
               </p>
-              <p className="text-lg font-bold text-white">{sponsor.sponsorName}</p>
+              <p className="text-lg font-bold text-slate-100">{sponsor.sponsorName}</p>
             </div>
 
             {/* Amount badge */}
@@ -219,7 +219,7 @@ function SponsorSuccessPopup({ sponsor, mode, onClose }) {
               <div className="px-6 py-3 rounded-2xl text-center"
                 style={{ background: "rgba(245,158,11,0.1)", border: "1px solid rgba(245,158,11,0.4)", boxShadow: "0 0 24px rgba(245,158,11,0.2)" }}>
                 <p className="text-[10px] text-amber-500/70 uppercase tracking-widest mb-1">Contribution</p>
-                <p className="text-2xl font-black" style={{ color: "#fbbf24", textShadow: "0 0 20px rgba(245,158,11,0.6)", animation: "countUp 0.55s cubic-bezier(0.34,1.4,0.64,1) 0.9s both" }}>
+                <p className="text-2xl font-black" style={{ color: "#b45309", textShadow: "0 0 20px rgba(245,158,11,0.6)", animation: "countUp 0.55s cubic-bezier(0.34,1.4,0.64,1) 0.9s both" }}>
                   {fmt(sponsor.amount)}
                 </p>
               </div>
@@ -233,15 +233,15 @@ function SponsorSuccessPopup({ sponsor, mode, onClose }) {
 
             {/* Auto-dismiss bar */}
             <div className="bg-slate-800/80 rounded-full h-1 overflow-hidden mb-4">
-              <div className="h-full rounded-full" style={{ background: "linear-gradient(90deg,#a78bfa,#f59e0b)", animation: `progressFill ${AUTO}ms linear forwards`, width: "100%" }} />
+              <div className="h-full rounded-full" style={{ background: "linear-gradient(90deg,#d97706,#f59e0b)", animation: `progressFill ${AUTO}ms linear forwards`, width: "100%" }} />
             </div>
 
             <button
               onClick={handleClose}
               className="w-full py-3 rounded-xl text-sm font-semibold transition-all"
-              style={{ background: "rgba(139,92,246,0.15)", border: "1px solid rgba(167,139,250,0.35)", color: "#c4b5fd" }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(139,92,246,0.28)"; }}
-              onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(139,92,246,0.15)"; }}
+              style={{ background: "rgba(245,158,11,0.15)", border: "1px solid rgba(167,139,250,0.35)", color: "#c4b5fd" }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(245,158,11,0.28)"; }}
+              onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(245,158,11,0.15)"; }}
             >
               {isEdit ? "Changes Saved! 🎉" : "Awesome, Thanks! 🎉"}
             </button>
@@ -301,7 +301,7 @@ function ImageField({ value, onChange, onPreview }) {
             <span className="text-[10px] text-slate-500 truncate">Image attached</span>
             <div className="flex items-center gap-2 shrink-0">
               <button type="button" onClick={() => inputRef.current?.click()}
-                className="text-[10px] px-2 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-colors">Replace</button>
+                className="text-[10px] px-2 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-300 hover:text-slate-100 transition-colors">Replace</button>
               <button type="button" onClick={() => onChange("")}
                 className="text-[10px] px-2 py-1 rounded-md bg-red-950/50 border border-red-800/50 text-red-400 hover:bg-red-900/40 transition-colors">Remove</button>
             </div>
@@ -329,7 +329,7 @@ function ImagePreviewModal({ src, onClose }) {
   return createPortal(
     <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/85 backdrop-blur-sm px-4" onClick={onClose}>
       <div className="relative max-w-lg w-full" onClick={(e) => e.stopPropagation()}>
-        <ZoomableImage src={src} alt="Sponsor" className="w-full rounded-2xl shadow-2xl border border-slate-700" />
+        <ZoomableImage src={src} alt="Sponsor" className="w-full rounded-2xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] border border-slate-700" />
         <div className="absolute top-2 right-2 flex gap-2">
           <button type="button" onClick={handleDownload}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/70 hover:bg-violet-700/90 text-white text-xs font-medium transition-colors backdrop-blur-sm">
@@ -357,30 +357,30 @@ function SponsorViewModal({ sponsor, onClose, onEdit }) {
 
   return createPortal(
     <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/75 backdrop-blur-sm px-4 py-8" onClick={onClose}>
-      <div className="sp-card-enter sp-royal-glow relative bg-slate-900 border border-amber-400/30 rounded-3xl w-full max-w-md shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
+      <div className="sp-card-enter sp-royal-glow relative bg-slate-900 border border-amber-400/30 rounded-3xl w-full max-w-md shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] overflow-hidden max-h-[90vh] overflow-y-auto"
         style={{ background: "linear-gradient(160deg,#150f2e,#1c1440,#150f2e)" }}
         onClick={(e) => e.stopPropagation()}>
 
         {/* Accent */}
-        <div className="h-1 w-full" style={{ background: "linear-gradient(90deg,transparent,#a78bfa,#f59e0b,#a78bfa,transparent)" }} />
+        <div className="h-1 w-full" style={{ background: "linear-gradient(90deg,transparent,#d97706,#f59e0b,#d97706,transparent)" }} />
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 50% 0%,rgba(245,158,11,0.14) 0%,transparent 60%)" }} />
         <Sparkles />
 
         {/* Header */}
-        <div className="relative flex items-center justify-between px-5 py-4 border-b border-white/5">
+        <div className="relative flex items-center justify-between px-5 py-4 border-b border-slate-100/10">
           <div className="flex items-center gap-2">
             <span className="sp-crown-float inline-block text-lg">👑</span>
-            <p className="font-bold text-white uppercase tracking-wide text-sm">Sponsor Details</p>
+            <p className="font-bold text-slate-100 uppercase tracking-wide text-sm">Sponsor Details</p>
           </div>
           <button type="button" onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition-colors">×</button>
+            className="w-8 h-8 rounded-full bg-slate-100/5 hover:bg-slate-100/10 flex items-center justify-center text-slate-300 hover:text-slate-100 transition-colors">×</button>
         </div>
 
         <div className="relative p-5 space-y-4">
           {/* Image */}
           <div className="flex justify-center">
             <div className="relative">
-              <div className="sp-halo-spin absolute w-24 h-24 rounded-full" style={{ top: "50%", left: "50%", background: "conic-gradient(from 0deg,#f59e0b,#a78bfa,transparent,#f59e0b)", opacity: 0.55, filter: "blur(3px)" }} />
+              <div className="sp-halo-spin absolute w-24 h-24 rounded-full" style={{ top: "50%", left: "50%", background: "conic-gradient(from 0deg,#f59e0b,#d97706,transparent,#f59e0b)", opacity: 0.55, filter: "blur(3px)" }} />
               {sponsor.imageUrl ? (
                 <button type="button" onClick={() => setPreviewImg(sponsor.imageUrl)}
                   className="relative rounded-2xl overflow-hidden border-2 cursor-zoom-in hover:opacity-90 transition-opacity bg-slate-950"
@@ -407,7 +407,7 @@ function SponsorViewModal({ sponsor, onClose, onEdit }) {
           <div className="rounded-xl p-4 text-center"
             style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.3)" }}>
             <p className="text-[10px] text-amber-500/70 uppercase tracking-widest mb-1">Contribution Amount</p>
-            <p className="text-3xl font-black" style={{ color: "#fbbf24", textShadow: "0 0 16px rgba(245,158,11,0.5)", animation: "countUp 0.5s cubic-bezier(0.34,1.4,0.64,1) both" }}>
+            <p className="text-3xl font-black" style={{ color: "#b45309", textShadow: "0 0 16px rgba(245,158,11,0.5)", animation: "countUp 0.5s cubic-bezier(0.34,1.4,0.64,1) both" }}>
               {fmt(sponsor.amount)}
             </p>
           </div>
@@ -441,7 +441,7 @@ function SponsorViewModal({ sponsor, onClose, onEdit }) {
       {previewImg && createPortal(
         <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/85 backdrop-blur-sm px-4" onClick={() => setPreviewImg(null)}>
           <div className="relative max-w-lg w-full" onClick={(e) => e.stopPropagation()}>
-            <ZoomableImage src={previewImg} alt="Sponsor" className="w-full rounded-2xl shadow-2xl border border-slate-700" />
+            <ZoomableImage src={previewImg} alt="Sponsor" className="w-full rounded-2xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] border border-slate-700" />
             <button onClick={() => setPreviewImg(null)} className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-red-600/80 transition-colors">×</button>
           </div>
         </div>,
@@ -481,10 +481,10 @@ function EditModal({ sponsor, tripId, onClose, onSaved, onPreview }) {
 
   return createPortal(
     <div className="fixed inset-0 z-[200] flex items-start justify-center bg-black/70 backdrop-blur-sm px-4 py-6 overflow-y-auto">
-      <div className="bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden my-auto">
+      <div className="bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-md shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] overflow-hidden my-auto">
         <div className="h-1 bg-gradient-to-r from-violet-500 to-purple-400" />
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
-          <p className="font-bold text-white">Edit Sponsor</p>
+          <p className="font-bold text-slate-100">Edit Sponsor</p>
           <button type="button" onClick={onClose} className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-400 transition-colors">×</button>
         </div>
         <div className="p-5 space-y-3">
@@ -629,9 +629,9 @@ export default function AdminSponsors() {
           {items.length > 0 && (
             <div className="sp-royal-glow mb-4 relative rounded-3xl overflow-hidden border border-amber-400/30"
               style={{ background: "linear-gradient(145deg,#150f2e,#1c1440,#150f2e)" }}>
-              <div className="h-1 w-full" style={{ background: "linear-gradient(90deg,transparent,#f59e0b,#a78bfa,#f59e0b,transparent)" }} />
+              <div className="h-1 w-full" style={{ background: "linear-gradient(90deg,transparent,#f59e0b,#d97706,#f59e0b,transparent)" }} />
               <div className="absolute inset-0 pointer-events-none"
-                style={{ background: "radial-gradient(ellipse at 15% 0%,rgba(245,158,11,0.16) 0%,transparent 55%), radial-gradient(ellipse at 85% 100%,rgba(139,92,246,0.22) 0%,transparent 55%)" }} />
+                style={{ background: "radial-gradient(ellipse at 15% 0%,rgba(245,158,11,0.16) 0%,transparent 55%), radial-gradient(ellipse at 85% 100%,rgba(245,158,11,0.22) 0%,transparent 55%)" }} />
               <Sparkles />
               <div className="px-5 py-5 flex items-center justify-between gap-4 relative">
                 <div>
@@ -644,9 +644,9 @@ export default function AdminSponsors() {
                   <p className="text-[11px] text-slate-400 mt-1.5">{items.length} sponsor{items.length !== 1 ? "s" : ""} backing this trip</p>
                 </div>
                 <div className="relative w-16 h-16 shrink-0 flex items-center justify-center">
-                  <div className="sp-halo-spin absolute w-full h-full rounded-full" style={{ top: "50%", left: "50%", background: "conic-gradient(from 0deg,#f59e0b,#a78bfa,transparent,#f59e0b)", opacity: 0.5, filter: "blur(2px)" }} />
+                  <div className="sp-halo-spin absolute w-full h-full rounded-full" style={{ top: "50%", left: "50%", background: "conic-gradient(from 0deg,#f59e0b,#d97706,transparent,#f59e0b)", opacity: 0.5, filter: "blur(2px)" }} />
                   <div className="relative w-14 h-14 rounded-full flex items-center justify-center text-2xl"
-                    style={{ background: "rgba(139,92,246,0.18)", border: "1px solid rgba(245,158,11,0.4)", boxShadow: "0 0 24px rgba(245,158,11,0.25)" }}>🏢</div>
+                    style={{ background: "rgba(245,158,11,0.18)", border: "1px solid rgba(245,158,11,0.4)", boxShadow: "0 0 24px rgba(245,158,11,0.25)" }}>🏢</div>
                 </div>
               </div>
             </div>
@@ -667,8 +667,8 @@ export default function AdminSponsors() {
             </div>
             <ImageField value={form.imageUrl} onChange={(v) => setForm({ ...form, imageUrl: v })} onPreview={setPreviewImg} />
             <button type="submit" disabled={saving}
-              className="px-5 py-2 bg-violet-600 hover:bg-violet-500 disabled:opacity-60 rounded-lg text-sm font-medium transition-colors flex items-center gap-2">
-              {saving && <svg className="animate-spin w-4 h-4 text-white" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" /></svg>}
+              className="px-5 py-2 bg-violet-600 text-white hover:bg-violet-500 disabled:opacity-60 rounded-lg text-sm font-medium transition-colors flex items-center gap-2">
+              {saving && <svg className="animate-spin w-4 h-4 text-slate-100" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" /></svg>}
               {saving ? "Adding…" : "Add Sponsor"}
             </button>
           </form>
@@ -686,13 +686,13 @@ export default function AdminSponsors() {
                 .sort((a, b) => (Number(b.amount) || 0) - (Number(a.amount) || 0))
                 .map((sp, i) => {
                   const isTop = i < 3 && Number(sp.amount) > 0;
-                  const ringBg = isTop ? RANK_RING[i] : "linear-gradient(135deg,#a78bfa,#7c3aed)";
+                  const ringBg = isTop ? RANK_RING[i] : "linear-gradient(135deg,#d97706,#d97706)";
                   return (
                     <li key={sp._id} className="sp-card-in relative rounded-2xl px-4 py-3.5 border transition-all duration-300 hover:-translate-y-0.5"
                       style={{
                         animationDelay: `${Math.min(i, 8) * 70}ms`,
-                        background: isTop ? "linear-gradient(135deg,rgba(245,158,11,0.08),rgba(30,27,58,0.9))" : "rgba(15,23,42,0.6)",
-                        borderColor: isTop ? "rgba(245,158,11,0.35)" : "rgba(51,65,85,1)",
+                        background: isTop ? "linear-gradient(135deg,rgba(245,158,11,0.08),rgba(30,27,58,0.9))" : "rgba(255,255,255,0.6)",
+                        borderColor: isTop ? "rgba(245,158,11,0.35)" : "rgba(214,196,170,1)",
                         boxShadow: isTop ? "0 0 24px rgba(245,158,11,0.12)" : "none",
                       }}
                     >
@@ -704,7 +704,7 @@ export default function AdminSponsors() {
                             onClick={() => sp.imageUrl && setPreviewImg(sp.imageUrl)}
                             title={sp.imageUrl ? "View sponsor image" : sp.sponsorName}
                             className={`shrink-0 relative w-12 h-12 rounded-full p-[2px] transition-transform hover:scale-105 ${sp.imageUrl ? "cursor-zoom-in" : "cursor-default"}`}
-                            style={{ background: ringBg, boxShadow: isTop ? "0 0 16px rgba(245,158,11,0.45)" : "0 0 10px rgba(139,92,246,0.25)" }}
+                            style={{ background: ringBg, boxShadow: isTop ? "0 0 16px rgba(245,158,11,0.45)" : "0 0 10px rgba(245,158,11,0.25)" }}
                           >
                             <div className="w-full h-full rounded-full bg-slate-950 flex items-center justify-center overflow-hidden">
                               {sp.imageUrl ? (
@@ -727,7 +727,7 @@ export default function AdminSponsors() {
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                           </button>
                           <button type="button" onClick={() => setEditSp(sp)} title="Edit sponsor"
-                            className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors">
+                            className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-slate-100 hover:bg-slate-700 transition-colors">
                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
                           </button>
                           {isSuperAdmin && (

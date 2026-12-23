@@ -29,7 +29,7 @@ function TripAvatar({ trip, size = "sm" }) {
     <div
       className={`${dims} rounded-lg bg-gradient-to-br from-emerald-800 to-slate-800 flex items-center justify-center shrink-0 border border-slate-700`}
     >
-      <span className="text-white text-xs font-bold leading-none">
+      <span className="text-slate-100 text-xs font-bold leading-none">
         {trip.tripName?.[0]?.toUpperCase() || "T"}
       </span>
     </div>
@@ -209,7 +209,7 @@ export function TripModuleShell({ title, description, children, loading = false 
           />
         )}
         <div>
-          <h1 className="text-2xl font-bold text-white">{title}</h1>
+          <h1 className="text-2xl font-bold text-slate-100">{title}</h1>
           {description && <p className="text-slate-400 text-sm mt-0.5">{description}</p>}
         </div>
       </div>

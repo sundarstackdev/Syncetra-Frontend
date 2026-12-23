@@ -729,7 +729,7 @@ function VehiclesPopup({ action, onClose }) {
     <div className="fixed inset-0 z-[300] overflow-hidden"
       style={{ background:"linear-gradient(180deg,#0a1a08 0%,#0d2210 55%,#071208 100%)" }}>
       {STARS.slice(0,16).map((s,i)=>(
-        <div key={i} className="absolute rounded-full bg-white/50 pointer-events-none"
+        <div key={i} className="absolute rounded-full bg-slate-100/25 pointer-events-none"
           style={{ left:`${s.x}%`,top:`${s.y*.5}%`,width:s.size*.8,height:s.size*.8,
             animation:`mapKfStarTwinkle ${s.dur} ease-in-out ${s.delay} infinite` }}/>
       ))}

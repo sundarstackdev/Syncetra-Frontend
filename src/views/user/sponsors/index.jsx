@@ -10,7 +10,7 @@ const fmt = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 
 /* ─── Keyframes (injected once) ─────────────────────────────────────────────── */
 const KF = `
-@keyframes royalGlow      { 0%,100%{box-shadow:0 0 20px rgba(245,158,11,0.22),0 0 45px rgba(139,92,246,0.16)} 50%{box-shadow:0 0 34px rgba(245,158,11,0.45),0 0 80px rgba(139,92,246,0.32)} }
+@keyframes royalGlow      { 0%,100%{box-shadow:0 0 20px rgba(245,158,11,0.22),0 0 45px rgba(245,158,11,0.16)} 50%{box-shadow:0 0 34px rgba(245,158,11,0.45),0 0 80px rgba(245,158,11,0.32)} }
 @keyframes crownFloat     { 0%,100%{transform:translateY(0) rotate(-5deg)} 50%{transform:translateY(-7px) rotate(5deg)} }
 @keyframes sparkleTwinkle { 0%,100%{opacity:0.15;transform:scale(0.6)} 50%{opacity:1;transform:scale(1.2)} }
 @keyframes fadeUpCard     { from{opacity:0;transform:translateY(18px) scale(0.97)} to{opacity:1;transform:translateY(0) scale(1)} }
@@ -25,7 +25,7 @@ const KF = `
 .sp-halo-spin   { animation: haloSpin 8s linear infinite; }
 .sp-card-enter  { animation: cardEntrance 0.85s cubic-bezier(0.22,1.2,0.36,1) both; }
 .sp-shimmer-text {
-  background: linear-gradient(90deg,#a78bfa,#f59e0b,#fde68a,#a78bfa,#c4b5fd);
+  background: linear-gradient(90deg,#d97706,#f59e0b,#fde68a,#d97706,#c4b5fd);
   background-size: 300% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -76,7 +76,7 @@ function ImagePreviewModal({ src, onClose }) {
     <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/85 backdrop-blur-sm px-4"
       onClick={onClose}>
       <div className="relative max-w-lg w-full" onClick={(e) => e.stopPropagation()}>
-        <ZoomableImage src={src} alt="Sponsor" className="w-full rounded-2xl shadow-2xl border border-slate-700" />
+        <ZoomableImage src={src} alt="Sponsor" className="w-full rounded-2xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] border border-slate-700" />
         <div className="absolute top-2 right-2 flex gap-2">
           <button type="button" onClick={handleDownload}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/70 hover:bg-violet-700/90 text-white text-xs font-medium transition-colors backdrop-blur-sm">
@@ -108,24 +108,24 @@ function SponsorViewModal({ sponsor, onClose }) {
     <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/75 backdrop-blur-sm px-4 py-8"
       onClick={onClose}>
       <div
-        className="sp-card-enter sp-royal-glow relative border border-amber-400/30 rounded-3xl w-full max-w-md shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
+        className="sp-card-enter sp-royal-glow relative border border-amber-400/30 rounded-3xl w-full max-w-md shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] overflow-hidden max-h-[90vh] overflow-y-auto"
         style={{ background: "linear-gradient(160deg,#150f2e,#1c1440,#150f2e)" }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Accent stripe */}
         <div className="h-1 w-full"
-          style={{ background: "linear-gradient(90deg,transparent,#a78bfa,#f59e0b,#a78bfa,transparent)" }} />
+          style={{ background: "linear-gradient(90deg,transparent,#d97706,#f59e0b,#d97706,transparent)" }} />
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 50% 0%,rgba(245,158,11,0.14) 0%,transparent 60%)" }} />
         <Sparkles />
 
         {/* Header */}
-        <div className="relative flex items-center justify-between px-5 py-4 border-b border-white/5">
+        <div className="relative flex items-center justify-between px-5 py-4 border-b border-slate-100/10">
           <div className="flex items-center gap-2">
             <span className="sp-crown-float inline-block text-lg">👑</span>
-            <p className="font-bold text-white uppercase tracking-wide text-sm">Sponsor Details</p>
+            <p className="font-bold text-slate-100 uppercase tracking-wide text-sm">Sponsor Details</p>
           </div>
           <button type="button" onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition-colors">
+            className="w-8 h-8 rounded-full bg-slate-100/5 hover:bg-slate-100/10 flex items-center justify-center text-slate-300 hover:text-slate-100 transition-colors">
             ×
           </button>
         </div>
@@ -134,7 +134,7 @@ function SponsorViewModal({ sponsor, onClose }) {
           {/* Image */}
           <div className="flex justify-center">
             <div className="relative">
-              <div className="sp-halo-spin absolute w-24 h-24 rounded-full" style={{ top: "50%", left: "50%", background: "conic-gradient(from 0deg,#f59e0b,#a78bfa,transparent,#f59e0b)", opacity: 0.55, filter: "blur(3px)" }} />
+              <div className="sp-halo-spin absolute w-24 h-24 rounded-full" style={{ top: "50%", left: "50%", background: "conic-gradient(from 0deg,#f59e0b,#d97706,transparent,#f59e0b)", opacity: 0.55, filter: "blur(3px)" }} />
               {sponsor.imageUrl ? (
                 <button
                   type="button"
@@ -165,7 +165,7 @@ function SponsorViewModal({ sponsor, onClose }) {
             style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.3)" }}>
             <p className="text-[10px] text-amber-500/70 uppercase tracking-widest mb-1">Contribution Amount</p>
             <p className="text-3xl font-black"
-              style={{ color: "#fbbf24", textShadow: "0 0 16px rgba(245,158,11,0.5)", animation: "countUp 0.5s cubic-bezier(0.34,1.4,0.64,1) both" }}>
+              style={{ color: "#b45309", textShadow: "0 0 16px rgba(245,158,11,0.5)", animation: "countUp 0.5s cubic-bezier(0.34,1.4,0.64,1) both" }}>
               {fmt(sponsor.amount)}
             </p>
           </div>
@@ -239,9 +239,9 @@ export default function UserSponsors() {
           {items.length > 0 && (
             <div className="sp-royal-glow mb-4 relative rounded-3xl overflow-hidden border border-amber-400/30"
               style={{ background: "linear-gradient(145deg,#150f2e,#1c1440,#150f2e)" }}>
-              <div className="h-1 w-full" style={{ background: "linear-gradient(90deg,transparent,#f59e0b,#a78bfa,#f59e0b,transparent)" }} />
+              <div className="h-1 w-full" style={{ background: "linear-gradient(90deg,transparent,#f59e0b,#d97706,#f59e0b,transparent)" }} />
               <div className="absolute inset-0 pointer-events-none"
-                style={{ background: "radial-gradient(ellipse at 15% 0%,rgba(245,158,11,0.16) 0%,transparent 55%), radial-gradient(ellipse at 85% 100%,rgba(139,92,246,0.22) 0%,transparent 55%)" }} />
+                style={{ background: "radial-gradient(ellipse at 15% 0%,rgba(245,158,11,0.16) 0%,transparent 55%), radial-gradient(ellipse at 85% 100%,rgba(245,158,11,0.22) 0%,transparent 55%)" }} />
               <Sparkles />
               <div className="px-5 py-5 flex items-center justify-between gap-4 relative">
                 <div>
@@ -256,9 +256,9 @@ export default function UserSponsors() {
                   </p>
                 </div>
                 <div className="relative w-16 h-16 shrink-0 flex items-center justify-center">
-                  <div className="sp-halo-spin absolute w-full h-full rounded-full" style={{ top: "50%", left: "50%", background: "conic-gradient(from 0deg,#f59e0b,#a78bfa,transparent,#f59e0b)", opacity: 0.5, filter: "blur(2px)" }} />
+                  <div className="sp-halo-spin absolute w-full h-full rounded-full" style={{ top: "50%", left: "50%", background: "conic-gradient(from 0deg,#f59e0b,#d97706,transparent,#f59e0b)", opacity: 0.5, filter: "blur(2px)" }} />
                   <div className="relative w-14 h-14 rounded-full flex items-center justify-center text-2xl"
-                    style={{ background: "rgba(139,92,246,0.18)", border: "1px solid rgba(245,158,11,0.4)", boxShadow: "0 0 24px rgba(245,158,11,0.25)" }}>🏢</div>
+                    style={{ background: "rgba(245,158,11,0.18)", border: "1px solid rgba(245,158,11,0.4)", boxShadow: "0 0 24px rgba(245,158,11,0.25)" }}>🏢</div>
                 </div>
               </div>
             </div>
@@ -279,14 +279,14 @@ export default function UserSponsors() {
                 .sort((a, b) => (Number(b.amount) || 0) - (Number(a.amount) || 0))
                 .map((sp, i) => {
                   const isTop = i < 3 && Number(sp.amount) > 0;
-                  const ringBg = isTop ? RANK_RING[i] : "linear-gradient(135deg,#a78bfa,#7c3aed)";
+                  const ringBg = isTop ? RANK_RING[i] : "linear-gradient(135deg,#d97706,#d97706)";
                   return (
                     <li key={sp._id}
                       className="sp-card-in relative rounded-2xl overflow-hidden border transition-all duration-300 hover:-translate-y-0.5"
                       style={{
                         animationDelay: `${Math.min(i, 8) * 70}ms`,
-                        background: isTop ? "linear-gradient(135deg,rgba(245,158,11,0.08),rgba(30,27,58,0.9))" : "rgba(15,23,42,0.6)",
-                        borderColor: isTop ? "rgba(245,158,11,0.35)" : "rgba(51,65,85,1)",
+                        background: isTop ? "linear-gradient(135deg,rgba(245,158,11,0.08),rgba(30,27,58,0.9))" : "rgba(255,255,255,0.6)",
+                        borderColor: isTop ? "rgba(245,158,11,0.35)" : "rgba(214,196,170,1)",
                         boxShadow: isTop ? "0 0 24px rgba(245,158,11,0.12)" : "none",
                       }}
                     >
@@ -299,7 +299,7 @@ export default function UserSponsors() {
                               onClick={() => sp.imageUrl && setPreviewImg(sp.imageUrl)}
                               title={sp.imageUrl ? "View sponsor image" : sp.sponsorName}
                               className={`shrink-0 relative w-12 h-12 rounded-full p-[2px] transition-transform hover:scale-105 ${sp.imageUrl ? "cursor-zoom-in" : "cursor-default"}`}
-                              style={{ background: ringBg, boxShadow: isTop ? "0 0 16px rgba(245,158,11,0.45)" : "0 0 10px rgba(139,92,246,0.25)" }}
+                              style={{ background: ringBg, boxShadow: isTop ? "0 0 16px rgba(245,158,11,0.45)" : "0 0 10px rgba(245,158,11,0.25)" }}
                             >
                               <div className="w-full h-full rounded-full bg-slate-950 flex items-center justify-center overflow-hidden">
                                 {sp.imageUrl ? (

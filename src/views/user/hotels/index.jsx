@@ -39,7 +39,7 @@ function HotelListItem({ hotel, onView }) {
       <div className="flex-1 flex flex-col sm:flex-row min-w-0 w-full">
         <div className="flex-1 p-4 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <h3 className="font-bold text-white text-base sm:text-lg truncate">{hotel.hotelName}</h3>
+            <h3 className="font-bold text-slate-100 text-base sm:text-lg truncate">{hotel.hotelName}</h3>
             <PaymentStatusBadge hotel={hotel} />
           </div>
           {hotel.locationName && <p className="text-xs text-slate-500 mt-0.5 truncate">📍 {hotel.locationName}</p>}

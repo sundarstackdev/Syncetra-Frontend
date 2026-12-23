@@ -8,8 +8,8 @@ const IconSpinner = () => <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 
 const ACK_GLOW = {
   accepted: {
     label: "Accepted",
-    box: "border-emerald-400/60 bg-emerald-950/40 text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.25)]",
-    dot: "bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.8)]",
+    box: "border-emerald-400/60 bg-emerald-950/40 text-emerald-300 shadow-[0_0_20px_rgba(249,115,22,0.25)]",
+    dot: "bg-emerald-400 shadow-[0_0_8px_rgba(249,115,22,0.8)]",
   },
   refused: {
     label: "Refused",
@@ -141,7 +141,7 @@ export default function TaskEditModal({ task, tripId, members, onClose, onSaved 
     }
   };
 
-  const inputCls = "w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors";
+  const inputCls = "w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors";
 
   return (
     <div
@@ -149,7 +149,7 @@ export default function TaskEditModal({ task, tripId, members, onClose, onSaved 
       onClick={onClose}
     >
       <div
-        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg shadow-2xl max-h-[90vh] overflow-y-auto"
+        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-5 pt-5 pb-3 border-b border-slate-800">
@@ -191,7 +191,7 @@ export default function TaskEditModal({ task, tripId, members, onClose, onSaved 
             <button
               type="submit"
               disabled={saving}
-              className="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 rounded-lg text-sm font-medium transition-colors"
+              className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white hover:bg-emerald-500 disabled:opacity-50 rounded-lg text-sm font-medium transition-colors"
             >
               {saving ? <><IconSpinner /> Saving…</> : "Save Changes"}
             </button>

@@ -100,7 +100,7 @@ export default function TimePicker12h({ value, onChange }) {
         buttonClassName={`${compactSelect} min-w-[4.75rem] font-semibold ${
           ampm === "AM"
             ? "border-amber-500/40 text-amber-300 shadow-[0_0_10px_rgba(251,191,36,0.08)]"
-            : "border-indigo-500/40 text-indigo-300 shadow-[0_0_10px_rgba(99,102,241,0.08)]"
+            : "border-indigo-500/40 text-indigo-300 shadow-[0_0_10px_rgba(251,191,36,0.08)]"
         }`}
         aria-label="AM or PM"
       />

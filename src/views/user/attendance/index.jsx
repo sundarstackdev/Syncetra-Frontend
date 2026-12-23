@@ -35,7 +35,7 @@ function CheckpointInfoButton({ onClick, label }) {
       onClick={onClick}
       aria-label={`View checkpoint details for ${label}`}
       title="View checkpoint details"
-      className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 bg-emerald-600/15 border border-emerald-500/50 text-emerald-300 shadow-[0_0_10px_rgba(52,211,153,0.4)] hover:shadow-[0_0_16px_rgba(52,211,153,0.65)] hover:bg-emerald-600/25 hover:text-emerald-200 transition-all"
+      className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 bg-emerald-600/15 border border-emerald-500/50 text-emerald-300 shadow-[0_0_10px_rgba(251,146,60,0.4)] hover:shadow-[0_0_16px_rgba(251,146,60,0.65)] hover:bg-emerald-600/25 hover:text-emerald-200 transition-all"
     >
       <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -76,7 +76,7 @@ function CheckpointDetailModal({ checkpoint, entries, onClose }) {
       onClick={onClose}
     >
       <div
-        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden shadow-2xl"
+        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3 px-4 pt-4 pb-3 border-b border-slate-700 shrink-0">
@@ -84,12 +84,12 @@ function CheckpointDetailModal({ checkpoint, entries, onClose }) {
             <p className="text-[10px] uppercase tracking-wider text-emerald-400 font-semibold mb-1">
               Checkpoint Details
             </p>
-            <h3 className="text-base font-bold text-white leading-snug break-words">{checkpoint}</h3>
+            <h3 className="text-base font-bold text-slate-100 leading-snug break-words">{checkpoint}</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors shrink-0"
+            className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-slate-100 transition-colors shrink-0"
             aria-label="Close"
           >
             <IconClose />
@@ -184,7 +184,7 @@ function TripBanner({ trip }) {
     <div className="bg-slate-900/80 border border-slate-700/60 rounded-2xl p-4 sm:p-5 mb-4 space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-white font-bold text-base truncate">{trip.tripName || trip.name}</h2>
+          <h2 className="text-slate-100 font-bold text-base truncate">{trip.tripName || trip.name}</h2>
           {trip.location?.name && (
             <p className="text-slate-400 text-xs mt-0.5 flex items-center gap-1 truncate">
               <svg className="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -234,7 +234,7 @@ function CheckpointGroup({ checkpoint, entries }) {
         </div>
 
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-semibold text-white leading-snug break-words">{checkpoint}</p>
+          <p className="text-sm font-semibold text-slate-100 leading-snug break-words">{checkpoint}</p>
           {when && (
             <p className="text-[11px] text-slate-500 mt-0.5">
               {fmt(when)} · {fmtTime(when)}

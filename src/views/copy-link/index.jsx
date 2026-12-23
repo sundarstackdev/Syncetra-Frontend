@@ -42,7 +42,7 @@ export default function CopyLink() {
           <SyncetraBrand variant="full" size="lg" centered />
         </div>
 
-        <div className="bg-slate-900/80 backdrop-blur-xl rounded-2xl border border-slate-700/80 shadow-2xl p-6 text-center space-y-5">
+        <div className="bg-slate-900/80 backdrop-blur-xl rounded-2xl border border-slate-700/80 shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] p-6 text-center space-y-5">
 
           {/* Copying spinner */}
           {state === "copying" && (
@@ -56,13 +56,13 @@ export default function CopyLink() {
           {state === "copied" && (
             <>
               <div className="text-5xl">✅</div>
-              <h2 className="text-lg font-bold text-white">Link Copied!</h2>
+              <h2 className="text-lg font-bold text-slate-100">Link Copied!</h2>
               <p className="text-slate-400 text-sm">
                 The setup link has been copied to your clipboard. You can now paste it in a browser.
               </p>
               <a
                 href={decodedUrl}
-                className="inline-block w-full py-3 rounded-xl font-bold text-white bg-gradient-to-r from-red-600 to-orange-500 hover:opacity-90 transition-opacity text-sm"
+                className="inline-block w-full py-3 rounded-xl font-bold text-white bg-gradient-to-r from-orange-600 to-amber-500 hover:opacity-90 transition-opacity text-sm"
               >
                 Open Link Now
               </a>
@@ -80,7 +80,7 @@ export default function CopyLink() {
           {state === "error" && (
             <>
               <div className="text-4xl">📋</div>
-              <h2 className="text-base font-bold text-white">Copy the link below</h2>
+              <h2 className="text-base font-bold text-slate-100">Copy the link below</h2>
               <p className="text-slate-400 text-sm">
                 Auto-copy was blocked by your browser. Tap the link or the button below to copy it manually.
               </p>
@@ -91,7 +91,7 @@ export default function CopyLink() {
               <button
                 type="button"
                 onClick={handleManualCopy}
-                className="w-full py-3 rounded-xl font-bold text-white bg-gradient-to-r from-red-600 to-orange-500 hover:opacity-90 transition-opacity text-sm"
+                className="w-full py-3 rounded-xl font-bold text-white bg-gradient-to-r from-orange-600 to-amber-500 hover:opacity-90 transition-opacity text-sm"
               >
                 Copy to Clipboard
               </button>

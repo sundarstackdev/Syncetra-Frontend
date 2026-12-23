@@ -63,7 +63,7 @@ function TaskActionForm({ task, tripId, onDone }) {
           onChange={(e) => { setComment(e.target.value); setError(""); }}
           placeholder="Add your comment before responding…"
           rows={2}
-          className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:border-amber-600/60 focus:outline-none transition-colors resize-none"
+          className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:border-amber-600/60 focus:outline-none transition-colors resize-none"
         />
         {error && <p className="text-red-400 text-[11px] mt-1">{error}</p>}
       </div>
@@ -168,7 +168,7 @@ export default function UserTasks() {
             : "";
 
           const borderColor = ackStatus === "accepted"
-            ? "rgba(16,185,129,0.3)"
+            ? "rgba(249,115,22,0.3)"
             : ackStatus === "refused"
             ? "rgba(239,68,68,0.3)"
             : "rgba(100,116,139,0.3)";

@@ -18,11 +18,11 @@ const PIN_ICON = L.divIcon({
   className: "",
   html: `<div style="
     width:28px;height:28px;
-    background:linear-gradient(135deg,#10b981,#059669);
+    background:linear-gradient(135deg,#fb923c,#ea580c);
     border:3px solid #fff;
     border-radius:50% 50% 50% 0;
     transform:rotate(-45deg);
-    box-shadow:0 2px 14px rgba(16,185,129,0.7),0 0 0 4px rgba(16,185,129,0.2);
+    box-shadow:0 2px 14px rgba(249,115,22,0.7),0 0 0 4px rgba(249,115,22,0.2);
   "></div>`,
   iconSize: [28, 28],
   iconAnchor: [14, 28],
@@ -58,7 +58,7 @@ export default function TripLocationMap({ trip, className = "" }) {
           zoom={12}
           scrollWheelZoom={false}
           className="h-full w-full"
-          style={{ background: "#0f172a" }}
+          style={{ background: "#fff3e0" }}
         >
           <MapReady />
           <TileLayer url={SATELLITE_TILES.url} attribution={SATELLITE_TILES.attribution} />

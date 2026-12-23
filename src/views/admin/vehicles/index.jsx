@@ -170,7 +170,7 @@ function VehicleForm({ initial, onSave, onCancel, saving }) {
 
   const duration = calcDuration(form.tripStartDate, form.tripEndDate);
 
-  const inputCls = "w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors";
+  const inputCls = "w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors";
   const labelCls = "block text-xs font-medium text-slate-400 mb-1.5";
 
   return (
@@ -344,10 +344,10 @@ function EditModal({ vehicle, tripId, onClose, onSaved, onDelete }) {
 
   return createPortal(
     <div className="fixed inset-0 z-[200] flex items-start justify-center bg-black/70 backdrop-blur-sm px-4 py-6 overflow-y-auto">
-      <div className="bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden my-auto">
+      <div className="bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-lg shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] overflow-hidden my-auto">
         <div className="h-1 bg-gradient-to-r from-emerald-500 to-teal-400" />
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
-          <p className="font-bold text-white">Edit Vehicle</p>
+          <p className="font-bold text-slate-100">Edit Vehicle</p>
           <button type="button" onClick={onClose}
             className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-400 transition-colors">
             ×
@@ -408,7 +408,7 @@ function ImageFullscreenModal({ images, initialIndex = 0, onClose }) {
     <div className="fixed inset-0 z-[500] bg-black flex flex-col animate-lightbox-in" onClick={onClose}>
       {/* Top bar */}
       <div className="flex items-center justify-between px-5 py-3 shrink-0" onClick={(e) => e.stopPropagation()}>
-        <span className={`text-sm text-white/60 font-medium tabular-nums ${images.length <= 1 ? "invisible" : ""}`}>
+        <span className={`text-sm text-slate-100/60 font-medium tabular-nums ${images.length <= 1 ? "invisible" : ""}`}>
           {idx + 1} / {images.length}
         </span>
         <button type="button" onClick={onClose}
@@ -430,13 +430,13 @@ function ImageFullscreenModal({ images, initialIndex = 0, onClose }) {
         />
         {idx > 0 && (
           <button type="button" onClick={() => setIdx((p) => p - 1)}
-            className="absolute left-2 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 text-white text-3xl flex items-center justify-center transition-colors">
+            className="absolute left-2 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-slate-100/5 hover:bg-slate-100/15 text-slate-100 text-3xl flex items-center justify-center transition-colors">
             ‹
           </button>
         )}
         {idx < images.length - 1 && (
           <button type="button" onClick={() => setIdx((p) => p + 1)}
-            className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 text-white text-3xl flex items-center justify-center transition-colors">
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-slate-100/5 hover:bg-slate-100/15 text-slate-100 text-3xl flex items-center justify-center transition-colors">
             ›
           </button>
         )}
@@ -447,7 +447,7 @@ function ImageFullscreenModal({ images, initialIndex = 0, onClose }) {
         <div className="flex items-center justify-center gap-2 pt-3 pb-1 shrink-0" onClick={(e) => e.stopPropagation()}>
           {images.map((_, i) => (
             <button key={i} type="button" onClick={() => setIdx(i)}
-              className={`rounded-full transition-all ${i === idx ? "bg-white w-5 h-2" : "bg-white/30 hover:bg-white/60 w-2 h-2"}`} />
+              className={`rounded-full transition-all ${i === idx ? "bg-white w-5 h-2" : "bg-slate-100/15 hover:bg-slate-100/30 w-2 h-2"}`} />
           ))}
         </div>
       )}
@@ -495,7 +495,7 @@ function VehicleDetailModal({ vehicle, onClose, onEdit, onDelete }) {
       onClick={onClose}
     >
       <div
-        className="bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden my-auto"
+        className="bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-lg shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="h-1 bg-gradient-to-r from-emerald-500 to-teal-400" />
@@ -519,7 +519,7 @@ function VehicleDetailModal({ vehicle, onClose, onEdit, onDelete }) {
                 <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
                   {imgs.map((_, i) => (
                     <button key={i} type="button" onClick={(e) => { e.stopPropagation(); setImgIdx(i); }}
-                      className={`w-2 h-2 rounded-full transition-all ${i === imgIdx ? "bg-white" : "bg-white/40"}`} />
+                      className={`w-2 h-2 rounded-full transition-all ${i === imgIdx ? "bg-white" : "bg-slate-100/20"}`} />
                   ))}
                 </div>
                 {imgIdx > 0 && (
@@ -573,7 +573,7 @@ function VehicleDetailModal({ vehicle, onClose, onEdit, onDelete }) {
             <div className="flex items-center gap-3">
               <span className="text-3xl">{icon}</span>
               <div>
-                <p className="font-bold text-white">{vehicle.name || typeLabel}</p>
+                <p className="font-bold text-slate-100">{vehicle.name || typeLabel}</p>
                 <p className="text-xs text-slate-400">{typeLabel}</p>
               </div>
             </div>
@@ -588,7 +588,7 @@ function VehicleDetailModal({ vehicle, onClose, onEdit, onDelete }) {
           {/* Name + plate + seats */}
           <div>
             {imgs.length > 0 && (
-              <h3 className="font-bold text-white text-lg mb-1">{vehicle.name || typeLabel}</h3>
+              <h3 className="font-bold text-slate-100 text-lg mb-1">{vehicle.name || typeLabel}</h3>
             )}
             <div className="flex flex-wrap gap-2 mt-1">
               <VehicleMetaBadges vehicle={vehicle} />
@@ -714,7 +714,7 @@ function VehicleCard({ vehicle, onView, onEdit, onDelete }) {
               <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
                 {imgs.map((_, i) => (
                   <button key={i} type="button" onClick={(e) => { e.stopPropagation(); setImgIdx(i); }}
-                    className={`w-1.5 h-1.5 rounded-full transition-all ${i === imgIdx ? "bg-white" : "bg-white/40"}`}
+                    className={`w-1.5 h-1.5 rounded-full transition-all ${i === imgIdx ? "bg-white" : "bg-slate-100/20"}`}
                   />
                 ))}
               </div>
@@ -767,7 +767,7 @@ function VehicleCard({ vehicle, onView, onEdit, onDelete }) {
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               {imgs.length === 0 && <span className="text-xl shrink-0">{icon}</span>}
-              <p className="font-bold text-white text-base sm:text-lg truncate">{vehicle.name}</p>
+              <p className="font-bold text-slate-100 text-base sm:text-lg truncate">{vehicle.name}</p>
               {vehicle._pending && <PendingBadge />}
             </div>
             {imgs.length === 0 && typeLabel && (
@@ -959,7 +959,7 @@ export default function AdminVehicles() {
           {/* Add form */}
           {showForm && (
             <div className="bg-slate-900/80 border border-slate-700/60 rounded-2xl p-5">
-              <p className="text-sm font-bold text-white mb-4">New Vehicle</p>
+              <p className="text-sm font-bold text-slate-100 mb-4">New Vehicle</p>
               {error && (
                 <div className="mb-4 px-4 py-3 rounded-xl bg-red-950/50 border border-red-800/50">
                   <p className="text-red-400 text-sm">{error}</p>

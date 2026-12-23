@@ -20,14 +20,14 @@ const STATUS_COVER_GLOW = {
 };
 
 const TRIP_LINK_BADGE = {
-  planned: "bg-blue-600/20 text-blue-400 border-blue-700/40 shadow-[0_0_14px_rgba(56,189,248,0.28)]",
-  active: "bg-emerald-600/20 text-emerald-400 border-emerald-700/40 shadow-[0_0_14px_rgba(52,211,153,0.32)]",
+  planned: "bg-blue-600/20 text-blue-400 border-blue-700/40 shadow-[0_0_14px_rgba(251,191,36,0.28)]",
+  active: "bg-emerald-600/20 text-emerald-400 border-emerald-700/40 shadow-[0_0_14px_rgba(251,146,60,0.32)]",
   completed: "bg-amber-600/20 text-amber-300 border-amber-700/40 shadow-[0_0_14px_rgba(251,191,36,0.32)]",
   cancelled: "bg-red-600/20 text-red-400 border-red-700/40 shadow-[0_0_14px_rgba(239,68,68,0.28)]",
 };
 
 const MEMBER_BADGE =
-  "bg-violet-600/20 text-violet-300 border-violet-700/40 shadow-[0_0_14px_rgba(139,92,246,0.28)]";
+  "bg-violet-600/20 text-violet-300 border-violet-700/40 shadow-[0_0_14px_rgba(245,158,11,0.28)]";
 
 function GroupCoverThumb({ trip }) {
   const coverGlowClass = trip
@@ -63,7 +63,7 @@ const actionBtn =
   "flex items-center justify-center gap-1.5 px-2.5 py-2 sm:px-3 sm:py-1.5 rounded-lg text-xs font-medium transition-colors w-full sm:w-auto";
 
 const inputCls =
-  "w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-red-500 focus:ring-2 focus:ring-red-500/20 outline-none transition-all text-sm text-white placeholder-slate-500";
+  "w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-red-500 focus:ring-2 focus:ring-red-500/20 outline-none transition-all text-sm text-slate-100 placeholder-slate-500";
 
 /* ─── EditGroupModal ───────────────────────────────────────────────────────── */
 function EditGroupModal({ group, trips, linkedTripIds, onClose, onSaved }) {
@@ -95,10 +95,10 @@ function EditGroupModal({ group, trips, linkedTripIds, onClose, onSaved }) {
 
   return createPortal(
     <div className="fixed inset-0 z-[200] flex items-start justify-center bg-black/70 backdrop-blur-sm px-4 py-6 overflow-y-auto">
-      <div className="bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden my-auto">
-        <div className="h-1 bg-gradient-to-r from-red-600 to-orange-500" />
+      <div className="bg-slate-900 border border-slate-700/60 rounded-2xl w-full max-w-md shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] overflow-hidden my-auto">
+        <div className="h-1 bg-gradient-to-r from-orange-600 to-amber-500" />
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
-          <p className="font-bold text-white">Edit Group</p>
+          <p className="font-bold text-slate-100">Edit Group</p>
           <button type="button" onClick={onClose}
             className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-400 transition-colors">
             ×
@@ -218,7 +218,7 @@ export default function AdminGroups() {
       action={
         <Link
           to="/admin/groups/create"
-          className="text-sm px-4 py-2 bg-gradient-to-r from-red-600 to-orange-500 rounded-lg text-white font-medium hover:shadow-lg hover:shadow-red-900/30 transition-all"
+          className="text-sm px-4 py-2 bg-gradient-to-r from-orange-600 to-amber-500 rounded-lg text-white font-medium hover:shadow-lg hover:shadow-red-900/30 transition-all"
         >
           + New Group
         </Link>

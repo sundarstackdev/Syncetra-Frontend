@@ -99,7 +99,7 @@ export default function TestAlarm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-4 rounded-xl bg-red-600 hover:bg-red-500 font-bold text-lg animate-pulse disabled:opacity-50"
+          className="w-full py-4 rounded-xl bg-red-600 text-white hover:bg-red-500 font-bold text-lg animate-pulse disabled:opacity-50"
         >
           {loading ? "Triggering..." : "TRIGGER TEST ALARM NOW"}
         </button>

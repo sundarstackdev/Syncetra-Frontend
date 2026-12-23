@@ -112,7 +112,7 @@ function MemberDropdown({ members, selected, onChange }) {
       )}
 
       {open && (
-        <div className="absolute z-50 top-full left-0 right-0 mt-1 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl overflow-hidden">
+        <div className="absolute z-50 top-full left-0 right-0 mt-1 bg-slate-900 border border-slate-700 rounded-xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] overflow-hidden">
           {members.length === 0 ? (
             <p className="px-4 py-3 text-xs text-slate-500">No members in this trip</p>
           ) : (
@@ -129,7 +129,7 @@ function MemberDropdown({ members, selected, onChange }) {
                   onClick={toggleAll}
                 >
                   {allSelected && (
-                    <svg className="w-2.5 h-2.5 text-white" viewBox="0 0 10 8" fill="none" stroke="currentColor" strokeWidth={2}>
+                    <svg className="w-2.5 h-2.5 text-slate-100" viewBox="0 0 10 8" fill="none" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M1 4l3 3 5-5" />
                     </svg>
                   )}
@@ -160,7 +160,7 @@ function MemberDropdown({ members, selected, onChange }) {
                         }`}
                       >
                         {checked && (
-                          <svg className="w-2.5 h-2.5 text-white" viewBox="0 0 10 8" fill="none" stroke="currentColor" strokeWidth={2}>
+                          <svg className="w-2.5 h-2.5 text-slate-100" viewBox="0 0 10 8" fill="none" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M1 4l3 3 5-5" />
                           </svg>
                         )}
@@ -454,14 +454,14 @@ export default function AdminTasks() {
               placeholder="Task title *"
               value={form.title}
               onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}
-              className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors"
+              className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors"
               required
             />
             <input
               placeholder="Description (optional)"
               value={form.description}
               onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
-              className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors"
+              className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-600/60 focus:outline-none transition-colors"
             />
             <div>
               <label className="block text-xs text-slate-400 mb-1.5">Assign to members</label>
@@ -475,7 +475,7 @@ export default function AdminTasks() {
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 rounded-lg text-sm font-medium transition-colors"
+              className="px-4 py-2 bg-emerald-600 text-white hover:bg-emerald-500 disabled:opacity-50 rounded-lg text-sm font-medium transition-colors"
             >
               {saving ? "Saving…" : "Assign task"}
             </button>

@@ -57,7 +57,7 @@ export default function SampleTestPage() {
 
         <form
           onSubmit={handleTrigger}
-          className="bg-slate-900/90 border border-slate-700 rounded-2xl p-6 space-y-5 shadow-2xl"
+          className="bg-slate-900/90 border border-slate-700 rounded-2xl p-6 space-y-5 shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)]"
         >
           <div>
             <label className="text-xs font-semibold text-slate-400 uppercase">
@@ -106,7 +106,7 @@ export default function SampleTestPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-4 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 font-bold text-lg shadow-lg shadow-red-900/50 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 transition"
+            className="w-full py-4 rounded-xl bg-gradient-to-r from-orange-600 text-white to-amber-500 font-bold text-lg shadow-lg shadow-red-900/50 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 transition"
           >
             {loading ? "Sending alarm..." : "🔔 TRIGGER TEST ALARM"}
           </button>

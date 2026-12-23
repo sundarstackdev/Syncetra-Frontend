@@ -78,7 +78,7 @@ function ImagePreviewModal({ src, onClose }) {
     >
       <div className="relative max-w-2xl w-full" onClick={(e) => e.stopPropagation()}>
         <div className="rounded-2xl border border-slate-700 bg-slate-950 p-4 flex items-center justify-center max-h-[85vh]">
-          <ZoomableImage src={src} alt="Preview" className="max-w-full max-h-[80vh] w-auto h-auto object-contain rounded-lg shadow-2xl" />
+          <ZoomableImage src={src} alt="Preview" className="max-w-full max-h-[80vh] w-auto h-auto object-contain rounded-lg shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)]" />
         </div>
         <button
           type="button"
@@ -125,7 +125,7 @@ function ChecklistImageField({ value, onChange, onPreview, onPickFile }) {
           <div className="flex items-center justify-between gap-2 px-3 py-2 border-t border-slate-800 bg-slate-900/90">
             <span className="text-[10px] text-slate-500 truncate">Image attached</span>
             <div className="flex items-center gap-2 shrink-0">
-              <label className="text-[10px] px-2 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer">
+              <label className="text-[10px] px-2 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-300 hover:text-slate-100 transition-colors cursor-pointer">
                 Replace
                 <input
                   type="file"
@@ -238,7 +238,7 @@ function ChecklistEditModal({ tripId, item, tripMembers, memberOptionIds, member
       onClick={onClose}
     >
       <div
-        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-xl shadow-2xl my-auto"
+        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-5 pt-5 pb-3 border-b border-slate-800">
@@ -290,7 +290,7 @@ function ChecklistEditModal({ tripId, item, tripMembers, memberOptionIds, member
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 rounded-lg text-sm font-medium"
+              className="px-5 py-2 bg-emerald-600 text-white hover:bg-emerald-500 disabled:opacity-50 rounded-lg text-sm font-medium"
             >
               {saving ? "Saving…" : "Save changes"}
             </button>
@@ -547,7 +547,7 @@ export default function AdminChecklist() {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 rounded-lg text-sm font-medium disabled:opacity-50"
+                className="px-4 py-2 bg-emerald-600 text-white hover:bg-emerald-500 rounded-lg text-sm font-medium disabled:opacity-50"
               >
                 {saving ? "Adding…" : "Add checklist item"}
               </button>

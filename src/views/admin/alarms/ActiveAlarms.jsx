@@ -120,7 +120,7 @@ export default function ActiveAlarms() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full py-2 bg-red-600 rounded-lg font-bold hover:bg-red-700 transition-colors disabled:opacity-50"
+          className="w-full py-2 bg-red-600 text-white rounded-lg font-bold hover:bg-red-700 transition-colors disabled:opacity-50"
         >
           {submitting ? "Triggering…" : "TRIGGER NOW"}
         </button>
@@ -148,7 +148,7 @@ export default function ActiveAlarms() {
                 <div className="flex flex-wrap gap-2 mt-3">
                   <button
                     onClick={() => revealCode(a._id)}
-                    className="text-sm px-3 py-2 bg-amber-600 rounded-lg hover:bg-amber-700 transition-colors"
+                    className="text-sm px-3 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors"
                   >
                     Reveal Stop Code
                   </button>

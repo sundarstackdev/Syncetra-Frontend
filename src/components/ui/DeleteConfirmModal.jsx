@@ -40,7 +40,7 @@ export default function DeleteConfirmModal({
       aria-labelledby="delete-confirm-title"
     >
       <div
-        className="bg-slate-900 border border-red-900/50 rounded-2xl w-full max-w-md shadow-2xl p-6 space-y-4"
+        className="bg-slate-900 border border-red-900/50 rounded-2xl w-full max-w-md shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] p-6 space-y-4"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start gap-3">
@@ -48,7 +48,7 @@ export default function DeleteConfirmModal({
             <IconTrash />
           </div>
           <div className="min-w-0">
-            <h3 id="delete-confirm-title" className="text-white font-semibold text-base">
+            <h3 id="delete-confirm-title" className="text-slate-100 font-semibold text-base">
               {title}
             </h3>
             <p className="text-sm text-slate-400 mt-1 leading-relaxed">{message}</p>
