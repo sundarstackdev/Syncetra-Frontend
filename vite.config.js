@@ -45,7 +45,7 @@ export default defineConfig(({ mode }) => {
       // firebase-messaging-sw.js is manually registered in fcm.js — exclude it
       // from Workbox's precache to avoid scope conflicts.
       filename: "sw.js",
-      includeAssets: ["logo.png", "Full_logo.png", "alarm-icon.svg", "alarm.mp3"],
+      includeAssets: ["logo.png", "Full_logo.png", "Full_logo_light.png", "pwa-192.png", "pwa-512.png", "alarm-icon.svg", "alarm.mp3"],
       manifest: {
         name: "Syncetra",
         short_name: "Syncetra",
@@ -59,12 +59,8 @@ export default defineConfig(({ mode }) => {
         start_url: "/",
         scope: "/",
         icons: [
-          {
-            src: "/logo.png",
-            sizes: "512x512",
-            type: "image/png",
-            purpose: "any maskable",
-          },
+          { src: "/pwa-192.png", sizes: "192x192", type: "image/png", purpose: "any maskable" },
+          { src: "/pwa-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" },
         ],
       },
       workbox: {

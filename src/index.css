@@ -1309,3 +1309,9 @@ label { font-weight: 600; }
   98% { opacity: 1; }
 }
 
+
+/* Side-menu list: slim peach scrollbar that sits over the artwork */
+.sidebar-scroll { scrollbar-width: thin; scrollbar-color: rgba(194, 65, 12, 0.45) transparent; }
+.sidebar-scroll::-webkit-scrollbar { width: 6px; }
+.sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(194, 65, 12, 0.45); border-radius: 999px; border: 0; }
+.sidebar-scroll::-webkit-scrollbar-thumb:hover { background: rgba(194, 65, 12, 0.7); }

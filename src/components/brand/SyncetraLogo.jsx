@@ -2,6 +2,8 @@
 export const LOGO_ICON = "/logo.png";
 /** Expanded sidebar / login */
 export const LOGO_FULL = "/Full_logo.png";
+/** Light-text variant for dark cinematic screens (intros) */
+export const LOGO_FULL_LIGHT = "/Full_logo_light.png";
 
 export function SyncetraBrand({ variant = "full", size = "md", centered = false }) {
   const src = variant === "icon" ? LOGO_ICON : LOGO_FULL;

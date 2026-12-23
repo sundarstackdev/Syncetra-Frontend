@@ -1,6 +1,6 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { LOGO_FULL } from "../../components/brand/SyncetraLogo";
+import { LOGO_FULL_LIGHT } from "../../components/brand/SyncetraLogo";
 import { tripPhase } from "../../components/trip/tripUtils";
 
 const GOLD      = "#f59e0b";
@@ -522,7 +522,7 @@ function TripIntroScene({ trip, cd, sparkTick }) {
 
   const logoStamp = useMemo(() => (
     <TextStamp dir="B" delay={7.8} numSparks={6} spread={18}>
-      <img src={LOGO_FULL} alt="Syncetra" style={{height:22,opacity:.4}}/>
+      <img src={LOGO_FULL_LIGHT} alt="Syncetra" style={{height:22,opacity:.4}}/>
     </TextStamp>
   ), []);
 

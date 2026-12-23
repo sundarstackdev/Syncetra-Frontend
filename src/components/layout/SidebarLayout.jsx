@@ -57,10 +57,17 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
         <div className={`fixed inset-0 bg-black/50 z-40 sm:hidden ${bannerVisible ? "top-9" : "top-0"}`} onClick={() => setMobileMenuOpen(false)} />
       )}
 
-      <aside className={`${collapsed ? "w-20" : "w-64"} fixed sm:relative z-50 sm:z-auto flex flex-col border-r border-[#c2410c]/20 bg-gradient-to-b from-[#fffaf0] via-[#fff1dc] to-[#ffe3bf] shadow-[8px_0_28px_-10px_rgba(194,65,12,0.22)] transition-all duration-300 shrink-0 ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full sm:translate-x-0"} ${bannerVisible ? "top-9 h-[calc(100vh-2.25rem)]" : "top-0 h-screen"} sm:top-auto sm:h-auto`}>
+      <aside className={`${collapsed ? "w-20" : "w-64"} fixed sm:sticky z-50 sm:z-30 flex flex-col overflow-hidden self-start border-r border-[#c2410c]/20 bg-[#fff1dc] shadow-[8px_0_28px_-10px_rgba(194,65,12,0.22)] transition-all duration-300 shrink-0 ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full sm:translate-x-0"} ${bannerVisible ? "top-9 h-[calc(100vh-2.25rem)]" : "top-0 h-screen"} sm:top-auto sm:h-auto`}>
+
+        {/* Background artwork — travel scene; a light wash keeps chips/labels legible */}
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <img src="/sidebar-bg.webp" alt="" className="h-full w-full object-cover object-top" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/45 via-white/15 to-transparent" />
+        </div>
+
 
         {/* Logo / brand area with collapse toggle inside */}
-        <div className="border-b border-[#c2410c]/15 p-3 sm:p-4">
+        <div className="relative z-10 border-b border-[#c2410c]/15 bg-white/55 backdrop-blur-[2px] p-3 sm:p-4">
           {collapsed ? (
             <div className="flex flex-col items-center gap-2.5">
               <img src={LOGO_ICON} alt="Syncetra" className="w-10 h-10 object-contain" />
@@ -92,7 +99,7 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
           )}
         </div>
 
-        <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
+        <nav className="relative z-10 flex-1 min-h-0 p-3 space-y-1 overflow-y-auto overscroll-contain sidebar-scroll">
           {menuItems.map((item) => (
             <NavLink
               key={item.path}

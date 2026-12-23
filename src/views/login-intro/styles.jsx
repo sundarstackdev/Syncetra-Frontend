@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { LOGO_FULL } from "../../components/brand/SyncetraLogo";
+import { LOGO_FULL_LIGHT } from "../../components/brand/SyncetraLogo";
 
 function getActiveTripFromStorage() {
   try {
@@ -148,7 +148,7 @@ function BaseScene({ bg, halo, logoFx = "", children }) {
           }}
         >
           <img
-            src={LOGO_FULL}
+            src={LOGO_FULL_LIGHT}
             alt="Syncetra"
             className={`h-[clamp(170px,24vw,250px)] w-auto object-contain ${logoFx}`}
             style={{ animation: "si-float 4.2s ease-in-out 1.4s infinite" }}
@@ -259,12 +259,12 @@ function GlitchScene() {
         </GoldText>
         <div className="relative">
           <img
-            src={LOGO_FULL}
+            src={LOGO_FULL_LIGHT}
             alt="Syncetra"
             className="h-[clamp(170px,24vw,250px)] w-auto object-contain animate-[si-float_4s_ease-in-out_infinite]"
           />
           <img
-            src={LOGO_FULL}
+            src={LOGO_FULL_LIGHT}
             alt=""
             className="absolute inset-0 h-[clamp(170px,24vw,250px)] w-auto object-contain opacity-45 mix-blend-screen animate-[si-glitch_0.22s_steps(2,end)_infinite]"
             style={{ filter: "hue-rotate(180deg)" }}
@@ -300,7 +300,7 @@ function WireframeScene() {
         </GoldText>
         <div className="relative p-6 border border-cyan-300/30 rounded-2xl backdrop-blur-sm bg-cyan-400/5 animate-[si-breathe_4.2s_ease-in-out_infinite]">
           <img
-            src={LOGO_FULL}
+            src={LOGO_FULL_LIGHT}
             alt="Syncetra"
             className="h-[clamp(170px,24vw,250px)] w-auto object-contain"
           />
@@ -323,7 +323,7 @@ function LiquidScene() {
           Welcome To
         </GoldText>
         <img
-          src={LOGO_FULL}
+          src={LOGO_FULL_LIGHT}
           alt="Syncetra"
           className="h-[clamp(170px,24vw,250px)] w-auto object-contain animate-[si-float_4.4s_ease-in-out_infinite]"
         />
@@ -344,7 +344,7 @@ function CapsuleScene() {
           Welcome To
         </GoldText>
         <img
-          src={LOGO_FULL}
+          src={LOGO_FULL_LIGHT}
           alt="Syncetra"
           className="h-[clamp(170px,24vw,250px)] w-auto object-contain animate-[si-float_3.8s_ease-in-out_infinite]"
         />
