@@ -15,9 +15,9 @@ export default function StatCard({ label, value, icon, tone = "total", live = fa
   const t = TONES[tone] || TONES.total;
   return (
     <div
-      className={`group relative overflow-hidden rounded-2xl border border-[#fed7aa] bg-white px-4 py-4 sm:px-5 sm:py-5 shadow-[0_10px_28px_-18px_rgba(194,65,12,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-16px_rgba(194,65,12,0.55)] ${className}`}
+      className={`group relative overflow-hidden rounded-2xl border border-[#fed7aa] bg-white px-4 py-4 sm:px-5 sm:py-5 shadow-[0_6px_18px_-14px_rgba(124,45,18,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-16px_rgba(194,65,12,0.55)] ${className}`}
     >
-      <span className="absolute inset-y-0 left-0 w-1" style={{ background: t.edge }} aria-hidden />
+      <span className="absolute inset-y-0 left-0 w-[3px] opacity-70" style={{ background: t.edge }} aria-hidden />
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className={`text-[11px] font-bold uppercase tracking-[0.14em] ${t.label}`}>{label}</p>

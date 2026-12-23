@@ -25,8 +25,8 @@ function ChevronRight() {
 
 const TOGGLE_BTN =
   "hidden sm:flex shrink-0 items-center justify-center w-7 h-7 rounded-full " +
-  "bg-[#c2410c] hover:bg-[#9a3412] border border-[#c2410c]/40 text-white " +
-  "shadow-[0_4px_12px_-3px_rgba(194,65,12,0.6)] hover:scale-110 transition-all duration-200";
+  "bg-white hover:bg-[#fff1e2] border border-[#f5c4a1] text-[#c2410c] " +
+  "shadow-[0_2px_8px_-3px_rgba(124,45,18,0.35)] hover:scale-110 transition-all duration-200";
 
 // Side-menu rows — glass chips on a warm cream wash; the current page is a solid
 // deep-orange pill with an amber edge. Every row carries a transparent 3px left
@@ -34,10 +34,10 @@ const TOGGLE_BTN =
 const NAV_BASE =
   "flex items-center gap-3 px-3 py-2.5 rounded-xl border-l-[3px] text-[13.5px] font-semibold transition-all duration-200";
 const NAV_ACTIVE =
-  "border-[#fbbf24] bg-gradient-to-r from-[#c2410c] to-[#ea580c] text-white " +
-  "shadow-[0_8px_18px_-8px_rgba(194,65,12,0.75)] ring-1 ring-inset ring-[#fbbf24]/45";
+  "border-[#f59e0b] bg-gradient-to-r from-[#d9580f] to-[#ee7a2a] text-white " +
+  "shadow-[0_6px_14px_-8px_rgba(194,65,12,0.55)]";
 const NAV_IDLE =
-  "border-transparent bg-white/80 backdrop-blur-[3px] text-stone-900 shadow-[0_2px_8px_-4px_rgba(124,45,18,0.35),inset_0_1px_0_0_rgba(255,255,255,0.9)] " +
+  "border-transparent bg-white/75 backdrop-blur-[3px] text-stone-800 shadow-[0_1px_4px_-2px_rgba(124,45,18,0.25)] " +
   "hover:bg-white hover:text-[#9a3412] hover:border-[#fb923c]";
 
 export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
@@ -61,7 +61,8 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
 
         {/* Background artwork — travel scene; a light wash keeps chips/labels legible */}
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <img src="/sidebar-bg.webp" alt="" className="h-full w-full object-cover object-center" />
+          <img src="/sidebar-bg.webp" alt="" className="h-full w-full object-cover object-center saturate-[.72]" />
+          <div className="absolute inset-0 bg-white/30" />
         </div>
 
 
@@ -117,13 +118,13 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0 w-full h-full">
-        <header className={`relative h-16 border-b border-white/60 flex items-center px-4 sm:px-6 bg-[linear-gradient(90deg,#46a8ee_0%,#8fcdf6_24%,#ffe3b8_55%,#fb923c_82%,#ea580c_100%)] shadow-[0_10px_28px_-10px_rgba(194,65,12,0.45)] shrink-0 z-30`}>
-          <button type="button" onClick={() => setMobileMenuOpen(true)} className="sm:hidden mr-3 p-2 rounded-lg bg-white/80 text-[#9a3412] hover:bg-white">☰</button>
-          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#c2410c] text-white border border-[#fbbf24]/70 tracking-wide shadow-sm">
+        <header className={`relative h-16 border-b border-[#f1d9bf] flex items-center px-4 sm:px-6 bg-[linear-gradient(90deg,#e3f0fa_0%,#f3f4f1_30%,#fff3e2_62%,#fde2c3_100%)] shadow-[0_6px_20px_-12px_rgba(124,45,18,0.35)] shrink-0 z-30`}>
+          <button type="button" onClick={() => setMobileMenuOpen(true)} className="sm:hidden mr-3 p-2 rounded-lg bg-white/80 text-[#9a3412] hover:bg-white border border-[#f5c4a1]">☰</button>
+          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/80 text-[#9a3412] border border-[#f5c4a1] tracking-wide shadow-sm">
             {isSuperAdmin ? "Super Admin" : isAdminSide ? "Administrator" : "Member"}
           </span>
-          <div className="ml-auto"><ProfileDropdown base={base} onDark /></div>
-          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
+          <div className="ml-auto"><ProfileDropdown base={base} /></div>
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#f5c4a1]/60 to-transparent" />
         </header>
         <main className="flex-1 min-h-0 w-full min-w-0 p-4 sm:p-6 overflow-y-auto overflow-x-hidden">
           <div className="w-full max-w-none"><Outlet /></div>
