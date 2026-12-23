@@ -37,7 +37,7 @@ const NAV_ACTIVE =
   "border-[#fbbf24] bg-gradient-to-r from-[#c2410c] to-[#ea580c] text-white " +
   "shadow-[0_8px_18px_-8px_rgba(194,65,12,0.75)] ring-1 ring-inset ring-[#fbbf24]/45";
 const NAV_IDLE =
-  "border-transparent bg-white/60 text-stone-800 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.8)] " +
+  "border-transparent bg-white/40 text-stone-900 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.8)] " +
   "hover:bg-[#c2410c]/10 hover:text-[#9a3412]";
 
 export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
@@ -52,22 +52,21 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
   const bannerVisible = !isOnline || pendingCount > 0 || isSyncing;
 
   return (
-    <div className={`min-h-screen flex bg-[#fffaf2] text-stone-900 transition-[padding-top] duration-200 ${bannerVisible ? "pt-9" : ""}`}>
+    <div className={`h-screen w-full overflow-hidden flex bg-[#fffaf2] text-stone-900 transition-[padding-top] duration-200 ${bannerVisible ? "pt-9" : ""}`}>
       {mobileMenuOpen && (
         <div className={`fixed inset-0 bg-black/50 z-40 sm:hidden ${bannerVisible ? "top-9" : "top-0"}`} onClick={() => setMobileMenuOpen(false)} />
       )}
 
-      <aside className={`${collapsed ? "w-20" : "w-64"} fixed sm:sticky z-50 sm:z-30 flex flex-col overflow-hidden self-start border-r border-[#c2410c]/20 bg-[#fff1dc] shadow-[8px_0_28px_-10px_rgba(194,65,12,0.22)] transition-all duration-300 shrink-0 ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full sm:translate-x-0"} ${bannerVisible ? "top-9 h-[calc(100vh-2.25rem)]" : "top-0 h-screen"} sm:top-auto sm:h-auto`}>
+      <aside className={`${collapsed ? "w-20" : "w-64"} fixed sm:relative z-50 sm:z-30 flex flex-col overflow-hidden border-r border-[#c2410c]/20 bg-[#fff1dc] shadow-[8px_0_28px_-10px_rgba(194,65,12,0.22)] transition-all duration-300 shrink-0 ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full sm:translate-x-0"} ${bannerVisible ? "top-9 h-[calc(100vh-2.25rem)]" : "top-0 h-screen"} sm:top-auto sm:h-full`}>
 
         {/* Background artwork — travel scene; a light wash keeps chips/labels legible */}
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <img src="/sidebar-bg.webp" alt="" className="h-full w-full object-cover object-top" />
-          <div className="absolute inset-0 bg-gradient-to-b from-white/45 via-white/15 to-transparent" />
+          <img src="/sidebar-bg.webp" alt="" className="h-full w-full object-cover object-center" />
         </div>
 
 
         {/* Logo / brand area with collapse toggle inside */}
-        <div className="relative z-10 border-b border-[#c2410c]/15 bg-white/55 backdrop-blur-[2px] p-3 sm:p-4">
+        <div className="relative z-10 border-b border-white/40 p-3 sm:p-4">
           {collapsed ? (
             <div className="flex flex-col items-center gap-2.5">
               <img src={LOGO_ICON} alt="Syncetra" className="w-10 h-10 object-contain" />
@@ -117,8 +116,8 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
         </nav>
       </aside>
 
-      <div className="flex-1 flex flex-col min-w-0 w-full">
-        <header className={`relative h-16 border-b border-[#fbbf24]/45 flex items-center px-4 sm:px-6 bg-gradient-to-r from-[#7c2d12] via-[#c2410c] to-[#ea580c] shadow-[0_10px_28px_-10px_rgba(194,65,12,0.55)] sticky z-30 ${bannerVisible ? "top-9" : "top-0"}`}>
+      <div className="flex-1 flex flex-col min-w-0 w-full h-full">
+        <header className={`relative h-16 border-b border-[#fbbf24]/45 flex items-center px-4 sm:px-6 bg-gradient-to-r from-[#7c2d12] via-[#c2410c] to-[#ea580c] shadow-[0_10px_28px_-10px_rgba(194,65,12,0.55)] shrink-0 z-30`}>
           <button type="button" onClick={() => setMobileMenuOpen(true)} className="sm:hidden mr-3 p-2 rounded-lg bg-white/15 text-white hover:bg-white/25">☰</button>
           <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/15 text-[#fde68a] border border-[#fbbf24]/50 tracking-wide">
             {isSuperAdmin ? "Super Admin" : isAdminSide ? "Administrator" : "Member"}
@@ -126,7 +125,7 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
           <div className="ml-auto"><ProfileDropdown base={base} onDark /></div>
           <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#fcd34d] to-transparent" />
         </header>
-        <main className="flex-1 w-full min-w-0 p-4 sm:p-6 overflow-auto">
+        <main className="flex-1 min-h-0 w-full min-w-0 p-4 sm:p-6 overflow-y-auto overflow-x-hidden">
           <div className="w-full max-w-none"><Outlet /></div>
         </main>
       </div>
