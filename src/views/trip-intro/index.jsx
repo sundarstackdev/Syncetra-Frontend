@@ -1,50 +1,48 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { LOGO_FULL } from "../../components/brand/SyncetraLogo";
+import { tripPhase } from "../../components/trip/tripUtils";
 
 const GOLD      = "#f59e0b";
 const TS_SHADOW = "0 0 0 3px rgba(0,0,0,.5),0 2px 10px rgba(0,0,0,1),0 0 50px rgba(0,0,0,1),0 0 100px rgba(0,0,0,.95)";
 
 /* ─── Storage ────────────────────────────────────────────────── */
+// Returns { trips, trip }:
+//   trip  → the active / nearest upcoming trip to show, or null
+//   trips → number of cached trips (0 = nothing cached yet)
+// Completed / cancelled trips (by status OR by end date) are never shown.
 function getActiveTripFromStorage() {
   try {
     const raw  = localStorage.getItem("GROUP_ALARM_USER");
     const user = raw ? JSON.parse(raw) : null;
     const uid  = user?.user?._id ?? user?.user?.id;
-    if (!uid) return null;
+    if (!uid) return { trips: 0, trip: null };
     const cached = localStorage.getItem(`syncetra_trips_${uid}`);
     const trips  = cached ? JSON.parse(cached) : [];
-    if (!trips.length) return null;
+    if (!trips.length) return { trips: 0, trip: null };
 
     const now = Date.now();
-
-    // 1. Explicit "active" status (highest priority)
-    const byStatus = trips.find((t) => t.status === "active");
-    if (byStatus) return byStatus;
-
-    // 2. Currently within date range (live by date)
-    const liveByDate = trips.find((t) => {
-      const s = t.startDate ? new Date(t.startDate).getTime() : 0;
-      const e = t.endDate   ? new Date(t.endDate).getTime()   : Infinity;
-      return now >= s && now <= e;
+    const eligible = trips.filter((t) => {
+      const phase = tripPhase(t);
+      if (phase !== "active" && phase !== "upcoming") return false;
+      const end = t.endDate ? new Date(t.endDate).getTime() : null;
+      return !(end && end < now); // already finished by date
     });
-    if (liveByDate) return liveByDate;
 
-    // 3. Nearest upcoming trip (starts in the future)
-    const upcoming = trips
-      .filter((t) => t.startDate && new Date(t.startDate).getTime() > now)
-      .sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
-    if (upcoming.length) return upcoming[0];
+    // 1. Currently active (explicit status or within date range)
+    const active = eligible.find((t) => tripPhase(t) === "active");
+    if (active) return { trips: trips.length, trip: active };
 
-    // 4. Any non-completed trip
-    const nonCompleted = trips.find(
-      (t) => t.status !== "completed" && t.status !== "done"
-    );
-    if (nonCompleted) return nonCompleted;
-
-    // 5. Last resort — whatever is first (still better than nothing)
-    return trips[0] || null;
-  } catch { return null; }
+    // 2. Nearest upcoming trip (trips without a start date go last)
+    const upcoming = eligible
+      .slice()
+      .sort((a, b) => {
+        const sa = a.startDate ? new Date(a.startDate).getTime() : Infinity;
+        const sb = b.startDate ? new Date(b.startDate).getTime() : Infinity;
+        return sa - sb;
+      });
+    return { trips: trips.length, trip: upcoming[0] || null };
+  } catch { return { trips: 0, trip: null }; }
 }
 
 function calcCountdown(trip) {
@@ -583,7 +581,9 @@ export default function TripIntro() {
   const navigate    = useNavigate();
   const destination = location.state?.destination;
 
-  const trip = useMemo(() => getActiveTripFromStorage(), []);
+  const { trip, trips } = useMemo(() => getActiveTripFromStorage(), []);
+  // Trips exist but none is active/upcoming (all completed/cancelled) → no intro.
+  const skipIntro = trips > 0 && !trip;
   const [cd, setCd]               = useState(() => calcCountdown(trip));
   const [sparkTick, setSparkTick] = useState(0);
   const prevSecs = useRef(null);
@@ -601,6 +601,7 @@ export default function TripIntro() {
   }, [trip]);
 
   useEffect(() => {
+    if (skipIntro) return;
     const audio = new Audio("/music/Karuppa-Kooda-Va-Song.mp3");
     audio.volume = 0.72;
     audio.play().catch(()=>{});
@@ -618,12 +619,16 @@ export default function TripIntro() {
     }, 10000);
 
     return () => { clearTimeout(fadeTimer); audio.pause(); audio.src = ""; };
-  }, []);
+  }, [skipIntro]);
 
   useEffect(() => {
-    const t = setTimeout(() => navigate(destination||"/login",{replace:true}), 12000);
+    const t = setTimeout(
+      () => navigate(destination||"/login",{replace:true}),
+      skipIntro ? 0 : 12000
+    );
     return () => clearTimeout(t);
-  }, [destination, navigate]);
+  }, [destination, navigate, skipIntro]);
 
+  if (skipIntro) return null;
   return <TripIntroScene trip={trip} cd={cd} sparkTick={sparkTick}/>;
 }
