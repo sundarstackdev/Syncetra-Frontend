@@ -32,7 +32,7 @@ export function Avatar({ user, size = "md" }) {
 
   return (
     <div
-      className={`${sizeMap[size]} rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center font-bold text-white shrink-0 select-none`}
+      className={`${sizeMap[size]} rounded-full bg-gradient-to-br from-[#f97316] to-[#c2410c] ring-2 ring-[#fbbf24]/70 flex items-center justify-center font-bold text-white shrink-0 select-none`}
     >
       {initials || "?"}
     </div>
@@ -40,7 +40,7 @@ export function Avatar({ user, size = "md" }) {
 }
 
 /* ─── ProfileDropdown ─────────────────────────────────────────────────────── */
-export default function ProfileDropdown({ base }) {
+export default function ProfileDropdown({ base, onDark = false }) {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { userInfo } = useAppSelector((s) => s.user);
@@ -76,15 +76,15 @@ export default function ProfileDropdown({ base }) {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="flex items-center gap-2 px-2 py-1.5 rounded-xl hover:bg-slate-800 transition-colors"
+          className={`flex items-center gap-2 px-2 py-1.5 rounded-xl transition-colors ${onDark ? "hover:bg-white/15" : "hover:bg-slate-800"}`}
         >
           <Avatar user={user} size="sm" />
-          <span className="hidden sm:block text-sm text-slate-200 font-medium max-w-[120px] truncate">
+          <span className={`hidden sm:block text-sm font-semibold max-w-[120px] truncate ${onDark ? "text-white" : "text-slate-200"}`}>
             {firstName}
           </span>
           {/* chevron */}
           <svg
-            className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+            className={`w-4 h-4 ${onDark ? "text-[#fde68a]" : "text-slate-400"} transition-transform duration-200 ${open ? "rotate-180" : ""}`}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -96,7 +96,7 @@ export default function ProfileDropdown({ base }) {
 
         {/* Dropdown panel */}
         <div
-          className={`absolute right-0 top-full mt-2 w-64 bg-slate-900 border border-slate-700/60 rounded-2xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] shadow-black/40 transition-all duration-200 origin-top-right z-50
+          className={`absolute right-0 top-full mt-2 w-64 bg-slate-900 border border-slate-700/60 rounded-2xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] transition-all duration-200 origin-top-right z-50
             ${open ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-95 pointer-events-none"}`}
         >
           {/* Header */}

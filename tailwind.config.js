@@ -46,11 +46,11 @@ const slate = {
   300: "#463d33",
   400: "#6b6054",
   500: "#8a7e70",
-  600: "#cdbfab", // borders / faint text
-  700: "#e8dcca", // raised fills, borders
+  600: "#e0bfa0", // borders / faint text (peach)
+  700: "#f3dfca", // raised fills, borders (peach)
   800: "#ffffff", // cards
-  900: "#fffaf2", // page
-  950: "#fff6e8", // inset / sidebar
+  900: "#fff8ee", // page
+  950: "#fffcf7", // inset / inputs
 };
 
 /** @type {import('tailwindcss').Config} */

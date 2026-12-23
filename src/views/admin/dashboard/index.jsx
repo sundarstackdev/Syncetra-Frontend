@@ -9,77 +9,12 @@ import SelectedTripCard from "../../../components/trip/SelectedTripCard";
 import AlarmStatusPieChart from "../../../components/dashboard/AlarmStatusPieChart";
 import AlarmStatusBadge from "../../../components/alarms/AlarmStatusBadge";
 import { tripPhase, phaseBadge } from "../../../components/trip/tripUtils";
+import StatCard from "../../../components/ui/StatCard";
 
 /* ── Trip stat card ───────────────────────────────────────────────────────── */
+const VARIANT_TONE = { total: "total", active: "active", upcoming: "upcoming", gold: "gold" };
 function TripStatCard({ label, value, icon, variant }) {
-  const base = "rounded-2xl p-5 border shadow-xl relative overflow-hidden cursor-default transition-transform hover:scale-[1.03] shimmer-parent";
-
-  if (variant === "gold") {
-    return (
-      <div className={base} style={{
-        background: "linear-gradient(135deg,#78350f 0%,#b45309 20%,#d97706 40%,#fbbf24 60%,#f59e0b 80%,#78350f 100%)",
-        backgroundSize: "250% 250%",
-        animation: "gold-shift 3s ease-in-out infinite, glow-pulse-gold 2.5s ease-in-out infinite",
-        border: "1px solid rgba(251,191,36,0.55)",
-      }}>
-        <div className="shimmer-child" />
-        <div className="relative flex justify-between items-start">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-yellow-100/70">{label}</p>
-            <p className="text-4xl font-black text-slate-100 mt-1.5"
-              style={{ textShadow: "0 0 20px rgba(251,191,36,1), 0 0 45px rgba(245,158,11,0.7), 0 2px 6px rgba(0,0,0,0.6)" }}>
-              {value}
-            </p>
-          </div>
-          <span className="text-3xl animate-float-icon" style={{ filter: "drop-shadow(0 0 10px rgba(251,191,36,0.9))" }}>{icon}</span>
-        </div>
-        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-yellow-300 to-transparent opacity-60" />
-      </div>
-    );
-  }
-  if (variant === "active") {
-    return (
-      <div className={`${base} bg-gradient-to-br from-emerald-600/80 to-teal-900/80 border-emerald-500/40 animate-glow-emerald`}>
-        <div className="shimmer-child" />
-        <span className="absolute top-3 right-3 flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-live-dot" />
-          <span className="text-[9px] text-emerald-400 font-semibold uppercase tracking-wider">Live</span>
-        </span>
-        <div className="relative flex justify-between items-start">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-100/60">{label}</p>
-            <p className="text-4xl font-black text-slate-100 mt-1.5"
-              style={{ textShadow: "0 0 16px rgba(251,146,60,0.8), 0 2px 4px rgba(0,0,0,0.5)" }}>
-              {value}
-            </p>
-          </div>
-          <span className="text-3xl opacity-90 animate-float-icon">{icon}</span>
-        </div>
-        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent opacity-50" />
-      </div>
-    );
-  }
-  const styles = {
-    total:    { bg: "from-violet-600/80 to-purple-900/80", border: "border-violet-500/30", glow: "rgba(245,158,11,0.6)" },
-    upcoming: { bg: "from-sky-600/80 to-blue-900/80",      border: "border-sky-500/30",    glow: "rgba(251,191,36,0.6)"  },
-  };
-  const s = styles[variant] || styles.total;
-  return (
-    <div className={`${base} bg-gradient-to-br ${s.bg} border ${s.border}`}>
-      <div className="shimmer-child" />
-      <div className="relative flex justify-between items-start">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-100/60">{label}</p>
-          <p className="text-4xl font-black text-slate-100 mt-1.5"
-            style={{ textShadow: `0 0 16px ${s.glow}, 0 2px 4px rgba(0,0,0,0.5)` }}>
-            {value}
-          </p>
-        </div>
-        <span className="text-3xl opacity-80 animate-float-icon">{icon}</span>
-      </div>
-      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-    </div>
-  );
+  return <StatCard label={label} value={value} icon={icon} tone={VARIANT_TONE[variant] || "total"} live={variant === "active"} />;
 }
 
 /* ── Main component ───────────────────────────────────────────────────────── */
@@ -154,8 +89,10 @@ export default function AdminDashboard() {
     <div className="space-y-7 w-full max-w-none">
 
       {/* title */}
-      <div className="animate-fade-in">
-        <h1 className="text-3xl font-black bg-gradient-to-r from-stone-900 via-stone-800 to-orange-700 bg-clip-text text-transparent">
+      <div className="animate-fade-in relative overflow-hidden rounded-2xl border border-[#fed7aa] bg-gradient-to-br from-white via-[#fffaf3] to-[#ffeed8] px-5 py-5 shadow-[0_16px_40px_-24px_rgba(194,65,12,0.45)]">
+        <div className="pointer-events-none absolute -right-10 -top-12 h-48 w-48 rounded-full" style={{ background: "radial-gradient(circle, rgba(251,191,36,0.30) 0%, transparent 70%)" }} aria-hidden />
+        <p className="relative text-[12px] font-bold uppercase tracking-[0.18em] text-[#c2410c]">Overview</p>
+        <h1 className="relative mt-1 text-3xl font-black bg-gradient-to-r from-stone-900 via-stone-800 to-orange-700 bg-clip-text text-transparent">
           Dashboard
         </h1>
         <p className="text-slate-500 text-sm mt-1">Trip overview &amp; operations centre</p>
@@ -223,23 +160,11 @@ export default function AdminDashboard() {
             <div className="h-px flex-1 bg-gradient-to-r from-transparent via-slate-700 to-transparent" />
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {[
-              { label: "Active Groups", value: alarmData.activeGroups ?? 0, icon: "👥", from: "from-violet-600/60", to: "to-purple-900/60", border: "border-violet-700/40" },
-              { label: "Total Users",   value: alarmData.totalUsers ?? 0,   icon: "📱", from: "from-blue-600/60",   to: "to-indigo-900/60", border: "border-blue-700/40"   },
-              { label: "Total Alarms",  value: alarmData.totalAlarms ?? 0,  icon: "⏰", from: "from-amber-600/60",  to: "to-orange-900/60", border: "border-amber-700/40"  },
-              { label: "Active Alarms", value: alarmData.activeAlarms ?? 0, icon: "🚨", from: "from-red-600/60",    to: "to-red-900/60",    border: "border-red-700/40"    },
-            ].map((s) => (
-              <div key={s.label} className={`rounded-2xl p-4 bg-gradient-to-br ${s.from} ${s.to} border ${s.border} relative overflow-hidden hover:scale-[1.02] transition-transform`}>
-                <div className="flex justify-between items-start">
-                  <div>
-                    <p className="text-slate-100/60 text-xs">{s.label}</p>
-                    <p className="text-2xl font-black text-slate-100 mt-1">{s.value}</p>
-                  </div>
-                  <span className="text-xl opacity-80">{s.icon}</span>
-                </div>
-              </div>
-            ))}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <StatCard label="Active Groups" value={alarmData.activeGroups ?? 0} icon="👥" tone="total" />
+            <StatCard label="Total Users"   value={alarmData.totalUsers ?? 0}   icon="📱" tone="upcoming" />
+            <StatCard label="Total Alarms"  value={alarmData.totalAlarms ?? 0}  icon="⏰" tone="gold" />
+            <StatCard label="Active Alarms" value={alarmData.activeAlarms ?? 0} icon="🚨" tone="danger" />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
