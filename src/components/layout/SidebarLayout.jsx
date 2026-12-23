@@ -37,8 +37,8 @@ const NAV_ACTIVE =
   "border-[#fbbf24] bg-gradient-to-r from-[#c2410c] to-[#ea580c] text-white " +
   "shadow-[0_8px_18px_-8px_rgba(194,65,12,0.75)] ring-1 ring-inset ring-[#fbbf24]/45";
 const NAV_IDLE =
-  "border-transparent bg-white/40 text-stone-900 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.8)] " +
-  "hover:bg-[#c2410c]/10 hover:text-[#9a3412]";
+  "border-transparent bg-white/80 backdrop-blur-[3px] text-stone-900 shadow-[0_2px_8px_-4px_rgba(124,45,18,0.35),inset_0_1px_0_0_rgba(255,255,255,0.9)] " +
+  "hover:bg-white hover:text-[#9a3412] hover:border-[#fb923c]";
 
 export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
   const { userInfo } = useAppSelector((s) => s.user);
@@ -66,7 +66,7 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
 
 
         {/* Logo / brand area with collapse toggle inside */}
-        <div className="relative z-10 border-b border-white/40 p-3 sm:p-4">
+        <div className="relative z-10 m-2.5 rounded-2xl border border-white/70 bg-white/80 backdrop-blur-sm shadow-[0_6px_18px_-8px_rgba(124,45,18,0.35)] p-3">
           {collapsed ? (
             <div className="flex flex-col items-center gap-2.5">
               <img src={LOGO_ICON} alt="Syncetra" className="w-10 h-10 object-contain" />
@@ -84,7 +84,7 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
               <div className="flex-1 min-w-0 space-y-2">
                 <SyncetraBrand variant="full" size="sm" />
                 <p className="text-xs text-[#c2410c] font-bold tracking-wide">{title}</p>
-                <p className="text-xs text-stone-600 truncate">{userInfo?.user?.name}</p>
+                <p className="text-xs text-stone-700 font-medium truncate">{userInfo?.user?.name}</p>
               </div>
               <button
                 type="button"
@@ -117,13 +117,13 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0 w-full h-full">
-        <header className={`relative h-16 border-b border-[#fbbf24]/45 flex items-center px-4 sm:px-6 bg-gradient-to-r from-[#7c2d12] via-[#c2410c] to-[#ea580c] shadow-[0_10px_28px_-10px_rgba(194,65,12,0.55)] shrink-0 z-30`}>
-          <button type="button" onClick={() => setMobileMenuOpen(true)} className="sm:hidden mr-3 p-2 rounded-lg bg-white/15 text-white hover:bg-white/25">☰</button>
-          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/15 text-[#fde68a] border border-[#fbbf24]/50 tracking-wide">
+        <header className={`relative h-16 border-b border-white/60 flex items-center px-4 sm:px-6 bg-[linear-gradient(90deg,#46a8ee_0%,#8fcdf6_24%,#ffe3b8_55%,#fb923c_82%,#ea580c_100%)] shadow-[0_10px_28px_-10px_rgba(194,65,12,0.45)] shrink-0 z-30`}>
+          <button type="button" onClick={() => setMobileMenuOpen(true)} className="sm:hidden mr-3 p-2 rounded-lg bg-white/80 text-[#9a3412] hover:bg-white">☰</button>
+          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#c2410c] text-white border border-[#fbbf24]/70 tracking-wide shadow-sm">
             {isSuperAdmin ? "Super Admin" : isAdminSide ? "Administrator" : "Member"}
           </span>
           <div className="ml-auto"><ProfileDropdown base={base} onDark /></div>
-          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#fcd34d] to-transparent" />
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
         </header>
         <main className="flex-1 min-h-0 w-full min-w-0 p-4 sm:p-6 overflow-y-auto overflow-x-hidden">
           <div className="w-full max-w-none"><Outlet /></div>
