@@ -417,7 +417,10 @@ export default function Login() {
       postLoginNavRef.current = true;
       dispatch(SET_USER_INFO(session));
       const dest = isAdminRole(session?.user?.role) ? "/admin/dashboard" : "/user/dashboard";
-      navigate(INTRO_CINEMATIC, { replace: true, state: introAfterAuth(dest) });
+      // "Welcome To Syncetra" cinematic intro — disabled. Go to the trip intro
+      // (it skips itself when there is no active/upcoming trip), then the dashboard.
+      // navigate(INTRO_CINEMATIC, { replace: true, state: introAfterAuth(dest) });
+      navigate("/trip-intro", { replace: true, state: { destination: dest } });
     } catch (err) {
       setError(err.message);
       setLoading(false);

@@ -112,10 +112,12 @@ function SplashRedirect() {
           : "/user/dashboard";
       navigate(dest, { replace: true });
     } else {
-      navigate("/intro-styles/cinematic", {
-        replace: true,
-        state: { introFlow: true, destination: "/login" },
-      });
+      // "Welcome To Syncetra" cinematic intro — disabled; go straight to login.
+      // navigate("/intro-styles/cinematic", {
+      //   replace: true,
+      //   state: { introFlow: true, destination: "/login" },
+      // });
+      navigate("/login", { replace: true });
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

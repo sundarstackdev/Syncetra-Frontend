@@ -581,9 +581,9 @@ export default function TripIntro() {
   const navigate    = useNavigate();
   const destination = location.state?.destination;
 
-  const { trip, trips } = useMemo(() => getActiveTripFromStorage(), []);
-  // Trips exist but none is active/upcoming (all completed/cancelled) → no intro.
-  const skipIntro = trips > 0 && !trip;
+  const { trip } = useMemo(() => getActiveTripFromStorage(), []);
+  // No active/upcoming trip (none cached, or all completed/cancelled) → no intro.
+  const skipIntro = !trip;
   const [cd, setCd]               = useState(() => calcCountdown(trip));
   const [sparkTick, setSparkTick] = useState(0);
   const prevSecs = useRef(null);
