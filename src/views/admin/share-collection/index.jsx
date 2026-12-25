@@ -21,6 +21,7 @@ import { useOnlineReload } from "../../../hooks/useOnlineReload";
 import { updatePendingItem } from "../../../utils/offlinePendingOps";
 import { useAppSelector } from "../../../hooks";
 import { ROLES } from "../../../constants/enum";
+import { AppIcon, Glyph } from "../../../components/ui/AppIcon";
 
 const fmt = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 const fmtDatePart = (iso) => {
@@ -326,7 +327,7 @@ function MemberCard({
           : "text-slate-500 border-slate-700 hover:border-slate-600 hover:text-slate-300"
       }`}
     >
-      {icon} {label}
+      <Glyph value={icon} /> {label}
     </button>
   );
 
@@ -466,7 +467,7 @@ function MemberCard({
                       onClick={() => { setEditShare(true); setShareAmt(String(record.totalShareAmount || "")); }}
                       title="Edit share amount"
                       className="w-5 h-5 rounded-md bg-slate-900 border border-slate-700 text-slate-500 hover:text-emerald-400 hover:border-emerald-600/50 flex items-center justify-center text-[10px] transition-colors shrink-0"
-                    >✎</button>
+                    ><AppIcon e="✎" /></button>
                   </div>
                   <p className="text-[10px] text-slate-500 uppercase mt-0.5">Total</p>
                 </div>
@@ -524,7 +525,7 @@ function MemberCard({
                 </div>
               ) : (
                 <div className="px-4 py-2 border-t border-slate-800/60 bg-emerald-950/20">
-                  <p className="text-xs text-emerald-400 font-medium text-center">✓ Fully paid</p>
+                  <p className="text-xs text-emerald-400 font-medium text-center"><AppIcon e="✓" /> Fully paid</p>
                 </div>
               )}
 
@@ -537,7 +538,7 @@ function MemberCard({
                     className="w-full flex items-center justify-between px-4 py-2.5 border-t border-slate-800 text-slate-400 hover:text-slate-200 transition-colors"
                   >
                     <span className="text-[11px] font-bold uppercase tracking-widest flex items-center gap-1.5">
-                      🧾 Payment History
+                      <AppIcon e="🧾" /> Payment History
                       <span className="px-1.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-[10px] text-slate-400 font-semibold">{record.transactions.length}</span>
                     </span>
                     <svg className={`w-3.5 h-3.5 transition-transform duration-200 ${historyOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -567,7 +568,7 @@ function MemberCard({
                                         ? "bg-slate-700 text-slate-100 border-slate-500"
                                         : "text-slate-500 border-slate-700 hover:border-slate-600 hover:text-slate-300"
                                     }`}
-                                  >💵 Cash</button>
+                                  ><AppIcon e="💵" /> Cash</button>
                                   <button type="button"
                                     onClick={() => setEditForm((p) => ({ ...p, paymentMode: "online" }))}
                                     className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border transition-all ${
@@ -575,7 +576,7 @@ function MemberCard({
                                         ? "bg-blue-900/40 text-blue-300 border-blue-700/40"
                                         : "text-slate-500 border-slate-700 hover:border-slate-600 hover:text-slate-300"
                                     }`}
-                                  >💳 Online</button>
+                                  ><AppIcon e="💳" /> Online</button>
                                 </div>
                               </div>
                               <input
@@ -620,7 +621,7 @@ function MemberCard({
                                       ? "bg-blue-900/30 border-blue-700/40 text-blue-300"
                                       : "bg-emerald-900/30 border-emerald-700/40 text-emerald-300"
                                   }`}>
-                                    {tx.paymentMode === "online" ? "💳" : "💵"}
+                                    {tx.paymentMode === "online" ? <AppIcon e="💳" /> : <AppIcon e="💵" />}
                                   </div>
                                   <div className="min-w-0">
                                     <div className="flex items-center gap-2 flex-wrap">
@@ -679,7 +680,7 @@ function MemberCard({
                                       onClick={() => startEditPayment(tx)}
                                       className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-emerald-300 hover:border-emerald-700/50 text-xs font-medium transition-colors"
                                       title="Edit payment"
-                                    >✎ Edit</button>
+                                    ><AppIcon e="✎" /> Edit</button>
                                   )}
                                   <button
                                     type="button"
@@ -775,7 +776,7 @@ export default function AdminShareCollection() {
 
       {selectedTripId && members.length === 0 && !loading && (
         <div className="text-center py-14 text-slate-500">
-          <p className="text-4xl mb-3">👥</p>
+          <p className="text-4xl mb-3"><AppIcon e="👥" /></p>
           <p className="text-sm">No members found for this trip.</p>
         </div>
       )}
@@ -796,7 +797,7 @@ export default function AdminShareCollection() {
                 style={{ boxShadow: `0 0 18px ${glow}` }}>
                 <div className="flex items-center justify-between mb-0.5">
                   <p className="text-[10px] text-slate-500 uppercase tracking-wide">{label}</p>
-                  <span className="text-xs opacity-70">{icon}</span>
+                  <span className="text-xs opacity-70"><Glyph value={icon} /></span>
                 </div>
                 <p className={`text-base font-bold ${cls}`}>{val}</p>
                 {sub && <p className="text-[10px] text-slate-500 mt-0.5">{sub}</p>}

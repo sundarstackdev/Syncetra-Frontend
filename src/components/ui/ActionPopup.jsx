@@ -1,3 +1,4 @@
+import { AppIcon } from "./AppIcon";
 /**
  * Centered success / error popup for master create, edit, and update actions.
  */
@@ -35,7 +36,7 @@ export default function ActionPopup({
           className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full text-2xl font-bold
             ${isSuccess ? "bg-emerald-950 text-emerald-400" : "bg-red-950 text-red-400"}`}
         >
-          {isSuccess ? "✓" : "✕"}
+          {isSuccess ? <AppIcon e="✓" /> : <AppIcon e="✕" />}
         </div>
         <p
           id="action-popup-title"

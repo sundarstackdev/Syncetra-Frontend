@@ -7,6 +7,7 @@ import { login, register, forgotPassword, resetPassword } from "../../services/a
 import { ROLES } from "../../constants/enum";
 import { SyncetraBrand } from "../../components/brand/SyncetraLogo";
 import SyncetraLoader from "../../components/ui/SyncetraLoader";
+import { AppIcon } from "../../components/ui/AppIcon";
 
 const INTRO_CINEMATIC = "/intro-styles/cinematic";
 const introAfterAuth = (destination) => ({
@@ -226,7 +227,7 @@ function SolarBurstRegPopup({ devSetupUrl, onClose }) {
           <button onClick={onClose}
             className="inline-flex items-center gap-2 px-7 py-2.5 rounded-xl text-sm font-bold text-stone-900 transition-all"
             style={{ background: "linear-gradient(135deg,#fbbf24,#f97316)", boxShadow: "0 0 24px rgba(245,158,11,0.45), 0 4px 12px rgba(249,115,22,0.3)", animation: "sb-fade-up 0.5s ease 0.9s both", opacity: 0 }}>
-            🌟 Back to Sign In
+            <AppIcon e="🌟" /> Back to Sign In
           </button>
         </div>
       </div>
@@ -279,7 +280,7 @@ function ForgotPasswordFlow({ onBack }) {
   if (step === "done") {
     return (
       <div className="text-center space-y-4 py-4 animate-slide-up">
-        <div className="text-4xl">✅</div>
+        <div className="text-4xl"><AppIcon e="✅" /></div>
         <p className="text-green-400 font-semibold text-sm">Password reset successfully!</p>
         <p className="text-slate-400 text-xs">You can now sign in with your new password.</p>
         <button type="button" onClick={onBack} className="text-orange-400 text-sm font-semibold hover:underline">
@@ -417,10 +418,10 @@ export default function Login() {
       postLoginNavRef.current = true;
       dispatch(SET_USER_INFO(session));
       const dest = isAdminRole(session?.user?.role) ? "/admin/dashboard" : "/user/dashboard";
-      // "Welcome To Syncetra" cinematic intro — disabled. Go to the trip intro
-      // (it skips itself when there is no active/upcoming trip), then the dashboard.
-      // navigate(INTRO_CINEMATIC, { replace: true, state: introAfterAuth(dest) });
-      navigate("/trip-intro", { replace: true, state: { destination: dest } });
+      // Intros disabled for a fast login — go straight to the dashboard.
+      // (Welcome intro)  navigate(INTRO_CINEMATIC, { replace: true, state: introAfterAuth(dest) });
+      // (Trip intro, ~12s) navigate("/trip-intro", { replace: true, state: { destination: dest } });
+      navigate(dest, { replace: true });
     } catch (err) {
       setError(err.message);
       setLoading(false);

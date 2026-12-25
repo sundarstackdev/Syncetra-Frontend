@@ -1,4 +1,5 @@
 import ZoomableImage from "../ui/ZoomableImage";
+import { AppIcon } from "../ui/AppIcon";
 
 const fmt = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 
@@ -32,7 +33,7 @@ export default function SponsorWall({ sponsors = [], onPreview }) {
     <div className="mt-3">
       <style>{KF}</style>
       <p className="text-[10px] font-semibold text-amber-300/80 uppercase tracking-widest mb-2 flex items-center gap-1.5">
-        <span>🏆</span> Sponsors
+        <span><AppIcon e="🏆" /></span> Sponsors
       </p>
       <div className="flex gap-2.5 overflow-x-auto pb-1 -mx-1 px-1" style={{ scrollbarWidth: "thin" }}>
         {ranked.map((sp, i) => {
@@ -58,7 +59,7 @@ export default function SponsorWall({ sponsors = [], onPreview }) {
                     {sp.imageUrl ? (
                       <ZoomableImage src={sp.imageUrl} alt={sp.sponsorName} className="w-full h-full object-cover" disabled />
                     ) : (
-                      <span className="text-base">🏢</span>
+                      <span className="text-base"><AppIcon e="🏢" /></span>
                     )}
                   </div>
                 </div>

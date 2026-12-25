@@ -13,6 +13,7 @@ import HotelDetailModal, {
   GlowStat,
   nightsBetween,
 } from "../../../components/hotels/HotelDetailModal";
+import { AppIcon } from "../../../components/ui/AppIcon";
 
 /* ─── HotelListItem ───────────────────────────────────────────────────────────── */
 function HotelListItem({ hotel, onView }) {
@@ -30,7 +31,7 @@ function HotelListItem({ hotel, onView }) {
           {cover ? (
             <ZoomableImage src={cover} alt={hotel.hotelName} className="w-full h-full object-cover" />
           ) : (
-            <div className="w-full h-full bg-slate-800 flex items-center justify-center text-3xl">🏨</div>
+            <div className="w-full h-full bg-slate-800 flex items-center justify-center text-3xl"><AppIcon e="🏨" /></div>
           )}
         </div>
       </div>
@@ -42,7 +43,7 @@ function HotelListItem({ hotel, onView }) {
             <h3 className="font-bold text-slate-100 text-base sm:text-lg truncate">{hotel.hotelName}</h3>
             <PaymentStatusBadge hotel={hotel} />
           </div>
-          {hotel.locationName && <p className="text-xs text-slate-500 mt-0.5 truncate">📍 {hotel.locationName}</p>}
+          {hotel.locationName && <p className="text-xs text-slate-500 mt-0.5 truncate"><AppIcon e="📍" /> {hotel.locationName}</p>}
 
           <div className="flex flex-wrap gap-2 mt-3">
             <GlowStat icon="🌙" label="Nights" value={nights || "—"} color="6,182,212" />
@@ -95,7 +96,7 @@ export default function UserHotels() {
       {selectedTripId && (
         items.length === 0 ? (
           <div className="text-center py-14 text-slate-500">
-            <p className="text-4xl mb-3">🏨</p>
+            <p className="text-4xl mb-3"><AppIcon e="🏨" /></p>
             <p className="text-sm">No hotels booked for this trip yet.</p>
           </div>
         ) : (

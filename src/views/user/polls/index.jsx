@@ -13,6 +13,7 @@ import { useAppSelector } from "../../../hooks";
 import { getUserPolls, votePoll } from "../../../services/polls";
 import { useOnlineReload } from "../../../hooks/useOnlineReload";
 import { useTrip } from "../../../context/TripContext";
+import { AppIcon } from "../../../components/ui/AppIcon";
 
 // ─── Animation styles ─────────────────────────────────────────────────────────
 function PollAnimStyles() {
@@ -302,7 +303,7 @@ function VoteSuccessOverlay({ onDone }) {
       <div
         className="relative w-full max-w-sm mx-4 overflow-hidden rounded-3xl text-center"
         style={{
-          background: "linear-gradient(160deg,#0f0515 0%,#05010a 100%)",
+          background: "linear-gradient(160deg,#ffffff,#fff7ed)",
           border: "1px solid rgba(168,85,247,0.35)",
           boxShadow:
             "0 0 60px rgba(168,85,247,0.18), 0 30px 80px rgba(0,0,0,0.8)",
@@ -673,7 +674,7 @@ function PollViewModal({ poll, userId, trips, onClose }) {
                 </span>
                 {hasVoted && (
                   <span className="text-[10px] bg-emerald-950/60 text-emerald-400 border border-emerald-700/40 px-2 py-0.5 rounded-full">
-                    ✓ You Voted
+                    <AppIcon e="✓" /> You Voted
                   </span>
                 )}
               </div>
@@ -779,7 +780,7 @@ function PollViewModal({ poll, userId, trips, onClose }) {
             <p className="poll-highlight-line font-semibold leading-snug">
               {isClosed && poll.pollStatus === "completed" ? (
                 <>
-                  <span className="text-lg">🏆 </span>
+                  <span className="text-lg"><AppIcon e="🏆" /> </span>
                   <span className="poll-winner-gradient font-bold">
                     Winner{leadingOpts.length > 1 ? "s" : ""}:{" "}
                     {leadingOpts.map((o) => o.label).join(", ")}
@@ -787,7 +788,7 @@ function PollViewModal({ poll, userId, trips, onClose }) {
                 </>
               ) : (
                 <>
-                  <span className="text-lg">⚡ </span>
+                  <span className="text-lg"><AppIcon e="⚡" /> </span>
                   <span className="poll-leading-gradient font-bold">
                     Leading: {leadingOpts.map((o) => o.label).join(", ")}
                   </span>
@@ -830,10 +831,10 @@ function PollViewModal({ poll, userId, trips, onClose }) {
                 const barGradient = isWinner
                   ? "linear-gradient(90deg,#92400e,#f59e0b,#fde047,#f59e0b)"
                   : isLeading && !isClosed
-                    ? "linear-gradient(90deg,#065f46,#f97316,#c2410c)"
+                    ? "linear-gradient(90deg,#f59e0b,#f97316,#c2410c)"
                     : isVoted
-                      ? "linear-gradient(90deg,#065f46,#047857)"
-                      : "linear-gradient(90deg,#334155,#475569)";
+                      ? "linear-gradient(90deg,#f97316,#ea580c)"
+                      : "linear-gradient(90deg,#d6c7b4,#b8a78f)";
 
                 return (
                   <div
@@ -868,20 +869,20 @@ function PollViewModal({ poll, userId, trips, onClose }) {
                                   }
                             }
                           >
-                            {isVoted ? "✓" : i + 1}
+                            {isVoted ? <AppIcon e="✓" /> : i + 1}
                           </span>
                           {/* Gradient label */}
                           <span className="text-sm font-bold leading-snug break-words min-w-0 tracking-wide">
                             {isWinner ? (
                               <>
-                                <span className="text-base">🏆 </span>
+                                <span className="text-base"><AppIcon e="🏆" /> </span>
                                 <span className="poll-winner-gradient">
                                   {o.label}
                                 </span>
                               </>
                             ) : isLeading && totalVotes > 0 && !isClosed ? (
                               <>
-                                <span className="text-base">⚡ </span>
+                                <span className="text-base"><AppIcon e="⚡" /> </span>
                                 <span className="poll-leading-gradient">
                                   {o.label}
                                 </span>
@@ -1076,7 +1077,7 @@ function PollCard({ poll, userId, trips, onVoteConfirm, onView, index }) {
               )}
               {hasVoted && (
                 <span className="text-[10px] bg-emerald-950/60 text-emerald-400 border border-emerald-700/40 px-2 py-0.5 rounded-full">
-                  ✓ Voted
+                  <AppIcon e="✓" /> Voted
                 </span>
               )}
             </div>
@@ -1125,7 +1126,7 @@ function PollCard({ poll, userId, trips, onVoteConfirm, onView, index }) {
           <p className="poll-highlight-line font-semibold leading-snug">
             {isClosed && poll.pollStatus === "completed" ? (
               <>
-                <span className="text-base">🏆 </span>
+                <span className="text-base"><AppIcon e="🏆" /> </span>
                 <span className="poll-winner-gradient font-bold">
                   Winner{leadingOpts.length > 1 ? "s" : ""}: {leadingLabels}
                 </span>
@@ -1142,7 +1143,7 @@ function PollCard({ poll, userId, trips, onVoteConfirm, onView, index }) {
               </>
             ) : (
               <>
-                <span className="text-base">⚡ </span>
+                <span className="text-base"><AppIcon e="⚡" /> </span>
                 <span className="poll-leading-gradient font-bold">
                   Leading: {leadingLabels}
                 </span>
@@ -1172,9 +1173,9 @@ function PollCard({ poll, userId, trips, onVoteConfirm, onView, index }) {
             const barFill = isWinner
               ? "linear-gradient(90deg,#92400e,#f59e0b,#fde047,#f59e0b)"
               : isLeading && !isClosed
-              ? "linear-gradient(90deg,#065f46,#f97316,#c2410c)"
+              ? "linear-gradient(90deg,#f59e0b,#f97316,#c2410c)"
               : isVoted
-              ? "linear-gradient(90deg,#065f46,#047857)"
+              ? "linear-gradient(90deg,#f97316,#ea580c)"
               : `linear-gradient(90deg,${accentColor}99,${accentColor})`;
             const barGlow = isWinner
               ? "0 0 8px rgba(245,158,11,0.55)"
@@ -1202,17 +1203,17 @@ function PollCard({ poll, userId, trips, onVoteConfirm, onView, index }) {
                           }
                     }
                   >
-                    {isVoted ? "✓" : i + 1}
+                    {isVoted ? <AppIcon e="✓" /> : i + 1}
                   </span>
                   <span className="text-sm font-bold leading-snug min-w-0 break-words flex-1 tracking-wide">
                     {isWinner ? (
                       <>
-                        <span>🏆 </span>
+                        <span><AppIcon e="🏆" /> </span>
                         <span className="poll-winner-gradient">{opt.label}</span>
                       </>
                     ) : isLeading && totalVotes > 0 && !isClosed ? (
                       <>
-                        <span>⚡ </span>
+                        <span><AppIcon e="⚡" /> </span>
                         <span className="poll-leading-gradient">{opt.label}</span>
                       </>
                     ) : (
@@ -1322,7 +1323,7 @@ export default function UserPolls() {
         <SyncetraLoader className="py-16" />
       ) : polls.length === 0 ? (
         <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-10 flex flex-col items-center gap-3">
-          <span className="text-5xl opacity-30">🗳️</span>
+          <span className="text-5xl opacity-30"><AppIcon e="🗳" /></span>
           <p className="text-slate-400 text-sm">
             No polls available right now.
           </p>

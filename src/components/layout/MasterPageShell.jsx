@@ -1,3 +1,4 @@
+import { Glyph } from "../ui/AppIcon";
 /**
  * Full-width shell for admin "master" list pages (Trips, Groups, Members, etc.)
  */
@@ -36,7 +37,7 @@ export function MasterListItem({ children, className = "" }) {
 export function MasterListEmpty({ icon = "📋", message, children }) {
   return (
     <div className="w-full bg-slate-900/60 border border-slate-800 rounded-2xl p-10 flex flex-col items-center gap-3 text-center">
-      <span className="text-5xl opacity-30">{icon}</span>
+      <span className="text-5xl opacity-30"><Glyph value={icon} /></span>
       {message && <p className="text-slate-400 text-sm">{message}</p>}
       {children}
     </div>

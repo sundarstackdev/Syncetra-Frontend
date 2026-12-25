@@ -13,6 +13,7 @@ import { useAppSelector } from "../../../hooks";
 import { useOnlineReload } from "../../../hooks/useOnlineReload";
 import { ROLES } from "../../../constants/enum";
 import { deletePendingItem, updatePendingItem } from "../../../utils/offlinePendingOps";
+import { AppIcon, Glyph } from "../../../components/ui/AppIcon";
 
 function PendingBadge() {
   return (
@@ -467,7 +468,7 @@ export default function AdminExpenses() {
                 {/* Share Collection pool */}
                 <div className="relative rounded-2xl overflow-hidden border border-blue-500/30 bg-slate-900/80 p-4">
                   <div className="flex items-center justify-between mb-2">
-                    <p className="text-[10px] font-semibold text-blue-400 uppercase tracking-widest">💳 Share Collection</p>
+                    <p className="text-[10px] font-semibold text-blue-400 uppercase tracking-widest"><AppIcon e="💳" /> Share Collection</p>
                     <span className={`text-[10px] font-black ${sharePct >= 90 ? "text-red-400" : "text-blue-400"}`}>{sharePct}%</span>
                   </div>
                   <p className="text-xl font-black text-slate-100">{fmt(totalCollected)}</p>
@@ -490,7 +491,7 @@ export default function AdminExpenses() {
                 {/* Sponsor Fund pool */}
                 <div className="relative rounded-2xl overflow-hidden border border-violet-500/30 bg-slate-900/80 p-4">
                   <div className="flex items-center justify-between mb-2">
-                    <p className="text-[10px] font-semibold text-violet-400 uppercase tracking-widest">🏢 Sponsor Fund</p>
+                    <p className="text-[10px] font-semibold text-violet-400 uppercase tracking-widest"><AppIcon e="🏢" /> Sponsor Fund</p>
                     <span className={`text-[10px] font-black ${sponsorPct >= 90 ? "text-red-400" : "text-violet-400"}`}>{sponsorPct}%</span>
                   </div>
                   <p className="text-xl font-black text-slate-100">{fmt(totalSponsor)}</p>
@@ -517,7 +518,7 @@ export default function AdminExpenses() {
                 <div className="space-y-2">
                   {shareCollectionRemaining < 0 && (
                     <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-red-950/40 border border-red-700/50">
-                      <span className="text-xl shrink-0">⚠️</span>
+                      <span className="text-xl shrink-0"><AppIcon e="⚠" /></span>
                       <p className="text-sm text-red-300">
                         <span className="font-bold">Share Collection is {fmt(Math.abs(shareCollectionRemaining))} over</span>
                         <span className="text-red-400/80"> — spending exceeds what's been collected from members.</span>
@@ -526,7 +527,7 @@ export default function AdminExpenses() {
                   )}
                   {sponsorRemaining < 0 && (
                     <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-red-950/40 border border-red-700/50">
-                      <span className="text-xl shrink-0">⚠️</span>
+                      <span className="text-xl shrink-0"><AppIcon e="⚠" /></span>
                       <p className="text-sm text-red-300">
                         <span className="font-bold">Sponsor Fund is {fmt(Math.abs(sponsorRemaining))} over</span>
                         <span className="text-red-400/80"> — spending exceeds total sponsor contributions.</span>
@@ -614,7 +615,7 @@ export default function AdminExpenses() {
           {/* ── Expense list ── */}
           {items.length === 0 ? (
             <div className="text-center py-10 text-slate-500">
-              <p className="text-3xl mb-2">💸</p>
+              <p className="text-3xl mb-2"><AppIcon e="💸" /></p>
               <p className="text-sm">No expenses recorded yet.</p>
             </div>
           ) : (
@@ -632,7 +633,7 @@ export default function AdminExpenses() {
                   >
                     {/* Row 1 — category icon + name/note + amount */}
                     <div className="flex items-center gap-3">
-                      <span className="text-xl shrink-0">{icon}</span>
+                      <span className="text-xl shrink-0"><Glyph value={icon} /></span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
                           <p className="text-sm font-medium text-slate-200 capitalize">{x.category || "Other"}</p>

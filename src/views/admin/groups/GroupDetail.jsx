@@ -13,6 +13,7 @@ import {
 import { getMembers } from "../../../services/users";
 import { useTrip } from "../../../context/TripContext";
 import ZoomableImage from "../../../components/ui/ZoomableImage";
+import { AppIcon } from "../../../components/ui/AppIcon";
 
 const TRIP_LINK_BADGE = {
   planned: "bg-blue-600/20 text-blue-400 border-blue-700/40 shadow-[0_0_14px_rgba(251,191,36,0.28)]",
@@ -39,7 +40,7 @@ function GroupTripCover({ trip }) {
             <span
               className={`inline-flex items-center gap-1.5 text-[10px] font-semibold px-2.5 py-1 rounded-full border capitalize mb-2 ${linkBadge}`}
             >
-              <span>✈️</span>
+              <span><AppIcon e="✈" /></span>
               {trip.tripName}
               <span className="opacity-70 font-normal">· {trip.status || "planned"}</span>
             </span>
@@ -50,12 +51,12 @@ function GroupTripCover({ trip }) {
           <span
             className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border capitalize ${linkBadge}`}
           >
-            <span>✈️</span>
+            <span><AppIcon e="✈" /></span>
             {trip.tripName}
             <span className="opacity-70 font-normal">· {trip.status || "planned"}</span>
           </span>
           <div className="rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-950 min-h-[11rem] flex flex-col items-center justify-center gap-2">
-            <span className="text-5xl opacity-40">✈️</span>
+            <span className="text-5xl opacity-40"><AppIcon e="✈" /></span>
             <p className="text-sm text-slate-400">{trip.tripName}</p>
           </div>
         </>
@@ -161,7 +162,7 @@ function UserPicker({ users, selectedUsers, onAdd, onRemove }) {
                   className="ml-0.5 w-4 h-4 rounded-full flex items-center justify-center text-slate-100/60 hover:text-slate-100 hover:bg-slate-100/10 transition-colors text-[11px] leading-none"
                   title="Remove"
                 >
-                  ✕
+                  <AppIcon e="✕" />
                 </button>
               </span>
             );
@@ -201,7 +202,7 @@ function UserPicker({ users, selectedUsers, onAdd, onRemove }) {
         <ul className="absolute z-40 left-0 right-0 top-full mt-1 max-h-56 overflow-y-auto bg-slate-900 border border-slate-700/80 rounded-2xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] shadow-black/40 divide-y divide-slate-800/60">
           {filtered.length === 0 ? (
             <li className="flex items-center gap-3 px-4 py-4 text-slate-500 text-sm">
-              <span className="text-xl">🔍</span>
+              <span className="text-xl"><AppIcon e="🔍" /></span>
               {query ? "No matching users found." : "Start typing to search members…"}
             </li>
           ) : (
@@ -454,7 +455,7 @@ export default function GroupDetail() {
 
       {/* ── Add member ── */}
       <div className="relative rounded-2xl overflow-hidden border border-slate-700/80"
-        style={{ background: "linear-gradient(135deg,#0f172a 60%,#0c1a2e 100%)" }}>
+        style={{ background: "linear-gradient(160deg,#ffffff,#fff7ed)" }}>
         {/* Accent top bar */}
         <div className="h-0.5 w-full" style={{ background: "linear-gradient(90deg,#f97316,#d97706,#ec4899)" }} />
 
@@ -490,7 +491,7 @@ export default function GroupDetail() {
 
             {error && (
               <div className="flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-red-950/40 border border-red-800/50 text-red-300 text-sm">
-                <span className="mt-0.5 shrink-0">⚠️</span>
+                <span className="mt-0.5 shrink-0"><AppIcon e="⚠" /></span>
                 <span>{error}</span>
               </div>
             )}

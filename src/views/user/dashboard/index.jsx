@@ -9,6 +9,7 @@ import SelectedTripCard from "../../../components/trip/SelectedTripCard";
 import AlarmStatusPieChart from "../../../components/dashboard/AlarmStatusPieChart";
 import { tripPhase, phaseBadge } from "../../../components/trip/tripUtils";
 import StatCard from "../../../components/ui/StatCard";
+import { AppIcon } from "../../../components/ui/AppIcon";
 
 /* ── Trip stat card ───────────────────────────────────────────────────────── */
 const VARIANT_TONE = { total: "total", active: "active", upcoming: "upcoming", gold: "gold" };
@@ -114,7 +115,7 @@ export default function UserDashboard() {
       {data?.activeAlarm && (
         <div className="rounded-2xl p-4 sm:p-5 border border-red-500/80"
           style={{ background: "linear-gradient(135deg,rgba(220,38,38,0.8),rgba(185,28,28,0.7))" }}>
-          <p className="font-black text-base sm:text-lg">🚨 Active alarm now</p>
+          <p className="font-black text-base sm:text-lg"><AppIcon e="🚨" /> Active alarm now</p>
           <p className="text-slate-100/90 text-sm sm:text-base">{data.activeAlarm.title}</p>
           <p className="text-xs sm:text-sm text-slate-100/70 mt-1">Open the app to enter stop code</p>
         </div>
@@ -172,7 +173,7 @@ export default function UserDashboard() {
                     <img src={t.coverImage} alt={t.tripName} className="w-14 h-10 rounded-xl object-cover shrink-0" />
                   ) : (
                     <div className="w-14 h-10 rounded-xl bg-slate-700/60 flex items-center justify-center shrink-0">
-                      <span className="text-base">✈️</span>
+                      <span className="text-base"><AppIcon e="✈" /></span>
                     </div>
                   )}
                   <span className="flex-1 text-sm font-medium text-slate-200 truncate">{t.tripName}</span>
@@ -212,7 +213,7 @@ export default function UserDashboard() {
               <ul className="space-y-1">
                 {(data.groups || []).slice(0, 5).map((g) => (
                   <li key={g._id} className="flex items-center gap-2.5 text-sm py-2.5 border-b border-[#f3e4d2] last:border-0 text-stone-700 hover:text-[#9a3412] transition-colors">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#fff1e2] text-[13px]">👥</span>
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#fff1e2] text-[13px]"><AppIcon e="👥" /></span>
                     <span className="font-medium truncate">{g.groupName}</span>
                   </li>
                 ))}

@@ -26,6 +26,7 @@ import {
   pollOptionHeaderStyle,
   pollOptionLabelStyle,
 } from "../../../components/polls/pollOptionStyles";
+import { AppIcon, Glyph } from "../../../components/ui/AppIcon";
 
 // ─── Poll animation styles ────────────────────────────────────────────────────
 function PollAnimStyles() {
@@ -205,7 +206,7 @@ function StatusBadge({ status, className = "" }) {
       {status === "open" ? (
         <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" />
       ) : (
-        <span>{meta.icon}</span>
+        <span><Glyph value={meta.icon} /></span>
       )}
       <span>{meta.label}</span>
     </span>
@@ -238,7 +239,7 @@ function StatusDropdownRow({ status }) {
           className="shrink-0 text-[12px] leading-none w-4 text-center"
           aria-hidden
         >
-          {meta.icon}
+          <Glyph value={meta.icon} />
         </span>
       )}
       <span className="truncate">{meta.label}</span>
@@ -484,7 +485,7 @@ function AnalyticsModal({ pollId, onClose }) {
                 <p className="font-semibold text-sm leading-snug">
                   {isCompleted ? (
                     <>
-                      <span className="text-base">🏆 </span>
+                      <span className="text-base"><AppIcon e="🏆" /> </span>
                       <span className="poll-winner-gradient font-bold">
                         Winner{leadingLabels.length > 1 ? "s" : ""}:{" "}
                         {leadersText}
@@ -492,7 +493,7 @@ function AnalyticsModal({ pollId, onClose }) {
                     </>
                   ) : (
                     <>
-                      <span className="text-base">⚡ </span>
+                      <span className="text-base"><AppIcon e="⚡" /> </span>
                       <span className="poll-leading-gradient font-bold">
                         Leading: {leadersText}
                       </span>
@@ -509,8 +510,8 @@ function AnalyticsModal({ pollId, onClose }) {
                 const barGradient = isLeadingOpt
                   ? isCompleted
                     ? "linear-gradient(90deg,#92400e,#f59e0b,#fde047,#f59e0b)"
-                    : "linear-gradient(90deg,#065f46,#f97316,#c2410c)"
-                  : "linear-gradient(90deg,#334155,#475569)";
+                    : "linear-gradient(90deg,#f59e0b,#f97316,#c2410c)"
+                  : "linear-gradient(90deg,#d6c7b4,#b8a78f)";
 
                 return (
                   <div
@@ -1072,7 +1073,7 @@ function EditPollModal({ poll, trips, onClose, onSaved, isSuperAdmin }) {
           )}
           {!canEditOptions && (
             <div className="rounded-lg bg-amber-950/20 border border-amber-700/30 px-3 py-2 text-xs text-amber-400/90">
-              ⚠ Option labels are locked because votes have been recorded. You
+              <AppIcon e="⚠" /> Option labels are locked because votes have been recorded. You
               can still edit the title, question, and poll type/trip assignment.
             </div>
           )}
@@ -1560,7 +1561,7 @@ function PollCard({
               <p className="poll-highlight-line mt-5 mb-8 font-semibold leading-snug">
                 <span className="inline">
                   <span className="text-base" aria-hidden>
-                    ⚡{" "}
+                    <AppIcon e="⚡" />{" "}
                   </span>
                   <span className="poll-leading-gradient font-bold">
                     Leading: {leadingLabels}
@@ -1575,7 +1576,7 @@ function PollCard({
               <p className="poll-highlight-line mt-5 mb-8 font-semibold leading-snug">
                 <span className="inline">
                   <span className="text-base" aria-hidden>
-                    🏆{" "}
+                    <AppIcon e="🏆" />{" "}
                   </span>
                   <span className="poll-winner-gradient font-bold">
                     Winner{leadingOpts.length > 1 ? "s" : ""}: {leadingLabels}
@@ -1635,14 +1636,14 @@ function PollCard({
                         <span className="text-sm font-bold leading-snug min-w-0 break-words flex-1 tracking-wide">
                           {isLeading && status === "completed" ? (
                             <>
-                              <span>🏆 </span>
+                              <span><AppIcon e="🏆" /> </span>
                               <span className="poll-winner-gradient">
                                 {o.label}
                               </span>
                             </>
                           ) : isLeading ? (
                             <>
-                              <span>⚡ </span>
+                              <span><AppIcon e="⚡" /> </span>
                               <span className="poll-leading-gradient">
                                 {o.label}
                               </span>

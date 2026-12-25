@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { MapContainer, TileLayer, Marker, useMapEvents, useMap } from "react-leaflet";
 import L from "leaflet";
+import { AppIcon } from "../ui/AppIcon";
 import "leaflet/dist/leaflet.css";
 
 /* ── Custom pin icon (no image dependency) ────────────────────────────────── */
@@ -132,7 +133,7 @@ export default function LocationPicker({ value, onChange }) {
       {/* Search input */}
       <div className="relative">
         <div className="relative">
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none">🔍</span>
+          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none"><AppIcon e="🔍" /></span>
           <input
             type="text"
             value={query}
@@ -220,7 +221,7 @@ export default function LocationPicker({ value, onChange }) {
       {/* Selected location preview */}
       {value && (
         <div className="flex items-start gap-3 px-3.5 py-3 rounded-xl bg-emerald-900/20 border border-emerald-700/30 animate-fade-in">
-          <span className="text-emerald-400 text-lg shrink-0 mt-0.5">📍</span>
+          <span className="text-emerald-400 text-lg shrink-0 mt-0.5"><AppIcon e="📍" /></span>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-semibold text-slate-100 truncate">{value.name.split(",")[0]}</p>
             <p className="text-xs text-slate-400 mt-0.5 truncate">{value.name}</p>

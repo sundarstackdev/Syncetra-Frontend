@@ -6,6 +6,7 @@ import { SyncetraBrand, LOGO_ICON } from "../brand/SyncetraLogo";
 import ProfileDropdown from "../profile/ProfileDropdown";
 import TaskNotificationPopup from "../task-notification/TaskNotificationPopup";
 import { useOffline } from "../../context/OfflineContext";
+import { AppIcon, Glyph } from "../ui/AppIcon";
 
 function ChevronLeft() {
   return (
@@ -28,17 +29,17 @@ const TOGGLE_BTN =
   "bg-white hover:bg-[#fff1e2] border border-[#f5c4a1] text-[#c2410c] " +
   "shadow-[0_2px_8px_-3px_rgba(124,45,18,0.35)] hover:scale-110 transition-all duration-200";
 
-// Side-menu rows — glass chips on a warm cream wash; the current page is a solid
-// deep-orange pill with an amber edge. Every row carries a transparent 3px left
-// border so toggling active/inactive never shifts the label.
+// Side-menu rows — no heavy fills, so the travel artwork stays visible behind the
+// menu. Each row = a small white icon chip + a label with a soft white halo for
+// legibility. The current page is a solid deep-orange pill.
 const NAV_BASE =
-  "flex items-center gap-3 px-3 py-2.5 rounded-xl border-l-[3px] text-[13.5px] font-semibold transition-all duration-200";
+  "group flex items-center gap-3 pl-2 pr-3 py-1.5 rounded-xl text-[13.5px] font-semibold transition-all duration-200";
 const NAV_ACTIVE =
-  "border-[#f59e0b] bg-gradient-to-r from-[#d9580f] to-[#ee7a2a] text-white " +
-  "shadow-[0_6px_14px_-8px_rgba(194,65,12,0.55)]";
+  "bg-[#c2410c] text-white shadow-[0_8px_16px_-8px_rgba(124,45,18,0.7)]";
 const NAV_IDLE =
-  "border-transparent bg-white/75 backdrop-blur-[3px] text-stone-800 shadow-[0_1px_4px_-2px_rgba(124,45,18,0.25)] " +
-  "hover:bg-white hover:text-[#9a3412] hover:border-[#fb923c]";
+  "text-stone-900 bg-white/30 [text-shadow:0_0_6px_rgba(255,255,255,1),0_0_3px_rgba(255,255,255,1),0_0_10px_rgba(255,255,255,0.8)] hover:bg-white/65 hover:text-[#9a3412]";
+const ICON_CHIP =
+  "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[17px] transition-colors";
 
 export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
   const { userInfo } = useAppSelector((s) => s.user);
@@ -61,8 +62,7 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
 
         {/* Background artwork — travel scene; a light wash keeps chips/labels legible */}
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <img src="/sidebar-bg.webp" alt="" className="h-full w-full object-cover object-center saturate-[.72]" />
-          <div className="absolute inset-0 bg-white/30" />
+          <img src="/sidebar-bg.webp" alt="" className="h-full w-full object-cover object-center saturate-[.9]" />
         </div>
 
 
@@ -99,10 +99,11 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
           )}
         </div>
 
-        <nav className="relative z-10 flex-1 min-h-0 p-3 space-y-1 overflow-y-auto overscroll-contain sidebar-scroll">
+        <nav className="relative z-10 flex-1 min-h-0 px-3 pb-4 pt-1 space-y-1.5 overflow-y-auto overscroll-contain sidebar-scroll">
           {menuItems.map((item) => (
             <NavLink
               key={item.path}
+              title={collapsed ? item.label : undefined}
               to={`${base}${item.path}`}
               end
               onClick={() => setMobileMenuOpen(false)}
@@ -110,8 +111,14 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
                 `${NAV_BASE} ${isActive ? NAV_ACTIVE : NAV_IDLE}`
               }
             >
-              <span className="text-lg w-6 text-center shrink-0">{item.icon}</span>
-              {!collapsed && <span className="truncate">{item.label}</span>}
+              {({ isActive }) => (
+                <>
+                  <span className={`${ICON_CHIP} ${isActive ? "bg-white/20 text-white" : "bg-white/85 text-[#c2410c] shadow-sm group-hover:bg-white"}`}>
+                    <Glyph value={item.icon} />
+                  </span>
+                  {!collapsed && <span className="truncate">{item.label}</span>}
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
@@ -119,7 +126,7 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
 
       <div className="flex-1 flex flex-col min-w-0 w-full h-full">
         <header className={`relative h-16 border-b border-[#f1d9bf] flex items-center px-4 sm:px-6 bg-[linear-gradient(90deg,#e3f0fa_0%,#f3f4f1_30%,#fff3e2_62%,#fde2c3_100%)] shadow-[0_6px_20px_-12px_rgba(124,45,18,0.35)] shrink-0 z-30`}>
-          <button type="button" onClick={() => setMobileMenuOpen(true)} className="sm:hidden mr-3 p-2 rounded-lg bg-white/80 text-[#9a3412] hover:bg-white border border-[#f5c4a1]">☰</button>
+          <button type="button" onClick={() => setMobileMenuOpen(true)} className="sm:hidden mr-3 p-2 rounded-lg bg-white/80 text-[#9a3412] hover:bg-white border border-[#f5c4a1]"><AppIcon e="☰" /></button>
           <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/80 text-[#9a3412] border border-[#f5c4a1] tracking-wide shadow-sm">
             {isSuperAdmin ? "Super Admin" : isAdminSide ? "Administrator" : "Member"}
           </span>

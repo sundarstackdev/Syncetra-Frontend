@@ -1,3 +1,4 @@
+import { Glyph } from "./AppIcon";
 /**
  * Clean KPI tile — white card, soft tinted icon chip, coloured accent edge.
  * Used on the admin / member dashboards.
@@ -30,7 +31,7 @@ export default function StatCard({ label, value, icon, tone = "total", live = fa
               Live
             </span>
           )}
-          <span className={`flex h-11 w-11 items-center justify-center rounded-xl text-2xl ring-1 ${t.chip}`}>{icon}</span>
+          <span className={`flex h-11 w-11 items-center justify-center rounded-xl text-2xl ring-1 ${t.chip}`}><Glyph value={icon} /></span>
         </div>
       </div>
     </div>

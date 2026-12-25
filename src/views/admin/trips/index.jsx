@@ -18,6 +18,7 @@ import MasterPageShell, {
 } from "../../../components/layout/MasterPageShell";
 import AdminTaskManager from "../../../components/task-manager/AdminTaskManager";
 import LocationPicker from "../../../components/location-picker/LocationPicker";
+import { AppIcon, Glyph } from "../../../components/ui/AppIcon";
 
 // ─── Trip types ───────────────────────────────────────────────────────────────
 const TRIP_TYPES = [
@@ -532,7 +533,7 @@ function CoverImagePicker({ preview, onPreview, onChange, onError, error }) {
           </div>
         ) : (
           <label className="w-20 h-20 rounded-xl border-2 border-dashed border-slate-700 hover:border-emerald-600 flex flex-col items-center justify-center cursor-pointer transition-colors bg-slate-950 shrink-0">
-            <span className="text-xl mb-0.5">🖼️</span>
+            <span className="text-xl mb-0.5"><AppIcon e="🖼" /></span>
             <span className="text-[10px] text-slate-500">Add photo</span>
             <input
               ref={ref}
@@ -593,7 +594,7 @@ function EpassThumb({ src, size = "sm" }) {
   if (!src || failed) {
     return (
       <div className={`${dims} rounded-xl bg-red-950/40 border border-red-800/50 flex items-center justify-center ${iconSize} shrink-0`}>
-        📄
+        <AppIcon e="📄" />
       </div>
     );
   }
@@ -881,7 +882,7 @@ function TripForm({ initialTrip, onSubmit, onCancel, saving }) {
       {/* Location picker */}
       <div className="rounded-xl border border-slate-700/60 bg-slate-900/40 p-3.5">
         <div className="flex items-center gap-2 mb-2.5">
-          <span className="text-base">📍</span>
+          <span className="text-base"><AppIcon e="📍" /></span>
           <p className="text-xs font-semibold text-slate-300 uppercase tracking-wide">
             Trip Location
           </p>
@@ -939,7 +940,7 @@ function TripStatusText({ type, compact = false }) {
   if (compact) {
     return (
       <div className="mt-2 inline-flex items-center gap-2 px-3 py-1.5 rounded-full" style={{ border, background: bg }}>
-        <span className="text-sm leading-none">{icon}</span>
+        <span className="text-sm leading-none"><Glyph value={icon} /></span>
         <span style={{ ...shimmer, fontSize: "0.72rem" }}>{text}</span>
       </div>
     );
@@ -947,7 +948,7 @@ function TripStatusText({ type, compact = false }) {
 
   return (
     <div className="rounded-2xl p-5 flex items-center gap-4" style={{ border, background: `linear-gradient(135deg,${bg} 0%,rgba(255,255,255,0.9) 100%)` }}>
-      <span className="text-3xl leading-none">{icon}</span>
+      <span className="text-3xl leading-none"><Glyph value={icon} /></span>
       <div>
         <p className="text-[10px] uppercase tracking-widest text-slate-500 mb-1.5 font-semibold">Trip Status</p>
         <span style={{ ...shimmer, fontSize: "1.4rem" }}>{text}</span>
@@ -1121,7 +1122,7 @@ function TripCreationSuccessPopup({ data, onClose }) {
         <div
           className="card-enter relative w-full max-w-md rounded-3xl overflow-hidden my-auto"
           style={{
-            background: "linear-gradient(145deg, #0b1120, #141e30, #0f172a)",
+            background: "linear-gradient(160deg,#ffffff,#fff7ed)",
             border: `1px solid rgba(${tripType.glow}, 0.45)`,
             boxShadow: `0 0 80px rgba(${tripType.glow}, 0.3), 0 0 160px rgba(${tripType.glow}, 0.1), 0 40px 100px rgba(0,0,0,0.7)`,
             opacity: closing ? 0 : 1,
@@ -1183,7 +1184,7 @@ function TripCreationSuccessPopup({ data, onClose }) {
                   filter: `drop-shadow(0 0 28px rgba(${tripType.glow}, 0.85))`,
                 }}
               >
-                🎉
+                <AppIcon e="🎉" />
               </span>
             </div>
 
@@ -1218,7 +1219,7 @@ function TripCreationSuccessPopup({ data, onClose }) {
                     boxShadow: `0 0 45px rgba(${tripType.glow}, 0.3), 0 0 80px rgba(${tripType.glow}, 0.12)`,
                   }}
                 >
-                  {tripType.icon}
+                  <Glyph value={tripType.icon} />
                 </div>
               </div>
             )}
@@ -1234,7 +1235,7 @@ function TripCreationSuccessPopup({ data, onClose }) {
                   boxShadow: `0 0 14px rgba(${tripType.glow}, 0.2)`,
                 }}
               >
-                <span>{tripType.icon}</span>
+                <span><Glyph value={tripType.icon} /></span>
                 <span>{tripType.label}</span>
               </span>
             </div>
@@ -1305,7 +1306,7 @@ function TripCreationSuccessPopup({ data, onClose }) {
             {/* ── Dates row ── */}
             {(data.startDate || data.endDate) && (
               <div className="slide-up-4 flex justify-center gap-4 mb-5 text-xs text-slate-400">
-                {data.startDate && <span>📅 {fmtDate(data.startDate)}</span>}
+                {data.startDate && <span><AppIcon e="📅" /> {fmtDate(data.startDate)}</span>}
                 {data.endDate && <span>→ {fmtDate(data.endDate)}</span>}
               </div>
             )}
@@ -1430,10 +1431,10 @@ function TripViewModal({ trip, onClose, onEdit }) {
             {trip.status}
           </span>
           <span className="inline-flex items-center gap-1 text-xs text-slate-400 bg-slate-800/60 border border-slate-700/60 px-2.5 py-1 rounded-full">
-            👥 {memberCount} member{memberCount !== 1 ? "s" : ""}
+            <AppIcon e="👥" /> {memberCount} member{memberCount !== 1 ? "s" : ""}
           </span>
           <span className="text-xs text-slate-500">
-            {tripType.icon} {tripType.label}
+            <Glyph value={tripType.icon} /> {tripType.label}
           </span>
         </div>
 
@@ -1472,7 +1473,7 @@ function TripViewModal({ trip, onClose, onEdit }) {
           {trip.isEpassTaken && (
             <div className="bg-slate-800/60 rounded-xl p-3">
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-lg">📄</span>
+                <span className="text-lg"><AppIcon e="📄" /></span>
                 <div>
                   <p className="text-sm font-medium text-slate-200">Epass Taken</p>
                   <p className="text-[11px] text-slate-500">Entry permit document(s) uploaded</p>
@@ -1599,7 +1600,7 @@ function EpassViewModal({ trip, onClose }) {
         <div
           className="card-enter relative w-full max-w-lg rounded-3xl overflow-hidden max-h-[90vh] flex flex-col"
           style={{
-            background: "linear-gradient(150deg, #0b1120, #171008, #0f172a)",
+            background: "linear-gradient(160deg,#ffffff,#fff7ed)",
             border: `1px solid rgba(${EPASS_GLOW}, 0.4)`,
             boxShadow: `0 0 70px rgba(${EPASS_GLOW}, 0.22), 0 40px 100px rgba(0,0,0,0.7)`,
             opacity: closing ? 0 : 1,
@@ -1625,7 +1626,7 @@ function EpassViewModal({ trip, onClose }) {
                 className="spin-in text-3xl inline-block shrink-0"
                 style={{ filter: `drop-shadow(0 0 14px rgba(${EPASS_GLOW}, 0.7))` }}
               >
-                📄
+                <AppIcon e="📄" />
               </span>
               <div className="min-w-0">
                 <h2
@@ -1703,17 +1704,17 @@ function TripCard({ trip, onView, onEdit, onDelete, onCoverChange, onTasks, onEp
           <div
             className="absolute inset-0 flex flex-col items-center justify-center gap-1"
             style={{
-              background: `linear-gradient(135deg, rgba(${tripType.glow},0.15) 0%, #1e293b 100%)`,
+              background: `linear-gradient(135deg, rgba(${tripType.glow},0.12) 0%, #fff7ed 100%)`,
             }}
           >
-            <span className="text-3xl opacity-50">{tripType.icon}</span>
+            <span className="text-3xl opacity-50"><Glyph value={tripType.icon} /></span>
           </div>
         )}
         <label
           title={trip.coverImage ? "Change photo" : "Add cover photo"}
           className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-black/55 opacity-0 group-hover:opacity-100 sm:group-hover:opacity-100 active:opacity-100 transition-opacity cursor-pointer z-10"
         >
-          <span className="text-slate-100 text-lg">📷</span>
+          <span className="text-slate-100 text-lg"><AppIcon e="📷" /></span>
           <span className="text-[10px] text-slate-100/80">
             {trip.coverImage ? "Change" : "Add"}
           </span>
@@ -1753,7 +1754,7 @@ function TripCard({ trip, onView, onEdit, onDelete, onCoverChange, onTasks, onEp
               </span>
             )}
             <span className="text-[10px] text-slate-500 shrink-0">
-              {tripType.icon} {tripType.label}
+              <Glyph value={tripType.icon} /> {tripType.label}
             </span>
           </div>
           <p className="text-sm text-slate-400 mb-1.5 line-clamp-2 sm:line-clamp-none leading-relaxed">
@@ -1792,7 +1793,7 @@ function TripCard({ trip, onView, onEdit, onDelete, onCoverChange, onTasks, onEp
               onClick={() => onEpass(trip)}
               className={`${actionBtn} bg-amber-900/30 hover:bg-amber-900/50 text-amber-400`}
             >
-              📄 Epass
+              <AppIcon e="📄" /> Epass
             </button>
           )}
           <button

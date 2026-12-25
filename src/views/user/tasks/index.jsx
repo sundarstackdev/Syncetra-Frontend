@@ -5,6 +5,7 @@ import { TripModuleShell } from "../../../components/trip/TripSelector";
 import { getTasks, acknowledgeTask } from "../../../services/trips";
 import { useOnlineReload } from "../../../hooks/useOnlineReload";
 import { formatDateTimeDisplay } from "../../../utils/dateTimeUtils";
+import { AppIcon } from "../../../components/ui/AppIcon";
 
 const fmtDate = (iso) => (iso ? formatDateTimeDisplay(iso) : null);
 
@@ -49,7 +50,7 @@ function TaskActionForm({ task, tripId, onDone }) {
     <div className="border-t border-slate-700/40 px-4 py-3 bg-slate-900/30 space-y-3">
       <div className="rounded-xl border border-amber-700/30 bg-amber-900/10 px-3 py-2.5">
         <p className="text-[11px] text-amber-400 font-semibold flex items-center gap-1.5">
-          <span className="animate-pulse">⚠️</span> Action Required
+          <span className="animate-pulse"><AppIcon e="⚠" /></span> Action Required
         </p>
         <p className="text-[10px] text-slate-500 mt-0.5">Add a comment and accept or refuse this task.</p>
       </div>
@@ -127,29 +128,25 @@ export default function UserTasks() {
 
       {/* ── Summary ── */}
       {items.length > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
-          <div className="bg-slate-800/60 border border-slate-700/50 rounded-xl p-3 text-center">
-            <p className="text-2xl font-bold text-slate-200">{items.length}</p>
-            <p className="text-[10px] text-slate-500 uppercase tracking-wider mt-0.5">Total</p>
-          </div>
-          <div className="bg-emerald-700/10 border border-emerald-700/30 rounded-xl p-3 text-center">
-            <p className="text-2xl font-bold text-emerald-400">{acceptedCount}</p>
-            <p className="text-[10px] text-emerald-600/70 uppercase tracking-wider mt-0.5">Accepted</p>
-          </div>
-          <div className="bg-amber-700/10 border border-amber-700/30 rounded-xl p-3 text-center">
-            <p className="text-2xl font-bold text-amber-400">{pendingCount}</p>
-            <p className="text-[10px] text-amber-600/70 uppercase tracking-wider mt-0.5">Pending</p>
-          </div>
-          <div className="bg-red-700/10 border border-red-700/30 rounded-xl p-3 text-center">
-            <p className="text-2xl font-bold text-red-400">{refusedCount}</p>
-            <p className="text-[10px] text-red-600/70 uppercase tracking-wider mt-0.5">Refused</p>
-          </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+          {[
+            { label: "Total",    value: items.length,  edge: "#a8a29e", num: "text-stone-900" },
+            { label: "Accepted", value: acceptedCount, edge: "#5b9a6e", num: "text-stone-900" },
+            { label: "Pending",  value: pendingCount,  edge: "#f59e0b", num: "text-stone-900" },
+            { label: "Refused",  value: refusedCount,  edge: "#dc2626", num: "text-stone-900" },
+          ].map((s) => (
+            <div key={s.label} className="relative overflow-hidden rounded-xl border border-[#fed7aa] bg-white px-4 py-3 shadow-[0_6px_18px_-14px_rgba(124,45,18,0.35)]">
+              <span className="absolute inset-y-0 left-0 w-[3px]" style={{ background: s.edge }} />
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-stone-500">{s.label}</p>
+              <p className={`mt-0.5 text-2xl font-extrabold tabular-nums ${s.num}`}>{s.value}</p>
+            </div>
+          ))}
         </div>
       )}
 
       {!loading && items.length === 0 && (
         <div className="text-center py-10 text-slate-500">
-          <p className="text-3xl mb-2">📋</p>
+          <p className="text-3xl mb-2"><AppIcon e="📋" /></p>
           <p className="text-sm">No tasks assigned to you yet.</p>
         </div>
       )}
@@ -178,7 +175,7 @@ export default function UserTasks() {
               key={task._id}
               className="rounded-xl border overflow-hidden transition-all"
               style={{
-                background: "linear-gradient(145deg,#0f172a,#1a2336)",
+                background: "linear-gradient(160deg,#ffffff,#fff7ed)",
                 borderColor,
               }}
             >
@@ -211,7 +208,7 @@ export default function UserTasks() {
                   </div>
                   {tripName && (
                     <p className="text-[11px] text-slate-500 mt-1 flex items-center gap-1 break-words">
-                      <span className="shrink-0">✈️</span> {tripName}
+                      <span className="shrink-0"><AppIcon e="✈" /></span> {tripName}
                     </p>
                   )}
                 </div>
@@ -230,7 +227,7 @@ export default function UserTasks() {
                   <div className="border-t border-slate-700/40 px-4 py-3 space-y-3 bg-slate-900/30">
                     {adminName && (
                       <div className="flex items-center gap-1.5 text-xs text-slate-400">
-                        <span>👤 Assigned by</span>
+                        <span><AppIcon e="👤" /> Assigned by</span>
                         <span className="font-medium text-slate-300">{adminName}</span>
                       </div>
                     )}
@@ -245,7 +242,7 @@ export default function UserTasks() {
                     {ackStatus === "accepted" && (
                       <div className="rounded-xl border border-emerald-700/30 bg-emerald-900/10 p-3 space-y-2">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-emerald-400 text-sm">✓</span>
+                          <span className="text-emerald-400 text-sm"><AppIcon e="✓" /></span>
                           <p className="text-[11px] font-semibold text-emerald-400 uppercase tracking-wide">Accepted</p>
                         </div>
                         {ack?.comment && (
@@ -266,7 +263,7 @@ export default function UserTasks() {
                     {ackStatus === "refused" && (
                       <div className="rounded-xl border border-red-700/30 bg-red-900/10 p-3 space-y-2">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-red-400 text-sm">✗</span>
+                          <span className="text-red-400 text-sm"><AppIcon e="✗" /></span>
                           <p className="text-[11px] font-semibold text-red-400 uppercase tracking-wide">Task Refused</p>
                         </div>
                         {ack?.comment && (

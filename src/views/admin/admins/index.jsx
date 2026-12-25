@@ -6,6 +6,7 @@ import { ROLES } from "../../../constants/enum";
 import MasterPageShell from "../../../components/layout/MasterPageShell";
 import SyncetraLoader from "../../../components/ui/SyncetraLoader";
 import { useActionPopup } from "../../../hooks/useActionPopup";
+import { AppIcon } from "../../../components/ui/AppIcon";
 
 const INPUT_CLS =
   "w-full mt-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-600 " +
@@ -53,12 +54,12 @@ function ProfileImageUpload({ value, onChange }) {
       <div className="w-16 h-16 rounded-full overflow-hidden bg-slate-800 border border-slate-700 shrink-0 flex items-center justify-center">
         {value
           ? <img src={value} alt="Profile" className="w-full h-full object-cover" />
-          : <span className="text-2xl text-slate-600">👤</span>
+          : <span className="text-2xl text-slate-600"><AppIcon e="👤" /></span>
         }
       </div>
       <div className="flex-1 min-w-0">
         <label className="cursor-pointer inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 hover:bg-slate-700 transition-colors text-sm text-slate-300">
-          <span>📷</span>
+          <span><AppIcon e="📷" /></span>
           <span>Choose Image</span>
           <input type="file" accept="image/*" className="sr-only" onChange={handleFile} />
         </label>
@@ -286,7 +287,7 @@ export default function AdminAdmins() {
                       <div className="w-9 h-9 rounded-full overflow-hidden bg-slate-700 border border-slate-600 flex items-center justify-center shrink-0">
                         {a.profileImage
                           ? <img src={a.profileImage} alt={a.name} className="w-full h-full object-cover" />
-                          : <span className="text-base text-slate-500">👤</span>
+                          : <span className="text-base text-slate-500"><AppIcon e="👤" /></span>
                         }
                       </div>
                     </td>
@@ -337,7 +338,7 @@ export default function AdminAdmins() {
                     <div className="w-10 h-10 rounded-full overflow-hidden bg-slate-700 border border-slate-600 shrink-0 flex items-center justify-center">
                       {a.profileImage
                         ? <img src={a.profileImage} alt={a.name} className="w-full h-full object-cover" />
-                        : <span className="text-lg text-slate-500">👤</span>
+                        : <span className="text-lg text-slate-500"><AppIcon e="👤" /></span>
                       }
                     </div>
                     <div className="min-w-0">

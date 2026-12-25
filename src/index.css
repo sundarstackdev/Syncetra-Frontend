@@ -488,7 +488,7 @@ label { font-weight: 600; }
 }
 
 /* ── Leaflet: hide default attribution, style popups ─────────────────────── */
-.leaflet-container { font-family: inherit; }
+.leaflet-container { font-family: inherit; isolation: isolate; }
 .leaflet-attribution-flag { display: none !important; }
 .leaflet-control-attribution { display: none !important; }
 .leaflet-popup-content-wrapper {

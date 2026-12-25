@@ -12,6 +12,7 @@ import AssignedMemberChips from "../../../components/task-manager/AssignedMember
 import { useDeleteConfirm } from "../../../hooks/useDeleteConfirm";
 import { useActionPopup } from "../../../hooks/useActionPopup";
 import { useOnlineReload } from "../../../hooks/useOnlineReload";
+import { AppIcon } from "../../../components/ui/AppIcon";
 
 const IconEdit = () => (
   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -297,17 +298,17 @@ function TaskRow({ task, members, isSuperAdmin, onEdit, onDelete }) {
           <div className="flex flex-wrap gap-1.5">
             {accepted > 0 && (
               <span className="text-[10px] px-2 py-0.5 rounded-full font-medium border bg-emerald-600/15 text-emerald-400 border-emerald-600/30">
-                ✓ {accepted} Accepted
+                <AppIcon e="✓" /> {accepted} Accepted
               </span>
             )}
             {refused > 0 && (
               <span className="text-[10px] px-2 py-0.5 rounded-full font-medium border bg-red-600/15 text-red-400 border-red-600/30">
-                ✗ {refused} Refused
+                <AppIcon e="✗" /> {refused} Refused
               </span>
             )}
             {pending > 0 && (
               <span className="text-[10px] px-2 py-0.5 rounded-full font-medium border bg-amber-600/15 text-amber-400 border-amber-600/30 animate-pulse">
-                ⏳ {pending} Pending
+                <AppIcon e="⏳" /> {pending} Pending
               </span>
             )}
           </div>
@@ -495,7 +496,7 @@ export default function AdminTasks() {
             ))}
             {items.length === 0 && (
               <li className="text-center py-10 text-slate-500">
-                <p className="text-2xl mb-2">📋</p>
+                <p className="text-2xl mb-2"><AppIcon e="📋" /></p>
                 <p className="text-sm">No tasks yet. Create one above.</p>
               </li>
             )}

@@ -4,6 +4,7 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { tripPhase, fmtTripDateShort } from "./tripUtils";
+import { AppIcon } from "../ui/AppIcon";
 
 const DEFAULT_MAP_CENTER = [20.5937, 78.9629];
 const DEFAULT_MAP_ZOOM = 5;
@@ -177,13 +178,13 @@ function TripPopup({ trip, phase }) {
         </div>
         {(trip.startDate || trip.endDate) && (
           <p style={{ fontSize: 11, color: "#78716c", margin: "0 0 8px" }}>
-            📅 {fmtTripDateShort(trip.startDate)}
+            <AppIcon e="📅" /> {fmtTripDateShort(trip.startDate)}
             {trip.endDate ? ` → ${fmtTripDateShort(trip.endDate)}` : ""}
           </p>
         )}
         {trip.location?.name && (
           <p style={{ fontSize: 10, color: "#57534e", margin: "0 0 6px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-            📍 {trip.location.name.split(",").slice(0, 2).join(", ")}
+            <AppIcon e="📍" /> {trip.location.name.split(",").slice(0, 2).join(", ")}
           </p>
         )}
         {trip.location?.url && (
@@ -282,7 +283,7 @@ export default function TripsMapSection({ trips, selectedTripId, tripsLink = "/a
         </div>
       </div>
 
-      <div style={{ height: 440, position: "relative", background: "#fff3e0" }}>
+      <div style={{ height: 440, position: "relative", background: "#fff3e0", isolation: "isolate" }}>
         {tripsWithLoc.length === 0 && (
           <div
             style={{
@@ -294,6 +295,10 @@ export default function TripsMapSection({ trips, selectedTripId, tripsLink = "/a
               display: "flex",
               alignItems: "center",
               gap: 10,
+              flexWrap: "wrap",
+              justifyContent: "center",
+              width: "max-content",
+              maxWidth: "calc(100% - 24px)",
               padding: "8px 16px",
               borderRadius: 12,
               background: "rgba(255,255,255,0.82)",
@@ -301,7 +306,7 @@ export default function TripsMapSection({ trips, selectedTripId, tripsLink = "/a
               pointerEvents: "auto",
             }}
           >
-            <span style={{ fontSize: 18, opacity: 0.7 }}>🗺️</span>
+            <span style={{ fontSize: 18, opacity: 0.7 }}><AppIcon e="🗺" /></span>
             <div>
               <p style={{ color: "#78716c", fontWeight: 600, margin: 0, fontSize: 12 }}>No trip locations pinned yet</p>
               <p style={{ color: "#57534e", fontSize: 11, margin: "2px 0 0" }}>

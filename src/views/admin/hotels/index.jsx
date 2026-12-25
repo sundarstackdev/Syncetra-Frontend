@@ -23,6 +23,7 @@ import HotelDetailModal, {
   GlowStat,
   nightsBetween,
 } from "../../../components/hotels/HotelDetailModal";
+import { AppIcon, Glyph } from "../../../components/ui/AppIcon";
 
 /* ─── Constants ─────────────────────────────────────────────────────────────── */
 const BED_TYPES = [
@@ -73,7 +74,7 @@ function ToggleSwitch({ checked, onChange, label, description }) {
 function SectionHeader({ icon, title }) {
   return (
     <p className="text-[11px] font-bold text-emerald-400 uppercase tracking-widest flex items-center gap-1.5 pt-1">
-      <span>{icon}</span>{title}
+      <span><Glyph value={icon} /></span>{title}
     </p>
   );
 }
@@ -248,7 +249,7 @@ function SingleImageUploader({ tripId, value, onChange }) {
       ) : (
         <button type="button" onClick={() => inputRef.current?.click()} disabled={busy}
           className="w-10 h-10 rounded-lg border border-dashed border-slate-600 hover:border-emerald-600/60 text-slate-500 hover:text-emerald-400 flex items-center justify-center text-xs transition-colors disabled:opacity-50">
-          {busy ? "…" : "📷"}
+          {busy ? "…" : <AppIcon e="📷" />}
         </button>
       )}
       <input ref={inputRef} type="file" accept="image/*" className="hidden"
@@ -279,7 +280,7 @@ function ComplimentaryEditor({ tripId, items, onChange }) {
             <div key={i} className="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5">
               <SingleImageUploader tripId={tripId} value={it.imageUrl} onChange={(url) => setImage(i, url)} />
               <span className="text-sm text-slate-200 flex-1 truncate">{it.name}</span>
-              <button type="button" onClick={() => remove(i)} className="text-slate-500 hover:text-red-400 text-sm shrink-0">✕</button>
+              <button type="button" onClick={() => remove(i)} className="text-slate-500 hover:text-red-400 text-sm shrink-0"><AppIcon e="✕" /></button>
             </div>
           ))}
         </div>
@@ -459,7 +460,7 @@ function HotelForm({ tripId, initial, memberCount, onSave, onCancel, saving }) {
       </div>
       <div className="rounded-xl border border-slate-700/60 bg-slate-950/40 p-3.5 space-y-3">
         <div className="flex items-center gap-2">
-          <span className="text-base">📍</span>
+          <span className="text-base"><AppIcon e="📍" /></span>
           <p className="text-xs font-semibold text-slate-300 uppercase tracking-wide">Hotel Location</p>
           <span className="text-xs text-slate-600 font-normal normal-case">(optional)</span>
         </div>
@@ -616,7 +617,7 @@ function HotelCard({ hotel, memberCount, onView, onEdit, onDelete }) {
           {cover ? (
             <ZoomableImage src={cover} alt={hotel.hotelName} className="w-full h-full object-cover" />
           ) : (
-            <div className="w-full h-full bg-slate-800 flex items-center justify-center text-3xl">🏨</div>
+            <div className="w-full h-full bg-slate-800 flex items-center justify-center text-3xl"><AppIcon e="🏨" /></div>
           )}
         </div>
 
@@ -625,7 +626,7 @@ function HotelCard({ hotel, memberCount, onView, onEdit, onDelete }) {
           <div className="flex items-start justify-between gap-3 flex-wrap">
             <div className="min-w-0">
               <p className="text-base font-bold text-slate-100 truncate">{hotel.hotelName}</p>
-              {hotel.locationName && <p className="text-xs text-slate-500 mt-0.5 truncate">📍 {hotel.locationName}</p>}
+              {hotel.locationName && <p className="text-xs text-slate-500 mt-0.5 truncate"><AppIcon e="📍" /> {hotel.locationName}</p>}
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <PaymentStatusBadge hotel={hotel} />
@@ -813,7 +814,7 @@ export default function AdminHotels() {
 
           {items.length === 0 ? (
             <div className="text-center py-10 text-slate-500">
-              <p className="text-3xl mb-2">🏨</p>
+              <p className="text-3xl mb-2"><AppIcon e="🏨" /></p>
               <p className="text-sm">No hotels added yet.</p>
             </div>
           ) : (

@@ -10,6 +10,7 @@ import AlarmStatusPieChart from "../../../components/dashboard/AlarmStatusPieCha
 import AlarmStatusBadge from "../../../components/alarms/AlarmStatusBadge";
 import { tripPhase, phaseBadge } from "../../../components/trip/tripUtils";
 import StatCard from "../../../components/ui/StatCard";
+import { AppIcon } from "../../../components/ui/AppIcon";
 
 /* ── Trip stat card ───────────────────────────────────────────────────────── */
 const VARIANT_TONE = { total: "total", active: "active", upcoming: "upcoming", gold: "gold" };
@@ -136,11 +137,11 @@ export default function AdminDashboard() {
                 >
                   {t.coverImage
                     ? <img src={t.coverImage} alt={t.tripName} className="w-14 h-10 rounded-xl object-cover shrink-0" />
-                    : <div className="w-14 h-10 rounded-xl bg-slate-700/60 flex items-center justify-center shrink-0"><span>✈️</span></div>
+                    : <div className="w-14 h-10 rounded-xl bg-slate-700/60 flex items-center justify-center shrink-0"><span><AppIcon e="✈" /></span></div>
                   }
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-slate-200 truncate">{t.tripName}</p>
-                    {t.location?.name && <p className="text-[10px] text-slate-500 truncate">📍 {t.location.name.split(",")[0]}</p>}
+                    {t.location?.name && <p className="text-[10px] text-slate-500 truncate"><AppIcon e="📍" /> {t.location.name.split(",")[0]}</p>}
                   </div>
                   <span className={`text-[10px] px-2.5 py-0.5 rounded-full border capitalize font-medium ${phaseBadge(phase)}`}>{phase}</span>
                   {isSel && <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0 animate-live-dot" />}
@@ -198,7 +199,7 @@ export default function AdminDashboard() {
               <Link to="/admin/alarms/schedule"
                 className="p-3.5 rounded-xl border border-red-700/60 text-center text-xs font-bold text-slate-100 transition-all hover:scale-[1.02]"
                 style={{ background: "linear-gradient(135deg,rgba(220,38,38,0.5),rgba(185,28,28,0.4))" }}>
-                🔔 Schedule Alarm
+                <AppIcon e="🔔" /> Schedule Alarm
               </Link>
               {[
                 { to: "/admin/alarms/active", label: "⚡ Active Alarms" },

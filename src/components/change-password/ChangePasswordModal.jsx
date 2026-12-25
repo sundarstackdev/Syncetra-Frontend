@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { changePassword } from "../../services/auth";
+import { AppIcon } from "../ui/AppIcon";
 
 const INPUT_CLS =
   "w-full mt-1.5 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 " +
@@ -46,7 +47,7 @@ export default function ChangePasswordModal({ onClose }) {
         <div className="p-5">
           {success ? (
             <div className="text-center space-y-3 py-4">
-              <div className="text-4xl">✅</div>
+              <div className="text-4xl"><AppIcon e="✅" /></div>
               <p className="text-green-400 font-semibold text-sm">Password changed successfully!</p>
               <p className="text-slate-400 text-xs">A confirmation email has been sent to you.</p>
               <button onClick={onClose} className="mt-2 px-5 py-2 bg-emerald-600 text-white hover:bg-emerald-500 rounded-lg text-sm font-medium">Done</button>

@@ -7,6 +7,7 @@ import { verifySetupToken, createPassword } from "../../services/auth";
 import { registerDeviceForPush } from "../../utils/fcm";
 import { ROLES } from "../../constants/enum";
 import { SyncetraBrand } from "../../components/brand/SyncetraLogo";
+import { AppIcon } from "../../components/ui/AppIcon";
 
 const isAdminRole = (r) => r === ROLES.ADMIN || r === ROLES.SUPER_ADMIN;
 
@@ -71,9 +72,9 @@ function CosmicGatePwdPopup({ userName, onClose }) {
     <>
       <style>{CG_CSS}</style>
       <div className="fixed inset-0 z-[9999] flex items-center justify-center px-4"
-        style={{ background: "rgba(0,0,0,0.92)", backdropFilter: "blur(10px)", animation: "cg-backdrop 0.35s ease both" }}>
+        style={{ background: "rgba(255,247,237,0.9)", backdropFilter: "blur(10px)", animation: "cg-backdrop 0.35s ease both" }}>
         <div className="relative w-full max-w-sm rounded-3xl text-center overflow-hidden"
-          style={{ background: "linear-gradient(160deg,#0a0818 0%,#04020f 100%)", border: "1px solid rgba(129,140,248,0.3)", boxShadow: "0 0 80px rgba(251,191,36,0.22), 0 40px 80px rgba(0,0,0,0.8)", animation: "cg-card-pop 0.65s cubic-bezier(0.22,1.2,0.36,1) both" }}>
+          style={{ background: "linear-gradient(160deg,#ffffff,#fff7ed)", border: "1px solid rgba(129,140,248,0.3)", boxShadow: "0 0 80px rgba(251,191,36,0.22), 0 40px 80px rgba(0,0,0,0.8)", animation: "cg-card-pop 0.65s cubic-bezier(0.22,1.2,0.36,1) both" }}>
           <CgStarCanvas active />
           <div style={{ height: 2, background: "linear-gradient(90deg,transparent,#d97706,#c2410c,#d97706,transparent)" }} />
 
@@ -145,7 +146,7 @@ function GreetingPopup({ name, onOk }) {
 
       {/* Card */}
       <div className="relative w-full max-w-sm bg-slate-900 border border-slate-700 rounded-2xl shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] p-6 animate-slide-up text-center">
-        <div className="text-5xl mb-4">👋</div>
+        <div className="text-5xl mb-4"><AppIcon e="👋" /></div>
         <h2 className="text-lg font-bold text-slate-100 mb-3">
           Hi {name}!
         </h2>
@@ -284,7 +285,7 @@ export default function CreatePassword() {
           {/* Token error */}
           {phase === "error" && (
             <div className="text-center py-6 space-y-4">
-              <div className="text-4xl">⚠️</div>
+              <div className="text-4xl"><AppIcon e="⚠" /></div>
               <p className="text-red-400 font-semibold text-sm">{tokenError}</p>
               <p className="text-slate-400 text-xs">
                 Please contact your admin to resend the setup email.

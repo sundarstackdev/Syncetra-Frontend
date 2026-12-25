@@ -10,6 +10,7 @@ import {
   getTripMembers,
   upsertAttendance,
 } from "../../../services/trips";
+import { AppIcon } from "../../../components/ui/AppIcon";
 
 /* ─── Helpers ─────────────────────────────────────────────────────────────── */
 const fmt = (iso) => {
@@ -424,7 +425,7 @@ export default function AdminAttendance() {
                 <SyncetraLoader className="py-10" />
               ) : members.length === 0 ? (
                 <div className="text-center py-10 text-slate-500">
-                  <p className="text-2xl mb-2">👥</p>
+                  <p className="text-2xl mb-2"><AppIcon e="👥" /></p>
                   <p className="text-sm">No members found for this trip.</p>
                 </div>
               ) : (
@@ -438,14 +439,14 @@ export default function AdminAttendance() {
                         onClick={() => markAll("present")}
                         className="text-[11px] px-3 py-1.5 rounded-lg bg-emerald-700/20 border border-emerald-700/40 text-emerald-400 hover:bg-emerald-700/40 transition-colors font-semibold"
                       >
-                        ✓ All Present
+                        <AppIcon e="✓" /> All Present
                       </button>
                       <button
                         type="button"
                         onClick={() => markAll("absent")}
                         className="text-[11px] px-3 py-1.5 rounded-lg bg-red-700/20 border border-red-700/40 text-red-400 hover:bg-red-700/40 transition-colors font-semibold"
                       >
-                        ✗ All Absent
+                        <AppIcon e="✗" /> All Absent
                       </button>
                     </div>
                   </div>

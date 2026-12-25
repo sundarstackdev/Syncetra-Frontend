@@ -3,6 +3,7 @@ import { MapContainer, TileLayer, Marker, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { getTripLocation } from "./tripUtils";
+import { AppIcon } from "../ui/AppIcon";
 
 const SATELLITE_TILES = {
   url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
@@ -68,7 +69,7 @@ export default function TripLocationMap({ trip, className = "" }) {
       </div>
       {location.name && (
         <div className="flex items-center justify-between gap-2 text-xs">
-          <p className="text-slate-400 truncate">📍 {location.name}</p>
+          <p className="text-slate-400 truncate"><AppIcon e="📍" /> {location.name}</p>
           {location.url && (
             <a
               href={location.url}

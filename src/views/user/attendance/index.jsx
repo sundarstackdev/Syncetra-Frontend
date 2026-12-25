@@ -5,6 +5,7 @@ import { getUserAttendance } from "../../../services/trips";
 import { useOnlineReload } from "../../../hooks/useOnlineReload";
 import { TripDateRangeBoxes } from "../../../components/trip/TripStatBox";
 import { fmtTripDate, tripPhase, phaseBadge } from "../../../components/trip/tripUtils";
+import { AppIcon } from "../../../components/ui/AppIcon";
 
 const fmt = fmtTripDate;
 
@@ -309,12 +310,12 @@ export default function UserAttendance() {
                   </span>
                   {presentCount > 0 && (
                     <span className="text-[11px] px-3 py-1 rounded-full bg-emerald-600/10 border border-emerald-600/30 text-emerald-400 font-medium">
-                      ✓ {presentCount} present
+                      <AppIcon e="✓" /> {presentCount} present
                     </span>
                   )}
                   {absentCount > 0 && (
                     <span className="text-[11px] px-3 py-1 rounded-full bg-red-600/10 border border-red-600/30 text-red-400 font-medium">
-                      ✗ {absentCount} absent
+                      <AppIcon e="✗" /> {absentCount} absent
                     </span>
                   )}
                 </div>
@@ -337,7 +338,7 @@ export default function UserAttendance() {
                 </div>
               ) : (
                 <div className="text-center py-10 text-slate-500">
-                  <p className="text-3xl mb-2">🗓️</p>
+                  <p className="text-3xl mb-2"><AppIcon e="🗓" /></p>
                   <p className="text-sm">No attendance records yet.</p>
                   <p className="text-xs mt-1 text-slate-600">Records appear when admin marks your attendance.</p>
                 </div>

@@ -6,6 +6,7 @@ import { getUserVehicles } from "../../../services/trips";
 import { useOnlineReload } from "../../../hooks/useOnlineReload";
 import ZoomableImage from "../../../components/ui/ZoomableImage";
 import VehicleMetaBadges from "../../../components/vehicles/VehicleMetaBadges";
+import { AppIcon, Glyph } from "../../../components/ui/AppIcon";
 
 const VEHICLE_TYPES = [
   { value: "bus",             label: "Bus" },
@@ -198,7 +199,7 @@ function VehicleDetailModal({ vehicle, onClose }) {
             )}
             <div className="absolute top-2 left-2">
               <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-black/60 text-white backdrop-blur-sm">
-                {icon} {typeLabel}
+                <Glyph value={icon} /> {typeLabel}
               </span>
             </div>
             {/* Top-right: download + fullscreen + close */}
@@ -230,7 +231,7 @@ function VehicleDetailModal({ vehicle, onClose }) {
         ) : (
           <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
             <div className="flex items-center gap-3">
-              <span className="text-3xl">{icon}</span>
+              <span className="text-3xl"><Glyph value={icon} /></span>
               <div>
                 <p className="font-bold text-slate-100">{vehicle.name || typeLabel}</p>
                 <p className="text-xs text-slate-400">{typeLabel}</p>
@@ -362,7 +363,7 @@ function VehicleCard({ vehicle, onView }) {
           )}
           <div className="absolute top-2 left-2">
             <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-black/60 text-white backdrop-blur-sm">
-              {icon} {typeLabel}
+              <Glyph value={icon} /> {typeLabel}
             </span>
           </div>
           {/* Download + fullscreen buttons */}
@@ -393,7 +394,7 @@ function VehicleCard({ vehicle, onView }) {
         {/* Header */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-3 min-w-0 flex-1">
-            {imgs.length === 0 && <span className="text-2xl shrink-0">{icon}</span>}
+            {imgs.length === 0 && <span className="text-2xl shrink-0"><Glyph value={icon} /></span>}
             <div className="min-w-0 flex-1">
               <p className="font-bold text-slate-100 text-base sm:text-lg truncate">{vehicle.name || typeLabel}</p>
               <VehicleMetaBadges vehicle={vehicle} className="mt-2" />
@@ -483,7 +484,7 @@ export default function UserVehicles() {
       {selectedTripId && (
         items.length === 0 ? (
           <div className="text-center py-14 text-slate-500">
-            <p className="text-4xl mb-3">🚌</p>
+            <p className="text-4xl mb-3"><AppIcon e="🚌" /></p>
             <p className="text-sm">No vehicles assigned to this trip yet.</p>
           </div>
         ) : (

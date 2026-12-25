@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { SyncetraBrand } from "../../components/brand/SyncetraLogo";
+import { AppIcon } from "../../components/ui/AppIcon";
 
 export default function CopyLink() {
   const [searchParams] = useSearchParams();
@@ -55,7 +56,7 @@ export default function CopyLink() {
           {/* Success */}
           {state === "copied" && (
             <>
-              <div className="text-5xl">✅</div>
+              <div className="text-5xl"><AppIcon e="✅" /></div>
               <h2 className="text-lg font-bold text-slate-100">Link Copied!</h2>
               <p className="text-slate-400 text-sm">
                 The setup link has been copied to your clipboard. You can now paste it in a browser.
@@ -79,7 +80,7 @@ export default function CopyLink() {
           {/* Clipboard API not available — show manual copy */}
           {state === "error" && (
             <>
-              <div className="text-4xl">📋</div>
+              <div className="text-4xl"><AppIcon e="📋" /></div>
               <h2 className="text-base font-bold text-slate-100">Copy the link below</h2>
               <p className="text-slate-400 text-sm">
                 Auto-copy was blocked by your browser. Tap the link or the button below to copy it manually.
@@ -107,7 +108,7 @@ export default function CopyLink() {
           {/* No URL param */}
           {state === "missing" && (
             <>
-              <div className="text-4xl">⚠️</div>
+              <div className="text-4xl"><AppIcon e="⚠" /></div>
               <p className="text-red-400 font-semibold text-sm">No link found in the URL.</p>
               <p className="text-slate-500 text-xs">Please use the "Copy Setup Link" button from your email.</p>
               <button

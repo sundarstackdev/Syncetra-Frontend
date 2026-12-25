@@ -11,6 +11,7 @@ import { validateFile, uploadToCloudinary, MAX_IMAGE_MB, MAX_VIDEO_MB } from "..
 import ZoomableImage from "../../../components/ui/ZoomableImage";
 import SearchableSelect from "../../../components/ui/SearchableSelect";
 import MasterActionPopup from "../../../components/ui/MasterActionPopup";
+import { AppIcon, Glyph } from "../../../components/ui/AppIcon";
 
 const CATEGORY_TABS = ["all", "mine", "food", "travel", "moments", "other"];
 const CATEGORIES = ["food", "travel", "moments", "other"];
@@ -850,7 +851,7 @@ export default function TripGallery() {
                       color: `rgb(${Math.min(r+120,255)},${Math.min(g+120,255)},${Math.min(b+120,255)})`,
                       boxShadow: `0 0 18px 4px rgba(${r},${g},${b},.25)`,
                     } : { background:"rgba(255,255,255,.8)", border:"1.5px solid rgba(214,196,170,.7)", color:"#78716c" }}>
-                    <span style={{ color: typeFilter !== "all" ? `rgb(${Math.min(r+120,255)},${Math.min(g+120,255)},${Math.min(b+120,255)})` : "#78716c" }}>{active.icon}</span>
+                    <span style={{ color: typeFilter !== "all" ? `rgb(${Math.min(r+120,255)},${Math.min(g+120,255)},${Math.min(b+120,255)})` : "#78716c" }}><Glyph value={active.icon} /></span>
                     {active.label}
                     <svg className="w-3 h-3 ml-1 transition-transform duration-300" style={{ transform: typeDropdownOpen?"rotate(180deg)":"rotate(0deg)", opacity:.5 }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7"/></svg>
                   </button>
@@ -868,7 +869,7 @@ export default function TripGallery() {
                             style={{ animation:`gal-row-in .15s ease ${idx*0.05}s both`, background: sel ? `linear-gradient(90deg,rgba(${tr},${tg},${tb},.2),rgba(${tr},${tg},${tb},.08))` : "transparent", borderBottom:"1px solid rgba(255,255,255,.03)" }}>
                             <div className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-all"
                               style={{ background: sel ? `linear-gradient(135deg,rgba(${tr},${tg},${tb},.5),rgba(${tr},${tg},${tb},.3))` : "rgba(255,255,255,.8)", border:`1px solid rgba(${tr},${tg},${tb},${sel?.5:.2})`, color: sel ? `rgb(${Math.min(tr+100,255)},${Math.min(tg+100,255)},${Math.min(tb+100,255)})` : "#57534e", boxShadow: sel ? `0 0 14px 3px rgba(${tr},${tg},${tb},.4)` : "none" }}>
-                              {icon}
+                              <Glyph value={icon} />
                             </div>
                             <div className="flex-1">
                               <p className="text-xs font-bold" style={{ color: sel ? `rgb(${Math.min(tr+130,255)},${Math.min(tg+130,255)},${Math.min(tb+130,255)})` : "#57534e" }}>{label}</p>
@@ -910,7 +911,7 @@ export default function TripGallery() {
                       color: `rgb(${Math.min(r+120,255)},${Math.min(g+120,255)},${Math.min(b+120,255)})`,
                       boxShadow: `0 0 18px 4px rgba(${r},${g},${b},.25)`,
                     } : { background:"rgba(255,255,255,.8)", border:"1.5px solid rgba(214,196,170,.7)", color:"#78716c" }}>
-                    <span className="text-sm leading-none">{active.emoji}</span>
+                    <span className="text-sm leading-none"><Glyph value={active.emoji} /></span>
                     {active.label}
                     <svg className="w-3 h-3 ml-1 transition-transform duration-300" style={{ transform: categoryDropdownOpen?"rotate(180deg)":"rotate(0deg)", opacity:.5 }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7"/></svg>
                   </button>
@@ -928,7 +929,7 @@ export default function TripGallery() {
                             style={{ animation:`gal-row-in .15s ease ${idx*0.04}s both`, background: sel ? `linear-gradient(90deg,rgba(${cr},${cg},${cb},.2),rgba(${cr},${cg},${cb},.07))` : "transparent", borderBottom:"1px solid rgba(255,255,255,.03)" }}>
                             <div className="w-8 h-8 rounded-xl flex items-center justify-center text-base shrink-0"
                               style={{ background: sel ? `rgba(${cr},${cg},${cb},.2)` : "rgba(255,255,255,.8)", border:`1px solid rgba(${cr},${cg},${cb},${sel?.5:.15})`, boxShadow: sel ? `0 0 14px 3px rgba(${cr},${cg},${cb},.35)` : "none", transition:"all .2s" }}>
-                              {emoji}
+                              <Glyph value={emoji} />
                             </div>
                             <div className="flex-1">
                               <p className="text-xs font-bold" style={{ color: sel ? `rgb(${Math.min(cr+130,255)},${Math.min(cg+130,255)},${Math.min(cb+130,255)})` : "#57534e" }}>{label}</p>
@@ -1045,7 +1046,7 @@ export default function TripGallery() {
                       <button onClick={() => setUserFilters(new Set())}
                         className="relative flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-lg transition-all"
                         style={{ background: "rgba(239,68,68,.12)", color: "#f87171", border: "1px solid rgba(239,68,68,.25)" }}>
-                        ✕ Clear
+                        <AppIcon e="✕" /> Clear
                       </button>
                     )}
                   </div>
@@ -1177,7 +1178,7 @@ export default function TripGallery() {
                           background: "linear-gradient(135deg,#fbbf24 0%,#4338ca 100%)",
                           boxShadow: "0 0 24px 6px rgba(251,191,36,.35), inset 0 1px 0 rgba(255,255,255,.15)",
                         }}>
-                        ✦ Show {filtered.length} result{filtered.length !== 1 ? "s" : ""}
+                        <AppIcon e="✦" /> Show {filtered.length} result{filtered.length !== 1 ? "s" : ""}
                       </button>
                     ) : (
                       <p className="text-center text-[10px] text-slate-700">Select members to filter</p>
@@ -1253,7 +1254,7 @@ export default function TripGallery() {
                     padding: "10px 14px",
                   }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 6 }}>
-                      <span style={{ fontSize: 18, lineHeight: 1 }}>{emoji}</span>
+                      <span style={{ fontSize: 18, lineHeight: 1 }}><Glyph value={emoji} /></span>
                       <span style={{ fontSize: 12, fontWeight: 700, color: "#57534e" }}>{label}</span>
                     </div>
                     <p style={{ fontSize: 15, fontWeight: 900, color: `rgb(${r},${g},${b})`, marginBottom: 3 }}>
@@ -1276,7 +1277,7 @@ export default function TripGallery() {
                 className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-200" />
             </div>
             <label className="flex flex-col items-center justify-center w-full py-8 border-2 border-dashed border-slate-700 rounded-xl cursor-pointer hover:border-emerald-600 hover:bg-slate-950/50 transition-colors">
-              <span className="text-3xl mb-2">📤</span>
+              <span className="text-3xl mb-2"><AppIcon e="📤" /></span>
               <span className="text-sm font-medium text-emerald-400">Tap to upload images or videos</span>
               <span className="text-xs text-slate-500 mt-1">JPG, PNG, GIF, WebP, MP4, WebM — select multiple files</span>
               <input ref={fileInputRef} type="file" multiple

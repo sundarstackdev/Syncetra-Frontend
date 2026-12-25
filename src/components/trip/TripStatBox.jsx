@@ -1,3 +1,4 @@
+import { Glyph } from "../ui/AppIcon";
 export function TripStatBox({ label, value, icon, accent = "indigo" }) {
   const accents = {
     indigo: "border-indigo-500/25 bg-indigo-950/20",
@@ -12,7 +13,7 @@ export function TripStatBox({ label, value, icon, accent = "indigo" }) {
       className={`rounded-xl px-3 py-2.5 border ${accents[accent] || accents.slate}`}
     >
       <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
-        {icon ? `${icon} ` : ""}
+        {icon ? <><Glyph value={icon} /> </> : null}
         {label}
       </p>
       <p className="text-sm sm:text-base font-bold text-slate-100 mt-1 truncate">{value}</p>

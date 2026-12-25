@@ -5,6 +5,7 @@ import { TripModuleShell } from "../../../components/trip/TripSelector";
 import { getMyShareCollection } from "../../../services/trips";
 import { useOnlineReload } from "../../../hooks/useOnlineReload";
 import ZoomableImage from "../../../components/ui/ZoomableImage";
+import { AppIcon } from "../../../components/ui/AppIcon";
 
 const fmt = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 const fmtDatePart = (iso) => {
@@ -82,7 +83,7 @@ export default function UserShareCollection() {
       {selectedTripId && (
         record === null && !loading ? (
           <div className="text-center py-14 text-slate-500">
-            <p className="text-4xl mb-3">💳</p>
+            <p className="text-4xl mb-3"><AppIcon e="💳" /></p>
             <p className="text-sm">No share amount has been assigned to you for this trip yet.</p>
           </div>
         ) : record && (
@@ -92,7 +93,7 @@ export default function UserShareCollection() {
               style={{ boxShadow: `0 0 24px ${status.glow}` }}>
               <div className="absolute inset-0 pointer-events-none"
                 style={{ background: `radial-gradient(ellipse at 0% 0%, ${status.glow}, transparent 65%)` }} />
-              <span className="text-3xl relative">{STATUS_ICON[record.paymentStatus] || "⏳"}</span>
+              <span className="text-3xl relative">{STATUS_ICON[record.paymentStatus] || <AppIcon e="⏳" />}</span>
               <div className="relative">
                 <p className={`font-bold text-lg ${status.text}`}>{STATUS_LABEL[record.paymentStatus] || record.paymentStatus}</p>
                 <p className="text-xs text-slate-400 mt-0.5">Your payment status for this trip</p>
@@ -102,7 +103,7 @@ export default function UserShareCollection() {
             {/* Amount breakdown */}
             <div className="relative overflow-hidden bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-3.5">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">💰 Payment Summary</p>
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest"><AppIcon e="💰" /> Payment Summary</p>
                 <span className="text-xs font-black text-slate-300">{pct}%</span>
               </div>
 
@@ -140,12 +141,12 @@ export default function UserShareCollection() {
             {/* Payment history */}
             <div className="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden">
               <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">🧾 Payment History</p>
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest"><AppIcon e="🧾" /> Payment History</p>
                 <span className="text-[10px] text-slate-500">{record.transactions?.length || 0} record{(record.transactions?.length || 0) !== 1 ? "s" : ""}</span>
               </div>
               {(!record.transactions || record.transactions.length === 0) ? (
                 <div className="px-4 py-10 text-center">
-                  <p className="text-3xl mb-2">🧾</p>
+                  <p className="text-3xl mb-2"><AppIcon e="🧾" /></p>
                   <p className="text-sm text-slate-500">No payments recorded yet.</p>
                 </div>
               ) : (
@@ -159,7 +160,7 @@ export default function UserShareCollection() {
                               ? "bg-blue-900/30 border-blue-700/40 text-blue-300"
                               : "bg-emerald-900/30 border-emerald-700/40 text-emerald-300"
                           }`}>
-                            {tx.paymentMode === "online" ? "💳" : "💵"}
+                            {tx.paymentMode === "online" ? <AppIcon e="💳" /> : <AppIcon e="💵" />}
                           </div>
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">

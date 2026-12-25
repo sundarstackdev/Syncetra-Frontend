@@ -1,6 +1,7 @@
 import { createPortal } from "react-dom";
 import { useEffect, useState } from "react";
 import ZoomableImage from "../ui/ZoomableImage";
+import { AppIcon, Glyph } from "../ui/AppIcon";
 
 /* ─── Shared hotel constants/helpers — used by admin + member Hotel pages ────── */
 export const BED_TYPE_LABEL = { single: "Single", double: "Double", twin: "Twin", queen: "Queen", king: "King", bunk: "Bunk" };
@@ -38,7 +39,7 @@ export function GlowStat({ icon, label, value, color = "100,116,139" }) {
   return (
     <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-950/70 border shrink-0"
       style={{ borderColor: `rgba(${color},0.35)`, boxShadow: `0 0 10px rgba(${color},0.12)` }}>
-      <span className="text-xs leading-none shrink-0">{icon}</span>
+      <span className="text-xs leading-none shrink-0"><Glyph value={icon} /></span>
       <div className="leading-tight">
         <p className="text-[9px] uppercase tracking-wide text-slate-500">{label}</p>
         <p className="text-xs font-bold text-slate-200">{value}</p>
@@ -51,7 +52,7 @@ function DetailSection({ icon, title, children }) {
   return (
     <div>
       <p className="text-[11px] font-bold text-emerald-400 uppercase tracking-widest mb-2 flex items-center gap-1.5">
-        <span>{icon}</span>{title}
+        <span><Glyph value={icon} /></span>{title}
       </p>
       {children}
     </div>
@@ -246,7 +247,7 @@ export default function HotelDetailModal({ hotel, onClose }) {
                 )}
               </div>
             ) : (
-              <div className="w-full h-40 lg:h-64 bg-slate-800 flex items-center justify-center text-4xl shrink-0">🏨</div>
+              <div className="w-full h-40 lg:h-64 bg-slate-800 flex items-center justify-center text-4xl shrink-0"><AppIcon e="🏨" /></div>
             )}
 
             {media.length > 1 && (
@@ -278,7 +279,7 @@ export default function HotelDetailModal({ hotel, onClose }) {
                 </div>
                 {hotel.locationName && (
                   <p className="text-sm text-slate-400 mt-1 break-words">
-                    📍 {hotel.locationName}
+                    <AppIcon e="📍" /> {hotel.locationName}
                     {hotel.mapLink && (
                       <a href={hotel.mapLink} target="_blank" rel="noreferrer" className="ml-2 text-emerald-400 hover:underline whitespace-nowrap">Map ↗</a>
                     )}

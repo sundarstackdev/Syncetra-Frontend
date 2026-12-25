@@ -5,6 +5,7 @@ import { TripModuleShell } from "../../../components/trip/TripSelector";
 import { getSponsors } from "../../../services/trips";
 import { useOnlineReload } from "../../../hooks/useOnlineReload";
 import ZoomableImage from "../../../components/ui/ZoomableImage";
+import { AppIcon } from "../../../components/ui/AppIcon";
 
 const fmt = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 
@@ -109,7 +110,7 @@ function SponsorViewModal({ sponsor, onClose }) {
       onClick={onClose}>
       <div
         className="sp-card-enter sp-royal-glow relative border border-amber-400/30 rounded-3xl w-full max-w-md shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] overflow-hidden max-h-[90vh] overflow-y-auto"
-        style={{ background: "linear-gradient(160deg,#150f2e,#1c1440,#150f2e)" }}
+        style={{ background: "linear-gradient(160deg,#ffffff,#fff7ed)" }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Accent stripe */}
@@ -121,7 +122,7 @@ function SponsorViewModal({ sponsor, onClose }) {
         {/* Header */}
         <div className="relative flex items-center justify-between px-5 py-4 border-b border-slate-100/10">
           <div className="flex items-center gap-2">
-            <span className="sp-crown-float inline-block text-lg">👑</span>
+            <span className="sp-crown-float inline-block text-lg"><AppIcon e="👑" /></span>
             <p className="font-bold text-slate-100 uppercase tracking-wide text-sm">Sponsor Details</p>
           </div>
           <button type="button" onClick={onClose}
@@ -148,7 +149,7 @@ function SponsorViewModal({ sponsor, onClose }) {
               ) : (
                 <div className="relative w-32 h-32 rounded-2xl flex items-center justify-center text-6xl bg-slate-950"
                   style={{ border: "2px solid rgba(245,158,11,0.4)", boxShadow: "0 0 30px rgba(245,158,11,0.25)" }}>
-                  🏢
+                  <AppIcon e="🏢" />
                 </div>
               )}
             </div>
@@ -238,7 +239,7 @@ export default function UserSponsors() {
           {/* ── Total — royal hero banner ── */}
           {items.length > 0 && (
             <div className="sp-royal-glow mb-4 relative rounded-3xl overflow-hidden border border-amber-400/30"
-              style={{ background: "linear-gradient(145deg,#150f2e,#1c1440,#150f2e)" }}>
+              style={{ background: "linear-gradient(160deg,#ffffff,#fff7ed)" }}>
               <div className="h-1 w-full" style={{ background: "linear-gradient(90deg,transparent,#f59e0b,#d97706,#f59e0b,transparent)" }} />
               <div className="absolute inset-0 pointer-events-none"
                 style={{ background: "radial-gradient(ellipse at 15% 0%,rgba(245,158,11,0.16) 0%,transparent 55%), radial-gradient(ellipse at 85% 100%,rgba(245,158,11,0.22) 0%,transparent 55%)" }} />
@@ -246,7 +247,7 @@ export default function UserSponsors() {
               <div className="px-5 py-5 flex items-center justify-between gap-4 relative">
                 <div>
                   <p className="text-xs font-bold text-amber-300 uppercase tracking-[0.2em] mb-1.5 flex items-center gap-1.5">
-                    <span className="sp-crown-float inline-block">👑</span> Total Sponsor Fund
+                    <span className="sp-crown-float inline-block"><AppIcon e="👑" /></span> Total Sponsor Fund
                   </p>
                   <p className="sp-shimmer-text text-4xl font-black tracking-tight" style={{ filter: "drop-shadow(0 0 18px rgba(245,158,11,0.35))" }}>
                     {fmt(totalSponsor)}
@@ -258,7 +259,7 @@ export default function UserSponsors() {
                 <div className="relative w-16 h-16 shrink-0 flex items-center justify-center">
                   <div className="sp-halo-spin absolute w-full h-full rounded-full" style={{ top: "50%", left: "50%", background: "conic-gradient(from 0deg,#f59e0b,#d97706,transparent,#f59e0b)", opacity: 0.5, filter: "blur(2px)" }} />
                   <div className="relative w-14 h-14 rounded-full flex items-center justify-center text-2xl"
-                    style={{ background: "rgba(245,158,11,0.18)", border: "1px solid rgba(245,158,11,0.4)", boxShadow: "0 0 24px rgba(245,158,11,0.25)" }}>🏢</div>
+                    style={{ background: "rgba(245,158,11,0.18)", border: "1px solid rgba(245,158,11,0.4)", boxShadow: "0 0 24px rgba(245,158,11,0.25)" }}><AppIcon e="🏢" /></div>
                 </div>
               </div>
             </div>
@@ -267,7 +268,7 @@ export default function UserSponsors() {
           {/* ── Sponsor list ── */}
           {items.length === 0 ? (
             <div className="text-center py-12 text-slate-500">
-              <p className="text-4xl mb-3">🏢</p>
+              <p className="text-4xl mb-3"><AppIcon e="🏢" /></p>
               <p className="text-sm font-medium">No sponsors yet</p>
               <p className="text-xs text-slate-600 mt-1">
                 Sponsor information will appear here once added by the admin.
@@ -305,7 +306,7 @@ export default function UserSponsors() {
                                 {sp.imageUrl ? (
                                   <ZoomableImage src={sp.imageUrl} alt={sp.sponsorName} className="w-full h-full object-cover" disabled />
                                 ) : (
-                                  <span className="text-lg">🏢</span>
+                                  <span className="text-lg"><AppIcon e="🏢" /></span>
                                 )}
                               </div>
                             </button>

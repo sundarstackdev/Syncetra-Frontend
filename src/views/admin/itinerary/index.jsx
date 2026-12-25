@@ -17,6 +17,7 @@ import { useDeleteConfirm } from "../../../hooks/useDeleteConfirm";
 import { useOnlineReload } from "../../../hooks/useOnlineReload";
 import { deletePendingItem, updatePendingItem } from "../../../utils/offlinePendingOps";
 import { groupItineraryByDay } from "../../../utils/itineraryDays";
+import { AppIcon, Glyph } from "../../../components/ui/AppIcon";
 
 /* ─── Time helpers ─────────────────────────────────────────────────────────── */
 const parse24 = (v) => {
@@ -180,7 +181,7 @@ function FormSection({ icon, label, children }) {
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2">
-        <span className="text-base leading-none">{icon}</span>
+        <span className="text-base leading-none"><Glyph value={icon} /></span>
         <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{label}</span>
         <div className="flex-1 h-px bg-slate-800" />
       </div>
@@ -269,7 +270,7 @@ function LocationCard({ value, onChange }) {
           <p className="text-xs text-slate-400 truncate mt-0.5">{value?.name ? value.name.split(",").slice(0, 2).join(",") : "Search or click on the map to drop a pin"}</p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          {value && <span className="text-[10px] font-semibold text-emerald-400 border border-emerald-700/40 bg-emerald-900/20 px-2 py-0.5 rounded-full">Pinned ✓</span>}
+          {value && <span className="text-[10px] font-semibold text-emerald-400 border border-emerald-700/40 bg-emerald-900/20 px-2 py-0.5 rounded-full">Pinned <AppIcon e="✓" /></span>}
           <svg className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${open ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
@@ -279,7 +280,7 @@ function LocationCard({ value, onChange }) {
         <div className="border-t border-emerald-700/20">
           {value && (
             <div className="flex items-center gap-2 px-4 py-2 bg-emerald-900/10 border-b border-emerald-700/20">
-              <span className="text-emerald-400 text-sm shrink-0">📍</span>
+              <span className="text-emerald-400 text-sm shrink-0"><AppIcon e="📍" /></span>
               <p className="text-xs text-emerald-300 flex-1 truncate min-w-0">{value.name}</p>
               <p className="text-[11px] text-slate-500 font-mono shrink-0">{value.lat?.toFixed(4)}, {value.lng?.toFixed(4)}</p>
               <button type="button" onClick={() => onChange(null)}
@@ -356,13 +357,13 @@ function SatelliteMapView({ lat, lng, name, compact = false }) {
       {/* Corner label */}
       {!compact && (
         <div className="absolute top-2 left-2 flex items-center gap-1.5 bg-black/70 backdrop-blur-sm rounded-lg px-2.5 py-1 pointer-events-none">
-          <span className="text-emerald-400 text-[10px]">🛰</span>
+          <span className="text-emerald-400 text-[10px]"><AppIcon e="🛰" /></span>
           <span className="text-[10px] font-semibold text-slate-100/80 uppercase tracking-wide">Satellite View</span>
         </div>
       )}
       {name && (
         <div className="absolute bottom-2 left-2 right-2 bg-black/70 backdrop-blur-sm rounded-lg px-2.5 py-1.5 pointer-events-none">
-          <p className="text-xs text-slate-100/80 truncate">📍 {name}</p>
+          <p className="text-xs text-slate-100/80 truncate"><AppIcon e="📍" /> {name}</p>
         </div>
       )}
     </div>
@@ -421,7 +422,7 @@ function ItineraryFormModal({ initial, defaultVisitDate, onClose, onSave }) {
         <form onSubmit={handleSubmit} className="p-5 space-y-5">
           {error && (
             <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-red-950/40 border border-red-800/50">
-              <span className="text-red-400 text-sm shrink-0">⚠</span>
+              <span className="text-red-400 text-sm shrink-0"><AppIcon e="⚠" /></span>
               <p className="text-red-400 text-sm">{error}</p>
             </div>
           )}
@@ -585,11 +586,11 @@ function ItineraryViewModal({ item, onClose, onPreview }) {
           </div>
           <div className="flex-1 min-w-0">
             <p className={`font-bold text-lg leading-tight ${reached ? "line-through text-slate-400" : "text-slate-100"}`}>{item.pointName}</p>
-            {item.locationName && <p className="text-xs text-slate-500 mt-0.5 truncate">📍 {item.locationName}</p>}
+            {item.locationName && <p className="text-xs text-slate-500 mt-0.5 truncate"><AppIcon e="📍" /> {item.locationName}</p>}
           </div>
           <div className="flex items-center gap-2 shrink-0">
             {reached && (
-              <span className="text-sm font-bold px-3 py-1 rounded-full bg-emerald-900/40 border border-emerald-600/50 text-emerald-400">✓ Reached</span>
+              <span className="text-sm font-bold px-3 py-1 rounded-full bg-emerald-900/40 border border-emerald-600/50 text-emerald-400"><AppIcon e="✓" /> Reached</span>
             )}
             <button type="button" onClick={onClose}
               className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-slate-100 transition-colors">×</button>
@@ -672,7 +673,7 @@ function ItineraryViewModal({ item, onClose, onPreview }) {
         {item.images?.length > 0 && (
           <div className="px-5 py-4 border-b border-slate-800/60">
             <div className="flex items-center gap-2 mb-3">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">📸 Photos</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500"><AppIcon e="📸" /> Photos</span>
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-400">{item.images.length}</span>
             </div>
             <div className="grid grid-cols-4 gap-2">
@@ -708,7 +709,7 @@ function ItineraryViewModal({ item, onClose, onPreview }) {
           <div className="px-5 py-4">
             <a href={item.location.url} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-xs text-emerald-400 hover:text-emerald-300 transition-colors">
-              📍 View on Google Maps ↗
+              <AppIcon e="📍" /> View on Google Maps ↗
             </a>
           </div>
         )}
@@ -728,7 +729,7 @@ function MetaPill({ icon, text, tone }) {
   };
   return (
     <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-semibold tabular-nums whitespace-nowrap ${tones[tone]}`}>
-      <span className="text-[10px] leading-none">{icon}</span>{text}
+      <span className="text-[10px] leading-none"><Glyph value={icon} /></span>{text}
     </span>
   );
 }
@@ -775,7 +776,7 @@ function ItineraryCard({ item, index, total, onView, onEdit, onDelete, onPreview
               </button>
             ) : (
               <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-emerald-900/25 to-slate-900">
-                <span className="text-xl opacity-40">📍</span>
+                <span className="text-xl opacity-40"><AppIcon e="📍" /></span>
               </div>
             )}
             {item.images?.length > 1 && (
@@ -797,7 +798,7 @@ function ItineraryCard({ item, index, total, onView, onEdit, onDelete, onPreview
                 </p>
                 {reached && (
                   <span className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-900/40 border border-emerald-600/50 text-emerald-400 shrink-0">
-                    <span className="itin-reached-pulse inline-block">✓</span>
+                    <span className="itin-reached-pulse inline-block"><AppIcon e="✓" /></span>
                   </span>
                 )}
                 {item._pending && (
@@ -808,21 +809,21 @@ function ItineraryCard({ item, index, total, onView, onEdit, onDelete, onPreview
                 )}
               </div>
               {item.locationName && (
-                <p className="text-[11px] text-slate-500 mt-0.5 truncate">📍 {item.locationName}</p>
+                <p className="text-[11px] text-slate-500 mt-0.5 truncate"><AppIcon e="📍" /> {item.locationName}</p>
               )}
             </div>
             <div className="shrink-0 flex gap-1">
               <button type="button" onClick={onView}
                 className="w-7 h-7 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-400 hover:text-blue-400 flex items-center justify-center transition-colors text-xs" title="View">
-                👁️
+                <AppIcon e="👁" />
               </button>
               <button type="button" onClick={onEdit}
                 className="w-7 h-7 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-400 hover:text-emerald-400 flex items-center justify-center transition-colors text-xs" title="Edit">
-                ✏️
+                <AppIcon e="✏" />
               </button>
               <button type="button" onClick={onDelete}
                 className="w-7 h-7 rounded-md bg-slate-800 hover:bg-red-900/40 border border-slate-700 hover:border-red-700/50 text-slate-400 hover:text-red-400 flex items-center justify-center transition-colors text-xs" title="Delete">
-                🗑️
+                <AppIcon e="🗑" />
               </button>
             </div>
           </div>
@@ -847,7 +848,7 @@ function ItineraryCard({ item, index, total, onView, onEdit, onDelete, onPreview
               )}
               {item.notes && (
                 <p className="text-[11px] text-amber-300 bg-amber-900/10 border border-amber-700/20 rounded-lg px-2 py-1 leading-snug">
-                  📝 {item.notes}
+                  <AppIcon e="📝" /> {item.notes}
                 </p>
               )}
             </div>
@@ -891,7 +892,7 @@ function ItineraryCard({ item, index, total, onView, onEdit, onDelete, onPreview
             <div>
               <a href={item.location.url} target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-[11px] text-emerald-400 hover:text-emerald-300 transition-colors">
-                📍 View on Google Maps ↗
+                <AppIcon e="📍" /> View on Google Maps ↗
               </a>
             </div>
           )}
@@ -931,7 +932,7 @@ function DayTabs({ days, unscheduled, activeDay, onSelect }) {
               </span>
               {d.items.length > 0 ? (
                 <span className={`relative z-10 mt-0.5 flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full ${active ? "bg-slate-100/10 text-slate-100" : "bg-slate-700/70 text-slate-300"}`}>
-                  {allReached && <span className={`${active ? "text-slate-100" : "text-emerald-400"} itin-reached-pulse inline-block`}>✓</span>}
+                  {allReached && <span className={`${active ? "text-slate-100" : "text-emerald-400"} itin-reached-pulse inline-block`}><AppIcon e="✓" /></span>}
                   {d.items.length} stop{d.items.length !== 1 ? "s" : ""}
                 </span>
               ) : (
@@ -1142,13 +1143,13 @@ export default function AdminItinerary() {
 
           {items.length === 0 ? (
             <div className="text-center py-16 text-slate-500">
-              <p className="text-5xl mb-4">🗺️</p>
+              <p className="text-5xl mb-4"><AppIcon e="🗺" /></p>
               <p className="text-base font-semibold text-slate-400 mb-1">No itinerary points yet</p>
               <p className="text-sm">Add the first stop to start building your route!</p>
             </div>
           ) : activeItems.length === 0 ? (
             <div className="text-center py-16 text-slate-500">
-              <p className="text-5xl mb-4">📅</p>
+              <p className="text-5xl mb-4"><AppIcon e="📅" /></p>
               <p className="text-base font-semibold text-slate-400 mb-1">No stops planned for {dayLabel} yet</p>
               <p className="text-sm">Add a stop above to start building this day's plan.</p>
             </div>

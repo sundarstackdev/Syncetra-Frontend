@@ -3,6 +3,7 @@ import { useTrip } from "../../context/TripContext";
 import DashboardTripPicker from "./DashboardTripPicker";
 import { TripStatBox } from "./TripStatBox";
 import { tripPhase, phaseBadge, fmtTripDate } from "./tripUtils";
+import { AppIcon } from "../ui/AppIcon";
 
 export default function SelectedTripCard({
   tripsLink = "/admin/trips",
@@ -58,7 +59,7 @@ export default function SelectedTripCard({
               />
             ) : (
               <div className="w-full h-40 lg:h-full min-h-[10rem] bg-gradient-to-br from-indigo-900/60 to-slate-900 flex items-center justify-center">
-                <span className="text-6xl opacity-20">✈️</span>
+                <span className="text-6xl opacity-20"><AppIcon e="✈" /></span>
               </div>
             )}
           </div>
@@ -74,7 +75,7 @@ export default function SelectedTripCard({
                     rel="noopener noreferrer"
                     className="text-[11px] text-indigo-400 hover:text-indigo-300 transition-colors mt-0.5 flex items-center gap-1"
                   >
-                    📍 {selectedTrip.location.name.split(",")[0]} ↗
+                    <AppIcon e="📍" /> {selectedTrip.location.name.split(",")[0]} ↗
                   </a>
                 )}
               </div>

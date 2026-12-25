@@ -5,6 +5,7 @@ import ZoomableImage from "../../../components/ui/ZoomableImage";
 import TripLocationMap from "../../../components/trip/TripLocationMap";
 import MasterPageShell, { MasterList, MasterListItem, MasterListEmpty } from "../../../components/layout/MasterPageShell";
 import { formatDateTimeDisplay } from "../../../utils/dateTimeUtils";
+import { AppIcon, Glyph } from "../../../components/ui/AppIcon";
 
 // ─── Trip type metadata ───────────────────────────────────────────────────────
 const TRIP_TYPES = [
@@ -175,7 +176,7 @@ function TripStatusText({ type, compact = false }) {
   if (compact) {
     return (
       <div className="mt-2 inline-flex items-center gap-2 px-3 py-1.5 rounded-full" style={{ border, background: bg }}>
-        <span className="text-sm leading-none">{icon}</span>
+        <span className="text-sm leading-none"><Glyph value={icon} /></span>
         <span style={{ ...shimmer, fontSize: "0.72rem" }}>{text}</span>
       </div>
     );
@@ -183,7 +184,7 @@ function TripStatusText({ type, compact = false }) {
 
   return (
     <div className="rounded-2xl p-5 flex items-center gap-4" style={{ border, background: `linear-gradient(135deg,${bg} 0%,rgba(255,255,255,0.9) 100%)` }}>
-      <span className="text-3xl leading-none">{icon}</span>
+      <span className="text-3xl leading-none"><Glyph value={icon} /></span>
       <div>
         <p className="text-[10px] uppercase tracking-widest text-slate-500 mb-1.5 font-semibold">Trip Status</p>
         <span style={{ ...shimmer, fontSize: "1.4rem" }}>{text}</span>
@@ -310,9 +311,9 @@ function TripViewModal({ trip, onClose }) {
             {trip.status}
           </span>
           <span className="inline-flex items-center gap-1 text-xs text-slate-400 bg-slate-800/60 border border-slate-700/60 px-2.5 py-1 rounded-full">
-            👥 {memberCount} member{memberCount !== 1 ? "s" : ""}
+            <AppIcon e="👥" /> {memberCount} member{memberCount !== 1 ? "s" : ""}
           </span>
-          <span className="text-xs text-slate-500">{tripType.icon} {tripType.label}</span>
+          <span className="text-xs text-slate-500"><Glyph value={tripType.icon} /> {tripType.label}</span>
         </div>
 
         <div className="p-5 pt-3 space-y-4">
@@ -387,10 +388,10 @@ function TripCard({ trip, onView }) {
             <div
               className="absolute inset-0 flex flex-col items-center justify-center gap-1"
               style={{
-                background: `linear-gradient(135deg, rgba(${tripType.glow},0.15) 0%, #1e293b 100%)`,
+                background: `linear-gradient(135deg, rgba(${tripType.glow},0.12) 0%, #fff7ed 100%)`,
               }}
             >
-              <span className="text-3xl opacity-50">{tripType.icon}</span>
+              <span className="text-3xl opacity-50"><Glyph value={tripType.icon} /></span>
             </div>
           )}
         </div>
@@ -409,7 +410,7 @@ function TripCard({ trip, onView }) {
               {trip.status}
             </span>
             <span className="text-[10px] text-slate-500 shrink-0">
-              {tripType.icon} {tripType.label}
+              <Glyph value={tripType.icon} /> {tripType.label}
             </span>
           </div>
           <p className="text-sm text-slate-400 mb-1.5 line-clamp-2 sm:line-clamp-none leading-relaxed">

@@ -24,6 +24,7 @@ import {
   getChecklistItem,
 } from "../../../services/trips";
 import ZoomableImage from "../../../components/ui/ZoomableImage";
+import { AppIcon } from "../../../components/ui/AppIcon";
 
 const INPUT =
   "w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-200 placeholder-slate-500";
@@ -149,7 +150,7 @@ function ChecklistImageField({ value, onChange, onPreview, onPickFile }) {
         </div>
       ) : (
         <label className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-dashed border-slate-600 hover:border-emerald-600/60 text-slate-400 hover:text-emerald-400 text-xs transition-colors cursor-pointer">
-          <span>📷 Choose image (optional)</span>
+          <span><AppIcon e="📷" /> Choose image (optional)</span>
           <input
             ref={fileRef}
             type="file"

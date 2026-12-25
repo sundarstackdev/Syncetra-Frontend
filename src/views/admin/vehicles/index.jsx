@@ -11,6 +11,7 @@ import VehicleMetaBadges from "../../../components/vehicles/VehicleMetaBadges";
 import { useActionPopup } from "../../../hooks/useActionPopup";
 import { useDeleteConfirm } from "../../../hooks/useDeleteConfirm";
 import { useOnlineReload } from "../../../hooks/useOnlineReload";
+import { AppIcon, Glyph } from "../../../components/ui/AppIcon";
 
 /* ─── Constants ─────────────────────────────────────────────────────────────── */
 const VEHICLE_TYPES = [
@@ -539,7 +540,7 @@ function VehicleDetailModal({ vehicle, onClose, onEdit, onDelete }) {
             {/* Type badge */}
             <div className="absolute top-2 left-2">
               <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-black/60 text-white backdrop-blur-sm">
-                {icon} {typeLabel}
+                <Glyph value={icon} /> {typeLabel}
               </span>
             </div>
             {/* Top-right: download + fullscreen + close */}
@@ -571,7 +572,7 @@ function VehicleDetailModal({ vehicle, onClose, onEdit, onDelete }) {
         ) : (
           <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
             <div className="flex items-center gap-3">
-              <span className="text-3xl">{icon}</span>
+              <span className="text-3xl"><Glyph value={icon} /></span>
               <div>
                 <p className="font-bold text-slate-100">{vehicle.name || typeLabel}</p>
                 <p className="text-xs text-slate-400">{typeLabel}</p>
@@ -734,7 +735,7 @@ function VehicleCard({ vehicle, onView, onEdit, onDelete }) {
           )}
           <div className="absolute top-2 left-2">
             <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-black/60 text-white backdrop-blur-sm">
-              {icon} {typeLabel}
+              <Glyph value={icon} /> {typeLabel}
             </span>
           </div>
           {/* Download + fullscreen buttons */}
@@ -766,7 +767,7 @@ function VehicleCard({ vehicle, onView, onEdit, onDelete }) {
         <div className="flex flex-col gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              {imgs.length === 0 && <span className="text-xl shrink-0">{icon}</span>}
+              {imgs.length === 0 && <span className="text-xl shrink-0"><Glyph value={icon} /></span>}
               <p className="font-bold text-slate-100 text-base sm:text-lg truncate">{vehicle.name}</p>
               {vehicle._pending && <PendingBadge />}
             </div>
@@ -973,7 +974,7 @@ export default function AdminVehicles() {
           {items.length === 0 && !showForm ? (
             <div className="text-center py-12 space-y-3">
               <div className="w-14 h-14 mx-auto rounded-2xl bg-slate-800/60 border border-slate-700/40 flex items-center justify-center text-2xl">
-                🚌
+                <AppIcon e="🚌" />
               </div>
               <div>
                 <p className="text-slate-300 font-medium text-sm">No vehicles added yet</p>

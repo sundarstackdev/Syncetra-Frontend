@@ -8,6 +8,7 @@ import DatePickerField, { getTodayStr } from "../../../components/ui/DatePickerF
 import { previewSound } from "../../../components/alarm-popup/AlarmPopup";
 import AlarmTargetFields, { buildAlarmTargetPayload } from "../../../components/alarms/AlarmTargetFields";
 import { useActionPopup } from "../../../hooks/useActionPopup";
+import { Glyph } from "../../../components/ui/AppIcon";
 
 const SOUND_OPTIONS = [
   {
@@ -190,7 +191,7 @@ export default function ScheduleAlarm() {
                   {active && (
                     <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-red-500" />
                   )}
-                  <span className="text-2xl">{opt.icon}</span>
+                  <span className="text-2xl"><Glyph value={opt.icon} /></span>
                   <span className={`text-xs font-semibold ${active ? "text-red-400" : "text-slate-300"}`}>
                     {opt.label}
                   </span>

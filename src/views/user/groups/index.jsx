@@ -6,6 +6,7 @@ import { useTrip } from "../../../context/TripContext";
 import MasterPageShell, { MasterList, MasterListItem, MasterListEmpty } from "../../../components/layout/MasterPageShell";
 import ZoomableImage from "../../../components/ui/ZoomableImage";
 import { formatDateTimeDisplay } from "../../../utils/dateTimeUtils";
+import { AppIcon } from "../../../components/ui/AppIcon";
 
 const fmtDate = (iso) => (iso ? formatDateTimeDisplay(iso).split(",")[0] : null);
 
@@ -76,7 +77,7 @@ function GroupViewModal({ group, trip, onClose }) {
             <div className="absolute bottom-0 left-0 right-0 px-5 pb-4 pointer-events-none">
               <h2 className="text-2xl font-bold text-slate-100">{group.groupName}</h2>
               {trip && (
-                <p className="text-sm text-slate-100/80 mt-0.5">✈️ {trip.tripName}</p>
+                <p className="text-sm text-slate-100/80 mt-0.5"><AppIcon e="✈" /> {trip.tripName}</p>
               )}
             </div>
           </div>
@@ -85,7 +86,7 @@ function GroupViewModal({ group, trip, onClose }) {
             <div>
               <h2 className="text-xl font-bold text-slate-100">{group.groupName}</h2>
               {trip && (
-                <p className="text-sm text-slate-400 mt-0.5">✈️ {trip.tripName}</p>
+                <p className="text-sm text-slate-400 mt-0.5"><AppIcon e="✈" /> {trip.tripName}</p>
               )}
             </div>
             <button type="button" onClick={onClose} className="p-1.5 rounded-full hover:bg-slate-800 text-slate-400 transition-colors">
@@ -101,7 +102,7 @@ function GroupViewModal({ group, trip, onClose }) {
             </span>
           )}
           <span className="inline-flex items-center gap-1 text-xs text-slate-400 bg-slate-800/60 border border-slate-700/60 px-2.5 py-1 rounded-full">
-            👥 {memberCount} member{memberCount !== 1 ? "s" : ""}
+            <AppIcon e="👥" /> {memberCount} member{memberCount !== 1 ? "s" : ""}
           </span>
         </div>
 
@@ -136,7 +137,7 @@ function GroupViewModal({ group, trip, onClose }) {
             </>
           ) : (
             <div className="bg-slate-800/40 border border-slate-700/40 rounded-xl px-4 py-3 text-sm text-slate-500 flex items-center gap-2">
-              <span>✈️</span> No trip linked to this group yet.
+              <span><AppIcon e="✈" /></span> No trip linked to this group yet.
             </div>
           )}
 
@@ -220,7 +221,7 @@ function GroupCoverThumb({ trip }) {
           />
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-gradient-to-br from-slate-700 to-slate-900">
-            <span className="text-3xl opacity-30">✈️</span>
+            <span className="text-3xl opacity-30"><AppIcon e="✈" /></span>
             {trip && (
               <span className="text-[10px] text-slate-500 px-1 text-center leading-tight line-clamp-2">
                 {trip.tripName}
@@ -254,13 +255,13 @@ function GroupCard({ group, trip, onView }) {
             <span
               className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full border ${MEMBER_BADGE}`}
             >
-              👥 {memberCount} member{memberCount !== 1 ? "s" : ""}
+              <AppIcon e="👥" /> {memberCount} member{memberCount !== 1 ? "s" : ""}
             </span>
             {trip ? (
               <span
                 className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full border capitalize ${tripBadge}`}
               >
-                ✈️ {trip.tripName}
+                <AppIcon e="✈" /> {trip.tripName}
               </span>
             ) : (
               <span className="inline-flex items-center text-[10px] font-medium px-2.5 py-1 rounded-full bg-slate-800 text-slate-500 border border-slate-700">

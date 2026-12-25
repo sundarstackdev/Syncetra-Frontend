@@ -5,6 +5,7 @@ import { TripModuleShell } from "../../../components/trip/TripSelector";
 import { getExpenses, getSponsors } from "../../../services/trips";
 import ZoomableImage from "../../../components/ui/ZoomableImage";
 import SponsorWall from "../../../components/trip/SponsorWall";
+import { AppIcon, Glyph } from "../../../components/ui/AppIcon";
 
 const fmt = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 
@@ -111,7 +112,7 @@ export default function UserExpenses() {
           {totalSponsor > 0 && (
             <div className="relative rounded-2xl overflow-hidden border border-violet-500/30 bg-slate-900/80 p-4">
               <div className="flex items-center justify-between mb-2">
-                <p className="text-[10px] font-semibold text-violet-400 uppercase tracking-widest">🏢 Sponsor Fund</p>
+                <p className="text-[10px] font-semibold text-violet-400 uppercase tracking-widest"><AppIcon e="🏢" /> Sponsor Fund</p>
                 <span className={`text-[10px] font-black ${sponsorPct >= 90 ? "text-red-400" : "text-violet-400"}`}>{sponsorPct}%</span>
               </div>
               <p className="text-xl font-black text-slate-100">{fmt(totalSponsor)}</p>
@@ -156,7 +157,7 @@ export default function UserExpenses() {
       {/* ── Expense list ── */}
       {items.length === 0 ? (
         <div className="text-center py-10 text-slate-500">
-          <p className="text-3xl mb-2">💸</p>
+          <p className="text-3xl mb-2"><AppIcon e="💸" /></p>
           <p className="text-sm">No expenses recorded yet.</p>
         </div>
       ) : (
@@ -166,7 +167,7 @@ export default function UserExpenses() {
             return (
               <li key={x._id} className="bg-slate-900/60 border border-slate-800 rounded-xl px-4 py-3">
                 <div className="flex items-center gap-3">
-                  <span className="text-xl shrink-0">{icon}</span>
+                  <span className="text-xl shrink-0"><Glyph value={icon} /></span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <p className="text-sm font-medium text-slate-200 capitalize">{x.category || "Other"}</p>

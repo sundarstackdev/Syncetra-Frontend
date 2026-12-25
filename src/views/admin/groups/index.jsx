@@ -11,6 +11,7 @@ import MasterPageShell, { MasterList, MasterListItem } from "../../../components
 import SyncetraLoader from "../../../components/ui/SyncetraLoader";
 import ZoomableImage from "../../../components/ui/ZoomableImage";
 import SearchableSelect from "../../../components/ui/SearchableSelect";
+import { AppIcon } from "../../../components/ui/AppIcon";
 
 const STATUS_COVER_GLOW = {
   planned: "trip-cover-glow--planned",
@@ -46,7 +47,7 @@ function GroupCoverThumb({ trip }) {
           />
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-gradient-to-br from-slate-700 to-slate-900">
-            <span className="text-3xl opacity-30">✈️</span>
+            <span className="text-3xl opacity-30"><AppIcon e="✈" /></span>
             {trip && (
               <span className="text-[10px] text-slate-500 px-1 text-center leading-tight line-clamp-2">
                 {trip.tripName}
@@ -251,13 +252,13 @@ export default function AdminGroups() {
                       <span
                         className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full border ${MEMBER_BADGE}`}
                       >
-                        👥 {memberCount} member{memberCount !== 1 ? "s" : ""}
+                        <AppIcon e="👥" /> {memberCount} member{memberCount !== 1 ? "s" : ""}
                       </span>
                       {trip ? (
                         <span
                           className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full border capitalize ${tripBadge}`}
                         >
-                          ✈️ {trip.tripName}
+                          <AppIcon e="✈" /> {trip.tripName}
                         </span>
                       ) : (
                         <span className="inline-flex items-center text-[10px] font-medium px-2.5 py-1 rounded-full bg-slate-800 text-slate-500 border border-slate-700">

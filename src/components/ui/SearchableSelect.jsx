@@ -15,6 +15,7 @@ import {
   SYNC_SELECT_OPTION_LABEL,
   SYNC_SELECT_CHEVRON,
 } from "./formControlStyles";
+import { Glyph } from "./AppIcon";
 
 export const SELECT_TRIGGER_LAYOUT = SYNC_SELECT_LAYOUT;
 export const SELECT_TRIGGER_DEFAULT = SYNC_SELECT_TRIGGER;
@@ -51,7 +52,7 @@ function OptionRow({ opt, active }) {
     <>
       {opt.icon != null && opt.icon !== "" && (
         <span className={SYNC_SELECT_ICON} aria-hidden>
-          {opt.icon}
+          <Glyph value={opt.icon} />
         </span>
       )}
       <span className={`${SYNC_SELECT_OPTION_LABEL} min-w-0`}>
@@ -184,7 +185,7 @@ export default function SearchableSelect({
       >
         {selected?.icon != null && selected.icon !== "" && (
           <span className={SYNC_SELECT_ICON} aria-hidden>
-            {selected.icon}
+            <Glyph value={selected.icon} />
           </span>
         )}
         <span className={`${SYNC_SELECT_TRIGGER_LABEL} ${triggerMuted ? "text-slate-500" : "text-slate-100"}`}>
