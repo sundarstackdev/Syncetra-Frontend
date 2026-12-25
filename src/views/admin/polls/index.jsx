@@ -183,7 +183,7 @@ const STATUS_META = {
   paused: {
     label: "Paused",
     icon: "⏸",
-    cls: "bg-yellow-600/20 text-yellow-300 border-yellow-700/40",
+    cls: "bg-white text-stone-700 border-yellow-700/40",
   },
   closed: {
     label: "Closed",
@@ -214,8 +214,8 @@ function StatusBadge({ status, className = "" }) {
 }
 
 const TYPE_BADGE = {
-  general: "bg-blue-600/20 text-blue-300 border border-blue-700/40",
-  trip: "bg-amber-600/20 text-amber-300 border border-amber-700/40",
+  general: "bg-white text-stone-700 border border-[#e0d6c7]",
+  trip: "bg-white text-stone-700 border border-[#e0d6c7]",
 };
 
 /** Equal-width action column on sm+ */
@@ -392,7 +392,7 @@ function AnalyticsModal({ pollId, onClose }) {
         onClick={(e) => e.stopPropagation()}
         style={{
           boxShadow:
-            "0 0 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(120,113,108,0.08)",
+            "0 1px 2px rgba(28,25,23,0.08)",
         }}
       >
         {/* ── Header ── */}
@@ -471,7 +471,7 @@ function AnalyticsModal({ pollId, onClose }) {
                       className="h-full rounded-full bg-gradient-to-r from-emerald-700 to-emerald-400 transition-all duration-700"
                       style={{
                         width: `${participationPct}%`,
-                        boxShadow: "0 0 8px rgba(249,115,22,0.4)",
+                        boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
                       }}
                     />
                   </div>
@@ -509,9 +509,9 @@ function AnalyticsModal({ pollId, onClose }) {
                 const isLeadingOpt = opt.isLeading && data.totalVotes > 0;
                 const barGradient = isLeadingOpt
                   ? isCompleted
-                    ? "linear-gradient(90deg,#92400e,#f59e0b,#fde047,#f59e0b)"
-                    : "linear-gradient(90deg,#f59e0b,#f97316,#c2410c)"
-                  : "linear-gradient(90deg,#d6c7b4,#b8a78f)";
+                    ? "#d97706"
+                    : "#ea580c"
+                  : "#a8a29e";
 
                 return (
                   <div
@@ -538,8 +538,8 @@ function AnalyticsModal({ pollId, onClose }) {
                           <span
                             className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 mt-0.5 border ${
                               isCompleted
-                                ? "bg-amber-600/20 text-amber-300 border-amber-500/30"
-                                : "bg-emerald-600/20 text-emerald-300 border-emerald-500/30"
+                                ? "bg-white text-stone-700 border-amber-500/30"
+                                : "bg-white text-stone-700 border-emerald-500/30"
                             }`}
                           >
                             {isCompleted ? "Winner" : "Leading"}
@@ -571,8 +571,8 @@ function AnalyticsModal({ pollId, onClose }) {
                             background: barGradient,
                             boxShadow: isLeadingOpt
                               ? isCompleted
-                                ? "0 0 10px rgba(245,158,11,0.5)"
-                                : "0 0 10px rgba(249,115,22,0.45)"
+                                ? "0 1px 2px rgba(28,25,23,0.08)"
+                                : "0 1px 2px rgba(28,25,23,0.08)"
                               : "none",
                           }}
                         />
@@ -684,19 +684,19 @@ function ViewPollModal({ poll, trips, onClose }) {
                   style={{
                     background: "rgba(245,158,11,0.12)",
                     border: "1px solid rgba(245,158,11,0.3)",
-                    boxShadow: "0 0 8px rgba(245,158,11,0.12)",
+                    boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
                   }}
                 >
                   <span
                     className="text-[9px] font-bold uppercase tracking-widest"
-                    style={{ color: "rgba(167,139,250,0.65)" }}
+                    style={{ color: "#78716c" }}
                   >
                     Trip
                   </span>
-                  <span className="w-px h-2.5 bg-violet-500/30" />
+                  <span className="w-px h-2.5 bg-stone-300" />
                   <span
                     className="text-[10px] font-semibold"
-                    style={{ color: "#c4b5fd" }}
+                    style={{ color: "#44403c" }}
                   >
                     {trip.tripName}
                   </span>
@@ -811,8 +811,8 @@ function ViewPollModal({ poll, trips, onClose }) {
                         <span
                           className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-black text-stone-900"
                           style={{
-                            background: `linear-gradient(135deg, ${OPT_COLORS[i % 8]}, ${OPT_COLORS[i % 8]}88)`,
-                            boxShadow: `0 0 10px ${OPT_COLORS[i % 8]}55`,
+                            background: OPT_COLORS[i % 8],
+                            boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
                           }}
                         >
                           {i + 1}
@@ -840,7 +840,7 @@ function ViewPollModal({ poll, trips, onClose }) {
                             background: `linear-gradient(90deg, ${OPT_COLORS[i % 8]}88, ${OPT_COLORS[i % 8]})`,
                             boxShadow:
                               barPct > 0
-                                ? `0 0 8px ${OPT_COLORS[i % 8]}55`
+                                ? "0 1px 2px rgba(28,25,23,0.08)"
                                 : "none",
                           }}
                         />
@@ -1450,7 +1450,7 @@ function PollMemberStat({ label, value, variant, className = "" }) {
 function PollPendingBadge() {
   return (
     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-300 text-[10px] font-semibold tracking-wide uppercase">
-      <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shadow-[0_0_6px_#fbbf24]" />
+      <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shadow-sm" />
       Not Synced
     </span>
   );
@@ -1511,21 +1511,21 @@ function PollCard({
                       <span
                         className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full shrink-0"
                         style={{
-                          background: "rgba(245,158,11,0.12)",
-                          border: "1px solid rgba(245,158,11,0.3)",
-                          boxShadow: "0 0 8px rgba(245,158,11,0.12)",
+                          background: "#ffffff",
+                          border: "1px solid #e0d6c7",
+                          boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
                         }}
                       >
                         <span
                           className="text-[9px] font-bold uppercase tracking-widest"
-                          style={{ color: "rgba(167,139,250,0.65)" }}
+                          style={{ color: "#78716c" }}
                         >
                           Trip
                         </span>
-                        <span className="w-px h-2.5 bg-violet-500/30" />
+                        <span className="w-px h-2.5 bg-stone-300" />
                         <span
                           className="text-[10px] font-semibold"
-                          style={{ color: "#c4b5fd" }}
+                          style={{ color: "#44403c" }}
                         >
                           {tripName}
                         </span>
@@ -1625,8 +1625,8 @@ function PollCard({
                         <span
                           className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-black text-stone-900"
                           style={{
-                            background: `linear-gradient(135deg, ${OPT_COLORS[i % 8]}, ${OPT_COLORS[i % 8]}88)`,
-                            boxShadow: `0 0 8px ${OPT_COLORS[i % 8]}50`,
+                            background: OPT_COLORS[i % 8],
+                            boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
                             animation: `pollNumPop 0.4s ease both ${i * 50 + 100}ms`,
                           }}
                         >
@@ -1674,9 +1674,9 @@ function PollCard({
                             minWidth: barPct > 0 ? "0.25rem" : 0,
                             boxShadow:
                               isLeading && status === "completed"
-                                ? "0 0 8px rgba(245,158,11,0.5)"
+                                ? "0 1px 2px rgba(28,25,23,0.08)"
                                 : isLeading
-                                  ? "0 0 8px rgba(249,115,22,0.5)"
+                                  ? "0 1px 2px rgba(28,25,23,0.08)"
                                   : "none",
                           }}
                         />

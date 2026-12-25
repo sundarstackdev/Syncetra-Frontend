@@ -406,7 +406,7 @@ function MemberCard({
                   : pct >= 50
                   ? "linear-gradient(90deg,#3b82f6,#2563eb)"
                   : "linear-gradient(90deg,#f59e0b,#d97706)",
-                boxShadow: pct > 0 ? "0 0 10px rgba(59,130,246,0.35)" : "none",
+                boxShadow: pct > 0 ? "0 1px 2px rgba(28,25,23,0.08)" : "none",
               }}
             />
           </div>
@@ -643,7 +643,7 @@ function MemberCard({
 
                                 {tx.paymentDate && (
                                   <div className="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-gradient-to-br from-cyan-950/50 to-slate-900/60 border border-cyan-700/30"
-                                    style={{ boxShadow: "0 0 12px rgba(251,146,60,0.12)" }}>
+                                    style={{ boxShadow: "0 1px 2px rgba(28,25,23,0.08)" }}>
                                     <svg className="w-3 h-3 text-cyan-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                                       <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                     </svg>
@@ -794,7 +794,7 @@ export default function AdminShareCollection() {
               { label: "Due Members",    icon: "⌛", val: pendingMembersCount,     sub: `of ${members.length}`,  cls: pendingMembersCount > 0 ? "text-amber-400" : "text-emerald-400", glow: pendingMembersCount > 0 ? "rgba(245,158,11,0.14)" : "rgba(249,115,22,0.14)" },
             ].map(({ label, icon, val, sub, cls, glow }) => (
               <div key={label} className="relative overflow-hidden bg-slate-900/80 border border-slate-800 rounded-xl p-3"
-                style={{ boxShadow: `0 0 18px ${glow}` }}>
+                style={{ boxShadow: "0 1px 2px rgba(28,25,23,0.08)" }}>
                 <div className="flex items-center justify-between mb-0.5">
                   <p className="text-[10px] text-slate-500 uppercase tracking-wide">{label}</p>
                   <span className="text-xs opacity-70"><Glyph value={icon} /></span>

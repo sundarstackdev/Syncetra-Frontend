@@ -21,14 +21,14 @@ const STATUS_COVER_GLOW = {
 };
 
 const TRIP_LINK_BADGE = {
-  planned: "bg-blue-600/20 text-blue-400 border-blue-700/40 shadow-[0_0_14px_rgba(251,191,36,0.28)]",
-  active: "bg-emerald-600/20 text-emerald-400 border-emerald-700/40 shadow-[0_0_14px_rgba(251,146,60,0.32)]",
-  completed: "bg-amber-600/20 text-amber-300 border-amber-700/40 shadow-[0_0_14px_rgba(251,191,36,0.32)]",
-  cancelled: "bg-red-600/20 text-red-400 border-red-700/40 shadow-[0_0_14px_rgba(239,68,68,0.28)]",
+  planned: "bg-white text-stone-700 border-blue-700/40 shadow-sm",
+  active: "bg-white text-stone-700 border-emerald-700/40 shadow-sm",
+  completed: "bg-white text-stone-700 border-amber-700/40 shadow-sm",
+  cancelled: "bg-red-600/20 text-red-400 border-red-700/40 shadow-sm",
 };
 
 const MEMBER_BADGE =
-  "bg-violet-600/20 text-violet-300 border-violet-700/40 shadow-[0_0_14px_rgba(245,158,11,0.28)]";
+  "bg-white text-stone-700 border-violet-700/40 shadow-sm";
 
 function GroupCoverThumb({ trip }) {
   const coverGlowClass = trip

@@ -27,7 +27,7 @@ function HotelListItem({ hotel, onView }) {
       {/* Cover column */}
       <div className="relative shrink-0 w-full h-44 sm:h-auto sm:w-52 md:w-60 sm:min-h-[9.5rem] sm:self-stretch bg-slate-950 border-b sm:border-b-0 sm:border-r border-slate-800/60 p-1.5">
         <div className="relative h-full w-full rounded-lg overflow-hidden border"
-          style={{ borderColor: `rgba(${statusStyle.rgb},0.4)`, boxShadow: `0 0 18px rgba(${statusStyle.rgb},0.16)` }}>
+          style={{ borderColor: `rgba(${statusStyle.rgb},0.4)`, boxShadow: "0 1px 2px rgba(28,25,23,0.08)" }}>
           {cover ? (
             <ZoomableImage src={cover} alt={hotel.hotelName} className="w-full h-full object-cover" />
           ) : (

@@ -29,9 +29,9 @@ const fmtTime = (iso) => {
 };
 
 const STATUS_OPTS = [
-  { value: "present", label: "P", full: "Present", dot: "bg-emerald-500", cls: "bg-emerald-600/20 text-emerald-400 border-emerald-600/40" },
+  { value: "present", label: "P", full: "Present", dot: "bg-emerald-500", cls: "bg-white text-stone-700 border-emerald-600/40" },
   { value: "absent",  label: "A", full: "Absent",  dot: "bg-red-500",     cls: "bg-red-600/20 text-red-400 border-red-600/40" },
-  { value: "late",    label: "L", full: "Late",    dot: "bg-amber-500",    cls: "bg-amber-600/20 text-amber-400 border-amber-600/40" },
+  { value: "late",    label: "L", full: "Late",    dot: "bg-amber-500",    cls: "bg-white text-stone-700 border-amber-600/40" },
 ];
 const getStatusOpt = (s) => STATUS_OPTS.find((o) => o.value === s) || STATUS_OPTS[0];
 

@@ -38,9 +38,9 @@ const TRIP_TYPES = [
 const tripTypeMap = Object.fromEntries(TRIP_TYPES.map((t) => [t.value, t]));
 
 const STATUS_BADGE = {
-  planned: "bg-blue-600/20 text-blue-400 border border-blue-700/40",
-  active: "bg-emerald-600/20 text-emerald-400 border border-emerald-700/40",
-  completed: "bg-amber-600/20 text-amber-300 border border-amber-700/40",
+  planned: "bg-white text-stone-700 border border-[#e0d6c7]",
+  active: "bg-white text-stone-700 border border-[#e0d6c7]",
+  completed: "bg-white text-stone-700 border border-[#e0d6c7]",
   cancelled: "bg-red-600/20 text-red-400 border border-red-700/40",
 };
 
@@ -983,7 +983,7 @@ function CountdownTile({ value, label, glow, size = "sm" }) {
         className={`digit-drop font-bold tabular-nums leading-none ${isLg ? "text-3xl sm:text-4xl" : "text-lg"}`}
         style={{
           color: `rgb(${glow})`,
-          textShadow: `0 0 12px rgba(${glow}, 0.6)`,
+          textShadow: "0 1px 2px rgba(28,25,23,0.08)",
         }}
       >
         {pad2(value)}
@@ -1040,9 +1040,9 @@ function TripCountdownFull({ trip }) {
     <div
       className="rounded-2xl p-5 relative overflow-hidden"
       style={{
-        background: `linear-gradient(135deg, rgba(${glow}, 0.12) 0%, rgba(255,255,255,0.9) 60%, rgba(${glow}, 0.06) 100%)`,
+        background: `linear-gradient(#ffffff,#ffffff)`,
         border: `1px solid rgba(${glow}, 0.25)`,
-        boxShadow: `0 0 30px rgba(${glow}, 0.1)`,
+        boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
         backgroundSize: "300% 300%",
         animation: "gradShift 6s ease infinite",
       }}
@@ -1124,7 +1124,7 @@ function TripCreationSuccessPopup({ data, onClose }) {
           style={{
             background: "linear-gradient(160deg,#ffffff,#fff7ed)",
             border: `1px solid rgba(${tripType.glow}, 0.45)`,
-            boxShadow: `0 0 80px rgba(${tripType.glow}, 0.3), 0 0 160px rgba(${tripType.glow}, 0.1), 0 40px 100px rgba(0,0,0,0.7)`,
+            boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
             opacity: closing ? 0 : 1,
             transform: closing ? "scale(0.9)" : undefined,
             transition: "opacity 0.35s ease, transform 0.35s ease",
@@ -1169,7 +1169,7 @@ function TripCreationSuccessPopup({ data, onClose }) {
                   backgroundClip: "text",
                   animation:
                     "goldShimmer 2s linear infinite, titleFloat 3s ease-in-out infinite",
-                  filter: "drop-shadow(0 0 18px rgba(245,158,11,0.55))",
+                  filter: "none",
                 }}
               >
                 {isUpdated ? "TRIP UPDATED" : "TRIP MODE ON"}
@@ -1181,7 +1181,7 @@ function TripCreationSuccessPopup({ data, onClose }) {
               <span
                 className="spin-in text-7xl inline-block"
                 style={{
-                  filter: `drop-shadow(0 0 28px rgba(${tripType.glow}, 0.85))`,
+                  filter: "none",
                 }}
               >
                 <AppIcon e="🎉" />
@@ -1216,7 +1216,7 @@ function TripCreationSuccessPopup({ data, onClose }) {
                   style={{
                     background: `rgba(${tripType.glow}, 0.1)`,
                     border: `2px solid rgba(${tripType.glow}, 0.45)`,
-                    boxShadow: `0 0 45px rgba(${tripType.glow}, 0.3), 0 0 80px rgba(${tripType.glow}, 0.12)`,
+                    boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
                   }}
                 >
                   <Glyph value={tripType.icon} />
@@ -1232,7 +1232,7 @@ function TripCreationSuccessPopup({ data, onClose }) {
                   background: `rgba(${tripType.glow}, 0.15)`,
                   border: `1px solid rgba(${tripType.glow}, 0.4)`,
                   color: `rgb(${tripType.glow})`,
-                  boxShadow: `0 0 14px rgba(${tripType.glow}, 0.2)`,
+                  boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
                 }}
               >
                 <span><Glyph value={tripType.icon} /></span>
@@ -1253,7 +1253,7 @@ function TripCreationSuccessPopup({ data, onClose }) {
                 className="text-base font-semibold"
                 style={{
                   color: `rgba(${tripType.glow}, 0.95)`,
-                  textShadow: `0 0 18px rgba(${tripType.glow}, 0.5)`,
+                  textShadow: "0 1px 2px rgba(28,25,23,0.08)",
                 }}
               >
                 {data.tripName}
@@ -1602,7 +1602,7 @@ function EpassViewModal({ trip, onClose }) {
           style={{
             background: "linear-gradient(160deg,#ffffff,#fff7ed)",
             border: `1px solid rgba(${EPASS_GLOW}, 0.4)`,
-            boxShadow: `0 0 70px rgba(${EPASS_GLOW}, 0.22), 0 40px 100px rgba(0,0,0,0.7)`,
+            boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
             opacity: closing ? 0 : 1,
             transform: closing ? "scale(0.9)" : undefined,
             transition: "opacity 0.3s ease, transform 0.3s ease",
@@ -1624,7 +1624,7 @@ function EpassViewModal({ trip, onClose }) {
             <div className="flex items-center gap-3 min-w-0">
               <span
                 className="spin-in text-3xl inline-block shrink-0"
-                style={{ filter: `drop-shadow(0 0 14px rgba(${EPASS_GLOW}, 0.7))` }}
+                style={{ filter: "none" }}
               >
                 <AppIcon e="📄" />
               </span>
@@ -1704,7 +1704,7 @@ function TripCard({ trip, onView, onEdit, onDelete, onCoverChange, onTasks, onEp
           <div
             className="absolute inset-0 flex flex-col items-center justify-center gap-1"
             style={{
-              background: `linear-gradient(135deg, rgba(${tripType.glow},0.12) 0%, #fff7ed 100%)`,
+              background: `linear-gradient(#ffffff,#ffffff)`,
             }}
           >
             <span className="text-3xl opacity-50"><Glyph value={tripType.icon} /></span>
@@ -1749,7 +1749,7 @@ function TripCard({ trip, onView, onEdit, onDelete, onCoverChange, onTasks, onEp
             </span>
             {trip._pending && (
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-300 text-[10px] font-semibold tracking-wide shrink-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shadow-[0_0_6px_#fbbf24]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shadow-sm" />
                 Not Synced
               </span>
             )}

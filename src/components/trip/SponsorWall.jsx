@@ -9,13 +9,7 @@ const KF = `
 @keyframes swShimmer   { 0%{background-position:200% center} 100%{background-position:-200% center} }
 .sw-chip-in   { animation: swFadeUp 0.45s cubic-bezier(0.22,1,0.36,1) both; }
 .sw-halo-spin { animation: swHaloSpin 6s linear infinite; }
-.sw-shimmer-text {
-  background: linear-gradient(90deg,#fde68a,#f59e0b,#fde68a);
-  background-size: 250% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: swShimmer 3s linear infinite;
-}
+.sw-shimmer-text { color:#b45309; }
 `;
 
 const RING = [
@@ -32,7 +26,7 @@ export default function SponsorWall({ sponsors = [], onPreview }) {
   return (
     <div className="mt-3">
       <style>{KF}</style>
-      <p className="text-[10px] font-semibold text-amber-300/80 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+      <p className="text-[10px] font-semibold text-[#c2410c] uppercase tracking-widest mb-2 flex items-center gap-1.5">
         <span><AppIcon e="🏆" /></span> Sponsors
       </p>
       <div className="flex gap-2.5 overflow-x-auto pb-1 -mx-1 px-1" style={{ scrollbarWidth: "thin" }}>
@@ -48,7 +42,7 @@ export default function SponsorWall({ sponsors = [], onPreview }) {
               className="sw-chip-in shrink-0 flex flex-col items-center gap-1.5 w-[76px] group rounded-2xl px-2 py-2.5 border transition-all duration-300 hover:-translate-y-0.5"
               style={{
                 animationDelay: `${Math.min(i, 10) * 60}ms`,
-                background: isTop ? "linear-gradient(160deg,rgba(245,158,11,0.1),rgba(30,27,58,0.7))" : "rgba(255,255,255,0.55)",
+                background: isTop ? "linear-gradient(160deg,#fffbeb,#ffffff)" : "rgba(255,255,255,0.55)",
                 borderColor: isTop ? "rgba(245,158,11,0.3)" : "rgba(214,196,170,0.8)",
               }}
             >
@@ -64,10 +58,10 @@ export default function SponsorWall({ sponsors = [], onPreview }) {
                   </div>
                 </div>
               </div>
-              <p className="text-[10px] text-slate-200 font-semibold leading-tight text-center truncate w-full">
+              <p className="text-[10px] text-stone-800 font-semibold leading-tight text-center truncate w-full">
                 {sp.sponsorName}
               </p>
-              <p className={`text-[9px] font-bold leading-tight ${isTop ? "sw-shimmer-text" : "text-violet-400"}`}>
+              <p className={`text-[9px] font-bold leading-tight ${isTop ? "sw-shimmer-text" : "text-amber-700"}`}>
                 {fmt(sp.amount)}
               </p>
             </button>

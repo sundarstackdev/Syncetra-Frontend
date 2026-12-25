@@ -29,8 +29,8 @@ const IconTrash = () => (
 const fmtDate = (iso) => (iso ? formatDateTimeDisplay(iso) : "—");
 
 const ACK_STATUS_CLS = {
-  pending:  "bg-amber-600/15 text-amber-400 border border-amber-600/30",
-  accepted: "bg-emerald-600/15 text-emerald-400 border border-emerald-600/30",
+  pending:  "bg-white text-stone-700 border border-[#e0d6c7]",
+  accepted: "bg-white text-stone-700 border border-[#e0d6c7]",
   refused:  "bg-red-600/15 text-red-400 border border-red-600/30",
 };
 
@@ -96,7 +96,7 @@ function MemberDropdown({ members, selected, onChange }) {
             return m ? (
               <span
                 key={id}
-                className="inline-flex items-center gap-1 text-[11px] bg-emerald-700/20 text-emerald-400 border border-emerald-700/30 px-2 py-0.5 rounded-full"
+                className="inline-flex items-center gap-1 text-[11px] bg-white text-stone-700 border border-[#e0d6c7] px-2 py-0.5 rounded-full"
               >
                 {m.name}
                 <button
@@ -297,7 +297,7 @@ function TaskRow({ task, members, isSuperAdmin, onEdit, onDelete }) {
         {total > 0 && (
           <div className="flex flex-wrap gap-1.5">
             {accepted > 0 && (
-              <span className="text-[10px] px-2 py-0.5 rounded-full font-medium border bg-emerald-600/15 text-emerald-400 border-emerald-600/30">
+              <span className="text-[10px] px-2 py-0.5 rounded-full font-medium border bg-white text-stone-700 border-emerald-600/30">
                 <AppIcon e="✓" /> {accepted} Accepted
               </span>
             )}
@@ -307,7 +307,7 @@ function TaskRow({ task, members, isSuperAdmin, onEdit, onDelete }) {
               </span>
             )}
             {pending > 0 && (
-              <span className="text-[10px] px-2 py-0.5 rounded-full font-medium border bg-amber-600/15 text-amber-400 border-amber-600/30 animate-pulse">
+              <span className="text-[10px] px-2 py-0.5 rounded-full font-medium border bg-white text-stone-700 border-amber-600/30 animate-pulse">
                 <AppIcon e="⏳" /> {pending} Pending
               </span>
             )}

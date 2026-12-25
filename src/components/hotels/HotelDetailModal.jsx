@@ -38,7 +38,7 @@ export function PaymentStatusBadge({ hotel, className = "" }) {
 export function GlowStat({ icon, label, value, color = "100,116,139" }) {
   return (
     <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-950/70 border shrink-0"
-      style={{ borderColor: `rgba(${color},0.35)`, boxShadow: `0 0 10px rgba(${color},0.12)` }}>
+      style={{ borderColor: `rgba(${color},0.35)`, boxShadow: "0 1px 2px rgba(28,25,23,0.08)" }}>
       <span className="text-xs leading-none shrink-0"><Glyph value={icon} /></span>
       <div className="leading-tight">
         <p className="text-[9px] uppercase tracking-wide text-slate-500">{label}</p>
@@ -305,11 +305,11 @@ export default function HotelDetailModal({ hotel, onClose }) {
                   <div><p className="text-[9px] text-slate-500 uppercase tracking-wide">Advance Paid</p><p className="text-xs text-amber-400 font-bold mt-0.5">{fmt(hotel.advanceAmount)}</p></div>
                 </div>
                 <div className="grid grid-cols-2 gap-3 mt-2">
-                  <div className="rounded-xl p-3 border border-emerald-700/30 bg-emerald-500/10" style={{ boxShadow: "0 0 14px rgba(249,115,22,0.14)" }}>
+                  <div className="rounded-xl p-3 border border-emerald-700/30 bg-emerald-500/10" style={{ boxShadow: "0 1px 2px rgba(28,25,23,0.08)" }}>
                     <p className="text-[9px] text-emerald-400/80 uppercase tracking-wide">Total Cost</p>
                     <p className="text-sm font-black text-emerald-400 mt-0.5">{fmt(totalCost)}</p>
                   </div>
-                  <div className="rounded-xl p-3 border border-red-700/30 bg-red-500/10" style={{ boxShadow: "0 0 14px rgba(239,68,68,0.12)" }}>
+                  <div className="rounded-xl p-3 border border-red-700/30 bg-red-500/10" style={{ boxShadow: "0 1px 2px rgba(28,25,23,0.08)" }}>
                     <p className="text-[9px] text-red-400/80 uppercase tracking-wide">Balance Due</p>
                     <p className="text-sm font-black text-red-400 mt-0.5">{fmt(Math.max(0, balanceDue))}</p>
                   </div>

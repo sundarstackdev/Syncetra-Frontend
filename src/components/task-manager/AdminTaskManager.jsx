@@ -21,15 +21,15 @@ const IconSpinner = () => <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 
 const fmtDateTime = (iso) => (iso ? formatDateTimeDisplay(iso) : "—");
 
 const STATUS_CLS = {
-  pending:  "bg-amber-600/20 text-amber-400 border border-amber-600/30",
-  accepted: "bg-emerald-600/20 text-emerald-400 border border-emerald-600/30",
+  pending:  "bg-white text-stone-700 border border-[#e0d6c7]",
+  accepted: "bg-white text-stone-700 border border-[#e0d6c7]",
   refused:  "bg-red-600/20 text-red-400 border border-red-600/30",
 };
 
 const TASK_STATUS_CLS = {
-  pending:     "bg-amber-600/20 text-amber-400",
-  in_progress: "bg-blue-600/20 text-blue-400",
-  completed:   "bg-emerald-600/20 text-emerald-400",
+  pending:     "bg-white text-stone-700",
+  in_progress: "bg-white text-stone-700",
+  completed:   "bg-white text-stone-700",
 };
 
 // ─── AckTable ──────────────────────────────────────────────────────────────

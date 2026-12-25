@@ -25,13 +25,7 @@ const KF = `
 .sp-card-in     { animation: fadeUpCard 0.5s cubic-bezier(0.22,1,0.36,1) both; }
 .sp-halo-spin   { animation: haloSpin 8s linear infinite; }
 .sp-card-enter  { animation: cardEntrance 0.85s cubic-bezier(0.22,1.2,0.36,1) both; }
-.sp-shimmer-text {
-  background: linear-gradient(90deg,#d97706,#f59e0b,#fde68a,#d97706,#c4b5fd);
-  background-size: 300% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shimmer 3.5s linear infinite;
-}
+.sp-shimmer-text { color:#b45309; }
 `;
 
 /* ─── Sparkle decoration ─────────────────────────────────────────────────────── */
@@ -47,7 +41,7 @@ function Sparkles({ className = "" }) {
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
       {dots.map((d, i) => (
         <span key={i} className="sp-sparkle absolute rounded-full"
-          style={{ top: d.top, left: d.left, width: d.size, height: d.size, background: "#fde68a", boxShadow: "0 0 8px 2px rgba(253,230,138,0.8)", animationDelay: d.delay }} />
+          style={{ top: d.top, left: d.left, width: d.size, height: d.size, background: "#fde68a", boxShadow: "0 1px 2px rgba(28,25,23,0.08)", animationDelay: d.delay }} />
       ))}
     </div>
   );
@@ -141,14 +135,14 @@ function SponsorViewModal({ sponsor, onClose }) {
                   type="button"
                   onClick={() => setPreviewImg(sponsor.imageUrl)}
                   className="relative rounded-2xl overflow-hidden border-2 cursor-zoom-in hover:opacity-90 transition-opacity bg-slate-950"
-                  style={{ borderColor: "rgba(245,158,11,0.5)", boxShadow: "0 0 30px rgba(245,158,11,0.35)" }}
+                  style={{ borderColor: "rgba(245,158,11,0.5)", boxShadow: "0 1px 2px rgba(28,25,23,0.08)" }}
                 >
                   <ZoomableImage src={sponsor.imageUrl} alt={sponsor.sponsorName}
                     className="w-32 h-32 object-contain p-1" />
                 </button>
               ) : (
                 <div className="relative w-32 h-32 rounded-2xl flex items-center justify-center text-6xl bg-slate-950"
-                  style={{ border: "2px solid rgba(245,158,11,0.4)", boxShadow: "0 0 30px rgba(245,158,11,0.25)" }}>
+                  style={{ border: "2px solid rgba(245,158,11,0.4)", boxShadow: "0 1px 2px rgba(28,25,23,0.08)" }}>
                   <AppIcon e="🏢" />
                 </div>
               )}
@@ -166,7 +160,7 @@ function SponsorViewModal({ sponsor, onClose }) {
             style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.3)" }}>
             <p className="text-[10px] text-amber-500/70 uppercase tracking-widest mb-1">Contribution Amount</p>
             <p className="text-3xl font-black"
-              style={{ color: "#b45309", textShadow: "0 0 16px rgba(245,158,11,0.5)", animation: "countUp 0.5s cubic-bezier(0.34,1.4,0.64,1) both" }}>
+              style={{ color: "#b45309", textShadow: "0 1px 2px rgba(28,25,23,0.08)", animation: "countUp 0.5s cubic-bezier(0.34,1.4,0.64,1) both" }}>
               {fmt(sponsor.amount)}
             </p>
           </div>
@@ -249,7 +243,7 @@ export default function UserSponsors() {
                   <p className="text-xs font-bold text-amber-300 uppercase tracking-[0.2em] mb-1.5 flex items-center gap-1.5">
                     <span className="sp-crown-float inline-block"><AppIcon e="👑" /></span> Total Sponsor Fund
                   </p>
-                  <p className="sp-shimmer-text text-4xl font-black tracking-tight" style={{ filter: "drop-shadow(0 0 18px rgba(245,158,11,0.35))" }}>
+                  <p className="sp-shimmer-text text-4xl font-black tracking-tight" style={{ filter: "none" }}>
                     {fmt(totalSponsor)}
                   </p>
                   <p className="text-[11px] text-slate-400 mt-1.5">
@@ -259,7 +253,7 @@ export default function UserSponsors() {
                 <div className="relative w-16 h-16 shrink-0 flex items-center justify-center">
                   <div className="sp-halo-spin absolute w-full h-full rounded-full" style={{ top: "50%", left: "50%", background: "conic-gradient(from 0deg,#f59e0b,#d97706,transparent,#f59e0b)", opacity: 0.5, filter: "blur(2px)" }} />
                   <div className="relative w-14 h-14 rounded-full flex items-center justify-center text-2xl"
-                    style={{ background: "rgba(245,158,11,0.18)", border: "1px solid rgba(245,158,11,0.4)", boxShadow: "0 0 24px rgba(245,158,11,0.25)" }}><AppIcon e="🏢" /></div>
+                    style={{ background: "rgba(245,158,11,0.18)", border: "1px solid rgba(245,158,11,0.4)", boxShadow: "0 1px 2px rgba(28,25,23,0.08)" }}><AppIcon e="🏢" /></div>
                 </div>
               </div>
             </div>
@@ -288,7 +282,7 @@ export default function UserSponsors() {
                         animationDelay: `${Math.min(i, 8) * 70}ms`,
                         background: isTop ? "linear-gradient(135deg,rgba(245,158,11,0.08),rgba(30,27,58,0.9))" : "rgba(255,255,255,0.6)",
                         borderColor: isTop ? "rgba(245,158,11,0.35)" : "rgba(214,196,170,1)",
-                        boxShadow: isTop ? "0 0 24px rgba(245,158,11,0.12)" : "none",
+                        boxShadow: isTop ? "0 1px 2px rgba(28,25,23,0.08)" : "none",
                       }}
                     >
                       <div className="px-4 pt-3.5 pb-3">
@@ -300,7 +294,7 @@ export default function UserSponsors() {
                               onClick={() => sp.imageUrl && setPreviewImg(sp.imageUrl)}
                               title={sp.imageUrl ? "View sponsor image" : sp.sponsorName}
                               className={`shrink-0 relative w-12 h-12 rounded-full p-[2px] transition-transform hover:scale-105 ${sp.imageUrl ? "cursor-zoom-in" : "cursor-default"}`}
-                              style={{ background: ringBg, boxShadow: isTop ? "0 0 16px rgba(245,158,11,0.45)" : "0 0 10px rgba(245,158,11,0.25)" }}
+                              style={{ background: ringBg, boxShadow: isTop ? "0 1px 2px rgba(28,25,23,0.08)" : "0 1px 2px rgba(28,25,23,0.08)" }}
                             >
                               <div className="w-full h-full rounded-full bg-slate-950 flex items-center justify-center overflow-hidden">
                                 {sp.imageUrl ? (
@@ -330,7 +324,7 @@ export default function UserSponsors() {
 
                         {/* Big golden animated amount — under name/notes */}
                         <div className="mt-3 pl-[60px]">
-                          <p className="sp-shimmer-text text-lg font-black tracking-tight" style={{ filter: "drop-shadow(0 0 14px rgba(245,158,11,0.4))" }}>
+                          <p className="sp-shimmer-text text-lg font-black tracking-tight" style={{ filter: "none" }}>
                             {fmt(sp.amount)}
                           </p>
                         </div>

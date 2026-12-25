@@ -18,7 +18,7 @@ import { AppIcon, Glyph } from "../../../components/ui/AppIcon";
 function PendingBadge() {
   return (
     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-300 text-[10px] font-semibold tracking-wide uppercase">
-      <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shadow-[0_0_6px_#fbbf24]" />
+      <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shadow-sm" />
       Not Synced
     </span>
   );
@@ -627,7 +627,7 @@ export default function AdminExpenses() {
                     key={x._id}
                     className={`border rounded-xl px-4 py-3 transition-all ${
                       x._pending
-                        ? "bg-amber-950/20 border-amber-600/40 shadow-[0_0_12px_rgba(251,191,36,0.12)]"
+                        ? "bg-amber-950/20 border-amber-600/40 shadow-sm"
                         : "bg-slate-900/60 border-slate-800"
                     }`}
                   >
@@ -639,8 +639,8 @@ export default function AdminExpenses() {
                           <p className="text-sm font-medium text-slate-200 capitalize">{x.category || "Other"}</p>
                           <span className={`px-1.5 py-0.5 rounded-full text-[9px] font-semibold uppercase tracking-wide ${
                             x.fundSource === "sponsor"
-                              ? "bg-violet-500/15 text-violet-300 border border-violet-700/40"
-                              : "bg-blue-500/15 text-blue-300 border border-blue-700/40"
+                              ? "bg-white text-stone-700 border border-[#e0d6c7]"
+                              : "bg-white text-stone-700 border border-[#e0d6c7]"
                           }`}>
                             {FUND_SOURCE_LABEL[x.fundSource] || FUND_SOURCE_LABEL.shareCollection}
                           </span>

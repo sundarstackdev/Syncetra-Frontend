@@ -569,7 +569,7 @@ export default function AdminChecklist() {
               return (
                 <li
                   key={c._id}
-                  className={`border rounded-xl p-3 flex gap-3 items-start ${c._pending ? "bg-amber-950/20 border-amber-600/40 shadow-[0_0_12px_rgba(251,191,36,0.12)]" : "bg-slate-900 border-slate-800"}`}
+                  className={`border rounded-xl p-3 flex gap-3 items-start ${c._pending ? "bg-amber-950/20 border-amber-600/40 shadow-sm" : "bg-slate-900 border-slate-800"}`}
                 >
                   <div className="w-16 h-16 rounded-lg overflow-hidden border border-slate-700 shrink-0 bg-slate-950 flex items-center justify-center">
                     <ChecklistThumb tripId={selectedTripId} item={c} isAdmin />

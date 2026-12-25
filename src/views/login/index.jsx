@@ -226,7 +226,7 @@ function SolarBurstRegPopup({ devSetupUrl, onClose }) {
 
           <button onClick={onClose}
             className="inline-flex items-center gap-2 px-7 py-2.5 rounded-xl text-sm font-bold text-stone-900 transition-all"
-            style={{ background: "linear-gradient(135deg,#fbbf24,#f97316)", boxShadow: "0 0 24px rgba(245,158,11,0.45), 0 4px 12px rgba(249,115,22,0.3)", animation: "sb-fade-up 0.5s ease 0.9s both", opacity: 0 }}>
+            style={{ background: "linear-gradient(135deg,#fbbf24,#f97316)", boxShadow: "0 1px 2px rgba(28,25,23,0.08)", animation: "sb-fade-up 0.5s ease 0.9s both", opacity: 0 }}>
             <AppIcon e="🌟" /> Back to Sign In
           </button>
         </div>
@@ -475,7 +475,7 @@ export default function Login() {
               width: `${s.size}px`,
               height: `${s.size}px`,
               background: "radial-gradient(circle, rgba(251,191,36,0.95) 0%, rgba(245,158,11,0.72) 54%, rgba(245,158,11,0) 100%)",
-              boxShadow: "0 0 10px rgba(251,191,36,0.65), 0 0 18px rgba(245,158,11,0.45)",
+              boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
               opacity: s.alpha,
               animation: `sl-fire-star ${s.dur}s ease-in-out ${s.delay}s infinite`,
             }}

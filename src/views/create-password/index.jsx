@@ -74,7 +74,7 @@ function CosmicGatePwdPopup({ userName, onClose }) {
       <div className="fixed inset-0 z-[9999] flex items-center justify-center px-4"
         style={{ background: "rgba(255,247,237,0.9)", backdropFilter: "blur(10px)", animation: "cg-backdrop 0.35s ease both" }}>
         <div className="relative w-full max-w-sm rounded-3xl text-center overflow-hidden"
-          style={{ background: "linear-gradient(160deg,#ffffff,#fff7ed)", border: "1px solid rgba(129,140,248,0.3)", boxShadow: "0 0 80px rgba(251,191,36,0.22), 0 40px 80px rgba(0,0,0,0.8)", animation: "cg-card-pop 0.65s cubic-bezier(0.22,1.2,0.36,1) both" }}>
+          style={{ background: "linear-gradient(160deg,#ffffff,#fff7ed)", border: "1px solid rgba(129,140,248,0.3)", boxShadow: "0 1px 2px rgba(28,25,23,0.08)", animation: "cg-card-pop 0.65s cubic-bezier(0.22,1.2,0.36,1) both" }}>
           <CgStarCanvas active />
           <div style={{ height: 2, background: "linear-gradient(90deg,transparent,#d97706,#c2410c,#d97706,transparent)" }} />
 
@@ -91,7 +91,7 @@ function CosmicGatePwdPopup({ userName, onClose }) {
               <div className="absolute inset-0" style={{ animation: "cg-spin 4s linear infinite" }}>
                 {[0, 120, 240].map((deg, i) => (
                   <div key={i} className="absolute w-2.5 h-2.5 rounded-full"
-                    style={{ top: "50%", left: "50%", marginTop: -5, marginLeft: -5, background: ["#d97706","#c2410c","#c4b5fd"][i], boxShadow: `0 0 8px ${["#d97706","#c2410c","#c4b5fd"][i]}`, transform: `rotate(${deg}deg) translateX(46px)` }} />
+                    style={{ top: "50%", left: "50%", marginTop: -5, marginLeft: -5, background: ["#d97706","#c2410c","#c4b5fd"][i], boxShadow: "0 1px 2px rgba(28,25,23,0.08)", transform: `rotate(${deg}deg) translateX(46px)` }} />
                 ))}
               </div>
               {/* Lock icon in center */}
@@ -122,7 +122,7 @@ function CosmicGatePwdPopup({ userName, onClose }) {
 
             <button onClick={onClose}
               className="inline-flex items-center gap-2 px-7 py-2.5 rounded-xl text-sm font-bold text-slate-100 transition-all"
-              style={{ background: "linear-gradient(135deg,#fbbf24,#f59e0b)", boxShadow: "0 0 24px rgba(251,191,36,0.4)", animation: "cg-fade-up 0.5s ease 0.9s both", opacity: 0 }}>
+              style={{ background: "linear-gradient(135deg,#fbbf24,#f59e0b)", boxShadow: "0 1px 2px rgba(28,25,23,0.08)", animation: "cg-fade-up 0.5s ease 0.9s both", opacity: 0 }}>
               Enter Syncetra →
             </button>
           </div>

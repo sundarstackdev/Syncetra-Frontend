@@ -175,7 +175,7 @@ function TaskCard({ task, onResponded, onClose }) {
             👤 {adminName}
           </span>
           {tripName && (
-            <span className="inline-flex items-center gap-1 text-[10px] bg-emerald-900/30 text-emerald-400 border border-emerald-700/30 px-2.5 py-1 rounded-full font-medium">
+            <span className="inline-flex items-center gap-1 text-[10px] bg-white text-stone-700 border border-[#e0d6c7] px-2.5 py-1 rounded-full font-medium">
               ✈️ {tripName}
             </span>
           )}
@@ -325,7 +325,7 @@ export default function TaskAcknowledgmentNotifier() {
         style={{
           background: "linear-gradient(160deg,#080e1a,#0f1926)",
           border: "1px solid rgba(245,158,11,0.2)",
-          boxShadow: "0 0 60px rgba(245,158,11,0.1), 0 40px 80px rgba(0,0,0,0.7)",
+          boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
           maxHeight: "92vh",
         }}
       >
@@ -338,7 +338,7 @@ export default function TaskAcknowledgmentNotifier() {
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500" />
             </span>
             <h2 className="font-bold text-sm text-slate-100">Task Assignments</h2>
-            <span className="text-[10px] bg-amber-700/30 text-amber-400 border border-amber-700/40 px-2 py-0.5 rounded-full font-semibold">
+            <span className="text-[10px] bg-white text-stone-700 border border-[#e0d6c7] px-2 py-0.5 rounded-full font-semibold">
               {visibleTasks.length} pending
             </span>
           </div>

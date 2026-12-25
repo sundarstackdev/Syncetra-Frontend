@@ -8,18 +8,18 @@ const IconSpinner = () => <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 
 const ACK_GLOW = {
   accepted: {
     label: "Accepted",
-    box: "border-emerald-400/60 bg-emerald-950/40 text-emerald-300 shadow-[0_0_20px_rgba(249,115,22,0.25)]",
-    dot: "bg-emerald-400 shadow-[0_0_8px_rgba(249,115,22,0.8)]",
+    box: "border-emerald-400/60 bg-emerald-950/40 text-emerald-300 shadow-sm",
+    dot: "bg-emerald-400 shadow-sm",
   },
   refused: {
     label: "Refused",
-    box: "border-red-400/60 bg-red-950/40 text-red-300 shadow-[0_0_20px_rgba(239,68,68,0.25)]",
-    dot: "bg-red-400 shadow-[0_0_8px_rgba(239,68,68,0.8)]",
+    box: "border-red-400/60 bg-red-950/40 text-red-300 shadow-sm",
+    dot: "bg-red-400 shadow-sm",
   },
   pending: {
     label: "Pending",
-    box: "border-amber-400/50 bg-amber-950/35 text-amber-300 shadow-[0_0_16px_rgba(251,191,36,0.18)]",
-    dot: "bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.7)]",
+    box: "border-amber-400/50 bg-amber-950/35 text-amber-300 shadow-sm",
+    dot: "bg-amber-400 shadow-sm",
   },
   none: {
     label: "Not Assigned",

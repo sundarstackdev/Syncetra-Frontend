@@ -53,7 +53,7 @@ function PreviewCard({ id, active }) {
       to={`/intro-styles/${id}`}
       className={`px-3 py-2 rounded-lg text-xs sm:text-sm border transition-colors ${
         active
-          ? "bg-emerald-600/40 border-emerald-500 text-emerald-100"
+          ? "bg-emerald-600/40 border-emerald-500 text-white"
           : "bg-slate-900/60 border-slate-700 text-slate-300 hover:bg-slate-800"
       }`}
     >
@@ -164,7 +164,7 @@ function CinematicScene() {
     <BaseScene
       bg="bg-gradient-to-br from-black via-slate-950 to-black"
       halo="radial-gradient(ellipse at center, rgba(16,185,129,0.18) 0%, rgba(245,158,11,0.16) 34%, rgba(0,0,0,0.75) 80%, rgba(0,0,0,0.95) 100%)"
-      logoFx="drop-shadow-[0_0_26px_rgba(251,191,36,0.5)]"
+      logoFx="drop-shadow-sm"
     >
       <div className="absolute inset-0 pointer-events-none opacity-70">
         <div
@@ -191,7 +191,7 @@ function AuroraScene() {
     <BaseScene
       bg="bg-gradient-to-br from-[#020617] via-[#0a1029] to-[#060b1a]"
       halo="radial-gradient(ellipse at center, rgba(34,211,238,0.22) 0%, rgba(168,85,247,0.20) 34%, rgba(0,0,0,0.68) 75%, rgba(0,0,0,0.94) 100%)"
-      logoFx="drop-shadow-[0_0_30px_rgba(34,211,238,0.46)]"
+      logoFx="drop-shadow-sm"
     >
       <div
         className="absolute inset-0 animate-[si-drift_8s_ease-in-out_infinite]"
@@ -209,7 +209,7 @@ function RoyalScene() {
     <BaseScene
       bg="bg-gradient-to-br from-[#060606] via-[#0f0a02] to-[#14100a]"
       halo="radial-gradient(ellipse at center, rgba(251,191,36,0.24) 0%, rgba(245,158,11,0.22) 34%, rgba(0,0,0,0.74) 78%, rgba(0,0,0,0.96) 100%)"
-      logoFx="drop-shadow-[0_0_34px_rgba(251,191,36,0.65)]"
+      logoFx="drop-shadow-sm"
     >
       <div className="absolute inset-0 opacity-35 pointer-events-none">
         {Array.from({ length: 9 }).map((_, i) => (
@@ -229,7 +229,7 @@ function EmeraldScene() {
     <BaseScene
       bg="bg-gradient-to-br from-[#02070a] via-[#03241d] to-[#041612]"
       halo="radial-gradient(ellipse at center, rgba(16,185,129,0.24) 0%, rgba(20,184,166,0.2) 36%, rgba(0,0,0,0.72) 78%, rgba(0,0,0,0.95) 100%)"
-      logoFx="drop-shadow-[0_0_30px_rgba(16,185,129,0.56)]"
+      logoFx="drop-shadow-sm"
     >
       <div className="absolute inset-0 pointer-events-none opacity-30">
         <div className="absolute left-1/4 top-1/3 w-72 h-72 rounded-full bg-emerald-400/40 blur-3xl animate-[si-breathe_6s_ease-in-out_infinite]" />

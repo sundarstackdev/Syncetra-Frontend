@@ -124,7 +124,7 @@ function TapVoteIcon() {
             "linear-gradient(135deg, #ea580c 0%, #f97316 50%, #c2410c 100%)",
           color: "#fff",
           boxShadow:
-            "0 0 6px rgba(249,115,22,0.4), 0 0 12px rgba(249,115,22,0.15), inset 0 1px 0 rgba(255,255,255,0.2)",
+            "0 1px 2px rgba(28,25,23,0.08)",
           textShadow: "0 1px 3px rgba(0,0,0,0.4)",
           letterSpacing: "0.12em",
         }}
@@ -306,7 +306,7 @@ function VoteSuccessOverlay({ onDone }) {
           background: "linear-gradient(160deg,#ffffff,#fff7ed)",
           border: "1px solid rgba(168,85,247,0.35)",
           boxShadow:
-            "0 0 60px rgba(168,85,247,0.18), 0 30px 80px rgba(0,0,0,0.8)",
+            "0 1px 2px rgba(28,25,23,0.08)",
           animation: "psCardPop 0.6s cubic-bezier(0.22,1.2,0.36,1) both",
         }}
       >
@@ -597,13 +597,13 @@ function PollViewModal({ poll, userId, trips, onClose }) {
 
   const STATUS_BADGE = {
     open: { cls: "bg-red-700/20 text-red-300 border-red-700/40", dot: true },
-    paused: { cls: "bg-yellow-600/20 text-yellow-300 border-yellow-700/40" },
+    paused: { cls: "bg-white text-stone-700 border-yellow-700/40" },
     closed: { cls: "bg-slate-600/40 text-slate-400 border-slate-600/40" },
     completed: { cls: "bg-amber-950/40 text-amber-200 border-amber-500/50" },
   };
   const TYPE_BADGE = {
-    general: "bg-blue-600/20 text-blue-300 border border-blue-700/40",
-    trip: "bg-amber-600/20 text-amber-300 border border-amber-700/40",
+    general: "bg-white text-stone-700 border border-[#e0d6c7]",
+    trip: "bg-white text-stone-700 border border-[#e0d6c7]",
   };
 
   const statusInfo = STATUS_BADGE[poll.pollStatus] || STATUS_BADGE.closed;
@@ -643,21 +643,21 @@ function PollViewModal({ poll, userId, trips, onClose }) {
                       <span
                         className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full"
                         style={{
-                          background: "rgba(245,158,11,0.12)",
-                          border: "1px solid rgba(245,158,11,0.3)",
-                          boxShadow: "0 0 8px rgba(245,158,11,0.12)",
+                          background: "#ffffff",
+                          border: "1px solid #e0d6c7",
+                          boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
                         }}
                       >
                         <span
                           className="text-[9px] font-bold uppercase tracking-widest"
-                          style={{ color: "rgba(167,139,250,0.65)" }}
+                          style={{ color: "#78716c" }}
                         >
                           Trip
                         </span>
-                        <span className="w-px h-2.5 bg-violet-500/30" />
+                        <span className="w-px h-2.5 bg-stone-300" />
                         <span
                           className="text-[10px] font-semibold"
-                          style={{ color: "#c4b5fd" }}
+                          style={{ color: "#44403c" }}
                         >
                           {tripName}
                         </span>
@@ -829,17 +829,17 @@ function PollViewModal({ poll, userId, trips, onClose }) {
                   o.description !== "<p><br></p>";
 
                 const barGradient = isWinner
-                  ? "linear-gradient(90deg,#92400e,#f59e0b,#fde047,#f59e0b)"
+                  ? "#d97706"
                   : isLeading && !isClosed
-                    ? "linear-gradient(90deg,#f59e0b,#f97316,#c2410c)"
+                    ? "#ea580c"
                     : isVoted
-                      ? "linear-gradient(90deg,#f97316,#ea580c)"
-                      : "linear-gradient(90deg,#d6c7b4,#b8a78f)";
+                      ? "#f97316"
+                      : "#a8a29e";
 
                 return (
                   <div
                     key={i}
-                    className={`rounded-2xl overflow-hidden transition-all ${pollOptionGlowClass(i)} ${isVoted ? "ring-2 ring-emerald-500/40 shadow-[0_0_20px_rgba(249,115,22,0.18)]" : ""}`}
+                    className={`rounded-2xl overflow-hidden transition-all ${pollOptionGlowClass(i)} ${isVoted ? "ring-2 ring-emerald-500/40 shadow-sm" : ""}`}
                     style={{
                       animation: "pollOptIn 0.4s ease both",
                       animationDelay: `${i * 70}ms`,
@@ -856,15 +856,15 @@ function PollViewModal({ poll, userId, trips, onClose }) {
                           <span
                             className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-xs font-black transition-all ${
                               isVoted
-                                ? "bg-emerald-500 text-white shadow-[0_0_12px_rgba(249,115,22,0.55)]"
-                                : "text-stone-900 font-black"
+                                ? "bg-emerald-500 text-white shadow-sm"
+                                : "text-white font-black"
                             }`}
                             style={
                               isVoted
                                 ? {}
                                 : {
-                                    background: `linear-gradient(135deg, ${OPT_COLORS[i % 8]}, ${OPT_COLORS[i % 8]}99)`,
-                                    boxShadow: `0 0 12px ${OPT_COLORS[i % 8]}55`,
+                                    background: OPT_COLORS[i % 8],
+                                    boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
                                     animation: `pollNumPop 0.4s ease both ${i * 70 + 120}ms`,
                                   }
                             }
@@ -905,7 +905,7 @@ function PollViewModal({ poll, userId, trips, onClose }) {
                       {showBars && (
                         <div
                           className="ml-11 rounded-full overflow-hidden"
-                          style={{ height: "6px", background: "rgba(255,255,255,0.08)" }}
+                          style={{ height: "6px", background: "#ece6dc" }}
                         >
                           <div
                             className="h-full rounded-full transition-all duration-700"
@@ -916,10 +916,10 @@ function PollViewModal({ poll, userId, trips, onClose }) {
                               boxShadow:
                                 isLeading && totalVotes > 0
                                   ? isWinner
-                                    ? "0 0 10px rgba(245,158,11,0.55)"
-                                    : "0 0 10px rgba(249,115,22,0.5)"
+                                    ? "0 1px 2px rgba(28,25,23,0.08)"
+                                    : "0 1px 2px rgba(28,25,23,0.08)"
                                   : barPct > 0
-                                  ? `0 0 6px ${OPT_COLORS[i % 8]}55`
+                                  ? "0 1px 2px rgba(28,25,23,0.08)"
                                   : "none",
                             }}
                           />
@@ -999,11 +999,11 @@ function PollCard({ poll, userId, trips, onVoteConfirm, onView, index }) {
   const canVoteOnPoll = !hasVoted && !isClosed;
 
   const TYPE_BADGE = {
-    general: "bg-blue-600/20 text-blue-300 border border-blue-700/40",
-    trip: "bg-amber-600/20 text-amber-300 border border-amber-700/40",
+    general: "bg-white text-stone-700 border border-[#e0d6c7]",
+    trip: "bg-white text-stone-700 border border-[#e0d6c7]",
   };
   const STATUS_BADGE = {
-    paused: "bg-yellow-600/20 text-yellow-300 border-yellow-700/40",
+    paused: "bg-white text-stone-700 border-yellow-700/40",
     closed: "bg-slate-600/40 text-slate-400 border-slate-600/40",
     completed: "bg-amber-950/40 text-amber-200 border-amber-500/50",
   };
@@ -1044,19 +1044,19 @@ function PollCard({ poll, userId, trips, onVoteConfirm, onView, index }) {
                       style={{
                         background: "rgba(245,158,11,0.12)",
                         border: "1px solid rgba(245,158,11,0.3)",
-                        boxShadow: "0 0 8px rgba(245,158,11,0.12)",
+                        boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
                       }}
                     >
                       <span
                         className="text-[9px] font-bold uppercase tracking-widest"
-                        style={{ color: "rgba(167,139,250,0.65)" }}
+                        style={{ color: "#78716c" }}
                       >
                         Trip
                       </span>
-                      <span className="w-px h-2.5 bg-violet-500/30" />
+                      <span className="w-px h-2.5 bg-stone-300" />
                       <span
                         className="text-[10px] font-semibold"
-                        style={{ color: "#c4b5fd" }}
+                        style={{ color: "#44403c" }}
                       >
                         {tripName}
                       </span>
@@ -1171,18 +1171,18 @@ function PollCard({ poll, userId, trips, onVoteConfirm, onView, index }) {
 
             const accentColor = OPT_COLORS[i % 8];
             const barFill = isWinner
-              ? "linear-gradient(90deg,#92400e,#f59e0b,#fde047,#f59e0b)"
+              ? "#d97706"
               : isLeading && !isClosed
-              ? "linear-gradient(90deg,#f59e0b,#f97316,#c2410c)"
+              ? "#ea580c"
               : isVoted
-              ? "linear-gradient(90deg,#f97316,#ea580c)"
-              : `linear-gradient(90deg,${accentColor}99,${accentColor})`;
+              ? "#f97316"
+              : accentColor;
             const barGlow = isWinner
-              ? "0 0 8px rgba(245,158,11,0.55)"
+              ? "0 1px 2px rgba(28,25,23,0.08)"
               : isLeading && !isClosed
-              ? "0 0 8px rgba(249,115,22,0.55)"
+              ? "0 1px 2px rgba(28,25,23,0.08)"
               : barPct > 0
-              ? `0 0 6px ${accentColor}55`
+              ? "0 1px 2px rgba(28,25,23,0.08)"
               : "none";
 
             const optionInner = (
@@ -1191,15 +1191,15 @@ function PollCard({ poll, userId, trips, onVoteConfirm, onView, index }) {
                   <span
                     className={`shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-black ${
                       isVoted
-                        ? "bg-emerald-500 text-white shadow-[0_0_8px_rgba(249,115,22,0.5)]"
+                        ? "bg-emerald-500 text-white shadow-sm"
                         : "text-stone-900"
                     }`}
                     style={
                       isVoted
                         ? {}
                         : {
-                            background: `linear-gradient(135deg, ${accentColor}, ${accentColor}88)`,
-                            boxShadow: `0 0 8px ${accentColor}50`,
+                            background: accentColor,
+                            boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
                           }
                     }
                   >

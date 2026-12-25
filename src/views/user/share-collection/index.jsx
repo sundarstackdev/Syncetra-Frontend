@@ -90,7 +90,7 @@ export default function UserShareCollection() {
           <div className="space-y-4">
             {/* Status banner */}
             <div className={`relative overflow-hidden flex items-center gap-3 px-4 py-3.5 rounded-2xl border ${status.bg} ${status.border}`}
-              style={{ boxShadow: `0 0 24px ${status.glow}` }}>
+              style={{ boxShadow: "0 1px 2px rgba(28,25,23,0.08)" }}>
               <div className="absolute inset-0 pointer-events-none"
                 style={{ background: `radial-gradient(ellipse at 0% 0%, ${status.glow}, transparent 65%)` }} />
               <span className="text-3xl relative">{STATUS_ICON[record.paymentStatus] || <AppIcon e="⏳" />}</span>
@@ -117,7 +117,7 @@ export default function UserShareCollection() {
                       : pct >= 50
                       ? "linear-gradient(90deg,#3b82f6,#2563eb)"
                       : "linear-gradient(90deg,#f59e0b,#d97706)",
-                    boxShadow: pct > 0 ? "0 0 10px rgba(59,130,246,0.35)" : "none",
+                    boxShadow: pct > 0 ? "0 1px 2px rgba(28,25,23,0.08)" : "none",
                   }}
                 />
               </div>
@@ -182,7 +182,7 @@ export default function UserShareCollection() {
                         {/* Date/time — glowing pill, right-aligned */}
                         {tx.paymentDate && (
                           <div className="shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl bg-gradient-to-br from-cyan-950/50 to-slate-900/60 border border-cyan-700/30"
-                            style={{ boxShadow: "0 0 16px rgba(251,146,60,0.14), inset 0 1px 0 rgba(255,255,255,0.03)" }}>
+                            style={{ boxShadow: "0 1px 2px rgba(28,25,23,0.08)" }}>
                             <svg className="w-4 h-4 text-cyan-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                               <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>

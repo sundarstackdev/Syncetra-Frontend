@@ -33,11 +33,11 @@ const TOGGLE_BTN =
 // menu. Each row = a small white icon chip + a label with a soft white halo for
 // legibility. The current page is a solid deep-orange pill.
 const NAV_BASE =
-  "group flex items-center gap-3 pl-2 pr-3 py-1.5 rounded-xl text-[13.5px] font-semibold transition-all duration-200";
+  "group flex items-center gap-3 pl-2 pr-3 py-1.5 rounded-lg text-[13.5px] font-semibold transition-all duration-200";
 const NAV_ACTIVE =
-  "bg-[#c2410c] text-white shadow-[0_8px_16px_-8px_rgba(124,45,18,0.7)]";
+  "bg-gradient-to-r from-[#ea580c] to-[#c2410c] text-white shadow-[0_6px_14px_-6px_rgba(0,0,0,0.6)]";
 const NAV_IDLE =
-  "text-stone-900 bg-white/30 [text-shadow:0_0_6px_rgba(255,255,255,1),0_0_3px_rgba(255,255,255,1),0_0_10px_rgba(255,255,255,0.8)] hover:bg-white/65 hover:text-[#9a3412]";
+  "bg-white/[0.06] text-[#f1f5f9] hover:bg-white/[0.14] hover:text-white";
 const ICON_CHIP =
   "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[17px] transition-colors";
 
@@ -53,7 +53,7 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
   const bannerVisible = !isOnline || pendingCount > 0 || isSyncing;
 
   return (
-    <div className={`h-screen w-full overflow-hidden flex bg-[#f4ebdf] text-stone-900 transition-[padding-top] duration-200 ${bannerVisible ? "pt-9" : ""}`}>
+    <div className={`h-screen w-full overflow-hidden flex bg-[#f6f3ee] text-stone-900 transition-[padding-top] duration-200 ${bannerVisible ? "pt-9" : ""}`}>
       {mobileMenuOpen && (
         <div className={`fixed inset-0 bg-black/50 z-40 sm:hidden ${bannerVisible ? "top-9" : "top-0"}`} onClick={() => setMobileMenuOpen(false)} />
       )}
@@ -62,12 +62,13 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
 
         {/* Background artwork — travel scene; a light wash keeps chips/labels legible */}
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <img src="/sidebar-bg.webp" alt="" className="h-full w-full object-cover object-center saturate-[.9]" />
+          <img src="/sidebar-bg.webp" alt="" className="h-full w-full object-cover object-center saturate-[.85]  scale-105" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/25" />
         </div>
 
 
         {/* Logo / brand area with collapse toggle inside */}
-        <div className="relative z-10 m-2.5 rounded-2xl border border-white/70 bg-white/80 backdrop-blur-sm shadow-[0_6px_18px_-8px_rgba(124,45,18,0.35)] p-3">
+        <div className="relative z-10 m-2.5 rounded-2xl border border-white/10 bg-white shadow-lg p-3">
           {collapsed ? (
             <div className="flex flex-col items-center gap-2.5">
               <img src={LOGO_ICON} alt="Syncetra" className="w-10 h-10 object-contain" />
@@ -81,11 +82,9 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
               </button>
             </div>
           ) : (
-            <div className="flex items-start gap-2">
-              <div className="flex-1 min-w-0 space-y-2">
+            <div className="flex items-center gap-2">
+              <div className="flex-1 min-w-0">
                 <SyncetraBrand variant="full" size="sm" />
-                <p className="text-xs text-[#c2410c] font-bold tracking-wide">{title}</p>
-                <p className="text-xs text-stone-700 font-medium truncate">{userInfo?.user?.name}</p>
               </div>
               <button
                 type="button"
@@ -113,7 +112,7 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
             >
               {({ isActive }) => (
                 <>
-                  <span className={`${ICON_CHIP} ${isActive ? "bg-white/20 text-white" : "bg-white/85 text-[#c2410c] shadow-sm group-hover:bg-white"}`}>
+                  <span className={`${ICON_CHIP} ${isActive ? "bg-white/20 text-white" : "bg-white/10 text-[#fdba74]"}`}>
                     <Glyph value={item.icon} />
                   </span>
                   {!collapsed && <span className="truncate">{item.label}</span>}
@@ -125,13 +124,13 @@ export default function SidebarLayout({ menuItems = [], title = "Syncetra" }) {
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0 w-full h-full">
-        <header className={`relative h-16 border-b border-[#f1d9bf] flex items-center px-4 sm:px-6 bg-[linear-gradient(90deg,#e3f0fa_0%,#f3f4f1_30%,#fff3e2_62%,#fde2c3_100%)] shadow-[0_6px_20px_-12px_rgba(124,45,18,0.35)] shrink-0 z-30`}>
+        <header className={`relative h-16 border-b border-[#e7e0d5] flex items-center px-4 sm:px-6 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.05)] shrink-0 z-30`}>
           <button type="button" onClick={() => setMobileMenuOpen(true)} className="sm:hidden mr-3 p-2 rounded-lg bg-white/80 text-[#9a3412] hover:bg-white border border-[#f5c4a1]"><AppIcon e="☰" /></button>
-          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/80 text-[#9a3412] border border-[#f5c4a1] tracking-wide shadow-sm">
+          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#fff4e8] text-[#9a3412] border border-[#fed7aa] tracking-wide">
             {isSuperAdmin ? "Super Admin" : isAdminSide ? "Administrator" : "Member"}
           </span>
           <div className="ml-auto"><ProfileDropdown base={base} /></div>
-          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#f5c4a1]/60 to-transparent" />
+          
         </header>
         <main className="flex-1 min-h-0 w-full min-w-0 p-4 sm:p-6 overflow-y-auto overflow-x-hidden">
           <div className="w-full max-w-none"><Outlet /></div>

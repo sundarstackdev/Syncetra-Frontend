@@ -19,8 +19,8 @@ export default function StatusSelect({ value, onChange, className = "" }) {
       className={className}
       buttonClassName={`font-semibold ${
         isActive
-          ? "border-emerald-500/40 text-emerald-300 shadow-[0_0_12px_rgba(249,115,22,0.08)]"
-          : "border-red-500/35 text-red-300 shadow-[0_0_12px_rgba(239,68,68,0.06)]"
+          ? "border-emerald-500/40 text-emerald-300 shadow-sm"
+          : "border-red-500/35 text-red-300 shadow-sm"
       }`}
     />
   );

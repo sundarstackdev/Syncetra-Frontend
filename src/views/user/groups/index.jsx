@@ -11,9 +11,9 @@ import { AppIcon } from "../../../components/ui/AppIcon";
 const fmtDate = (iso) => (iso ? formatDateTimeDisplay(iso).split(",")[0] : null);
 
 const STATUS_BADGE = {
-  planned:   "bg-blue-600/20 text-blue-400 border border-blue-700/40",
-  active:    "bg-emerald-600/20 text-emerald-400 border border-emerald-700/40",
-  completed: "bg-amber-600/20 text-amber-300 border border-amber-700/40",
+  planned:   "bg-white text-stone-700 border border-[#e0d6c7]",
+  active:    "bg-white text-stone-700 border border-[#e0d6c7]",
+  completed: "bg-white text-stone-700 border border-[#e0d6c7]",
   cancelled: "bg-red-600/20 text-red-400 border border-red-700/40",
 };
 
@@ -25,14 +25,14 @@ const STATUS_COVER_GLOW = {
 };
 
 const TRIP_LINK_BADGE = {
-  planned:   "bg-blue-600/20 text-blue-400 border-blue-700/40 shadow-[0_0_14px_rgba(251,191,36,0.28)]",
-  active:    "bg-emerald-600/20 text-emerald-400 border-emerald-700/40 shadow-[0_0_14px_rgba(251,146,60,0.32)]",
-  completed: "bg-amber-600/20 text-amber-300 border-amber-700/40 shadow-[0_0_14px_rgba(251,191,36,0.32)]",
-  cancelled: "bg-red-600/20 text-red-400 border-red-700/40 shadow-[0_0_14px_rgba(239,68,68,0.28)]",
+  planned:   "bg-white text-stone-700 border-blue-700/40 shadow-sm",
+  active:    "bg-white text-stone-700 border-emerald-700/40 shadow-sm",
+  completed: "bg-white text-stone-700 border-amber-700/40 shadow-sm",
+  cancelled: "bg-red-600/20 text-red-400 border-red-700/40 shadow-sm",
 };
 
 const MEMBER_BADGE =
-  "bg-violet-600/20 text-violet-300 border-violet-700/40 shadow-[0_0_14px_rgba(245,158,11,0.28)]";
+  "bg-white text-stone-700 border-violet-700/40 shadow-sm";
 
 const actionBtn =
   "flex items-center justify-center gap-1.5 px-2.5 py-2 sm:px-3 sm:py-1.5 rounded-lg text-xs font-medium transition-colors w-full sm:w-auto";

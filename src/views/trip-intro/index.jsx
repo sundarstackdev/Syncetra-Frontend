@@ -309,7 +309,7 @@ const CdUnit = memo(function CdUnit({ val, label, delay=0, dir="L", isGrand=fals
         width:"clamp(76px,11vw,116px)",height:"clamp(84px,12vw,126px)",
         background:"linear-gradient(160deg,rgba(22,18,8,.97) 0%,rgba(6,4,1,.99) 100%)",
         border:`1.5px solid ${C}50`,borderRadius:16,
-        boxShadow:`0 0 36px ${C}28,0 0 10px ${C}14,inset 0 1px 0 rgba(255,255,255,.09)`,
+        boxShadow:"0 1px 2px rgba(28,25,23,0.08)",
         willChange:"transform, opacity",
       }}>
         {/* Top / bottom highlight lines */}
@@ -320,7 +320,7 @@ const CdUnit = memo(function CdUnit({ val, label, delay=0, dir="L", isGrand=fals
         {isGrand && (
           <div style={{
             position:"absolute",inset:-8,borderRadius:24,pointerEvents:"none",
-            boxShadow:"0 0 130px 44px rgba(245,158,11,1),0 0 200px 78px rgba(255,200,50,.62)",
+            boxShadow:"0 1px 2px rgba(28,25,23,0.08)",
             opacity:0, animation:`ti-sec-grand 1.2s ease ${delay+0.76}s both`,
           }}/>
         )}
@@ -329,7 +329,7 @@ const CdUnit = memo(function CdUnit({ val, label, delay=0, dir="L", isGrand=fals
         {isGrand && (
           <div key={`glow-${sparkTick}`} style={{
             position:"absolute",inset:-3,borderRadius:19,pointerEvents:"none",
-            boxShadow:"0 0 88px 28px rgba(245,158,11,.95),0 0 140px 52px rgba(255,190,40,.58)",
+            boxShadow:"0 1px 2px rgba(28,25,23,0.08)",
             border:"1.5px solid rgba(255,240,90,.9)",
             opacity:0, animation:"ti-sec-glow .68s ease-out forwards",
           }}/>
@@ -380,7 +380,7 @@ const CdUnit = memo(function CdUnit({ val, label, delay=0, dir="L", isGrand=fals
             fontSize:"clamp(30px,5.5vw,54px)",fontWeight:900,lineHeight:1,
             color:C,fontVariantNumeric:"tabular-nums",
             /* Pure gold glow — no black text shadow so sparks aren't masked */
-            textShadow:`0 0 36px ${C}ff,0 0 16px ${C}dd,0 0 6px ${C}aa`,
+            textShadow:"0 1px 2px rgba(28,25,23,0.08)",
             animation:isGrand ? "ti-digit-tick .32s cubic-bezier(.34,1.56,.64,1) both" : "none",
             display:"block",
           }}>{pad(val)}</span>
@@ -405,8 +405,8 @@ function CdDisplay({ cd, sparkTick }) {
   if (!cd||cd.status==="none") return <span style={{animation:"ti-fadeup .6s ease 5.5s both",fontSize:14,fontWeight:700,letterSpacing:".28em",color:`${C}88`,textTransform:"uppercase",textShadow:TS}}>No date set</span>;
   if (cd.status==="live") return (
     <div className="flex items-center gap-3" style={{animation:"ti-fadeup .6s ease 5.5s both"}}>
-      <div style={{width:11,height:11,borderRadius:"50%",background:C,boxShadow:`0 0 20px ${C}`,animation:"ti-live-dot .9s ease-in-out infinite"}}/>
-      <span style={{fontSize:16,fontWeight:700,letterSpacing:".22em",color:C,textTransform:"uppercase",textShadow:`0 0 28px ${C},${TS}`}}>Trip Is Live Now</span>
+      <div style={{width:11,height:11,borderRadius:"50%",background:C,boxShadow:"0 1px 2px rgba(28,25,23,0.08)",animation:"ti-live-dot .9s ease-in-out infinite"}}/>
+      <span style={{fontSize:16,fontWeight:700,letterSpacing:".22em",color:C,textTransform:"uppercase",textShadow:"0 1px 2px rgba(28,25,23,0.08)"}}>Trip Is Live Now</span>
     </div>
   );
   if (cd.status==="done") return <span style={{animation:"ti-fadeup .6s ease 5.5s both",fontSize:14,fontWeight:600,letterSpacing:".22em",color:`${C}70`,textTransform:"uppercase",textShadow:TS}}>Journey Complete</span>;
@@ -491,7 +491,7 @@ function TripIntroScene({ trip, cd, sparkTick }) {
           backgroundImage:`linear-gradient(90deg,${GOLD} 0%,#fde68a 50%,${GOLD} 100%)`,
           backgroundSize:"200% auto",WebkitBackgroundClip:"text",
           backgroundClip:"text",WebkitTextFillColor:"transparent",
-          filter:"drop-shadow(0 0 22px rgba(245,158,11,.65)) drop-shadow(0 2px 10px rgba(0,0,0,.9))",
+          filter: "none",
         }}>{topLabel}</p>
         <GoldLine/>
       </div>
@@ -505,7 +505,7 @@ function TripIntroScene({ trip, cd, sparkTick }) {
         backgroundImage:"linear-gradient(90deg,#7c4800,#f59e0b 24%,#fde68a 48%,#fffbeb 54%,#fde68a 60%,#f59e0b 76%,#7c4800)",
         backgroundSize:"240% auto",WebkitBackgroundClip:"text",
         backgroundClip:"text",WebkitTextFillColor:"transparent",
-        filter:"drop-shadow(0 0 55px rgba(245,158,11,.78)) drop-shadow(0 4px 28px rgba(0,0,0,1)) drop-shadow(0 0 90px rgba(0,0,0,.95))",
+        filter: "none",
       }}>{name}</h1>
     </TextStamp>
   ), [name]);
@@ -513,9 +513,9 @@ function TripIntroScene({ trip, cd, sparkTick }) {
   const startsInStamp = useMemo(() => !hasCd ? null : (
     <TextStamp dir="R" delay={4.4} numSparks={10} spread={22}>
       <div className="flex items-center" style={{gap:12}}>
-        <div style={{width:6,height:6,borderRadius:1,background:GOLD,transform:"rotate(45deg)",boxShadow:`0 0 10px ${GOLD}`}}/>
+        <div style={{width:6,height:6,borderRadius:1,background:GOLD,transform:"rotate(45deg)",boxShadow:"0 1px 2px rgba(28,25,23,0.08)"}}/>
         <p style={{fontSize:"clamp(11px,1.3vw,15px)",fontWeight:700,letterSpacing:".5em",paddingLeft:".5em",textTransform:"uppercase",color:"rgba(255,255,255,.96)",textShadow:TS_SHADOW}}>Trip Starts In</p>
-        <div style={{width:6,height:6,borderRadius:1,background:GOLD,transform:"rotate(45deg)",boxShadow:`0 0 10px ${GOLD}`}}/>
+        <div style={{width:6,height:6,borderRadius:1,background:GOLD,transform:"rotate(45deg)",boxShadow:"0 1px 2px rgba(28,25,23,0.08)"}}/>
       </div>
     </TextStamp>
   ), [hasCd]);

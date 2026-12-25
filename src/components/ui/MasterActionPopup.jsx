@@ -72,7 +72,7 @@ function useKF() {
 /* ─── SVG Illustrations ───────────────────────────────────── */
 function PlaneIllustration() {
   return (
-    <svg width="200" height="72" viewBox="0 0 200 72" style={{ filter:"drop-shadow(0 6px 16px rgba(0,0,0,.6))" }}>
+    <svg width="200" height="72" viewBox="0 0 200 72" style={{ filter: "none" }}>
       <defs>
         <linearGradient id="mpBody" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%"   stopColor="#f0f4ff" />
@@ -121,7 +121,7 @@ function PlaneIllustration() {
 
 function BusIllustration() {
   return (
-    <svg width="110" height="56" viewBox="0 0 110 56" style={{ filter:"drop-shadow(0 5px 12px rgba(0,0,0,.55))" }}>
+    <svg width="110" height="56" viewBox="0 0 110 56" style={{ filter: "none" }}>
       <defs>
         <linearGradient id="mpBBody" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%"   stopColor="#1a6b2e" />
@@ -180,7 +180,7 @@ function CompassSVG() {
         </radialGradient>
       </defs>
       <circle cx="44" cy="44" r="42" fill="none" stroke="rgba(16,185,129,.25)" strokeWidth="2" />
-      <circle cx="44" cy="44" r="40" fill="url(#mpCFace)" style={{ filter:"drop-shadow(0 4px 16px rgba(0,0,0,.5))" }} />
+      <circle cx="44" cy="44" r="40" fill="url(#mpCFace)" style={{ filter: "none" }} />
       <circle cx="44" cy="44" r="38" fill="none" stroke="rgba(16,185,129,.15)" strokeWidth="1" />
       {Array.from({length:36},(_,i)=>{
         const a=i*10*Math.PI/180,r1=i%9===0?30:i%3===0?32:34;
@@ -229,7 +229,7 @@ function ShieldSVG() {
 function ScannerSVG() {
   return (
     <svg width="80" height="88" viewBox="0 0 80 88">
-      <rect x="4" y="8" width="72" height="72" rx="10" fill="#111827" style={{ filter:"drop-shadow(0 4px 12px rgba(0,0,0,.5))" }} />
+      <rect x="4" y="8" width="72" height="72" rx="10" fill="#111827" style={{ filter: "none" }} />
       <rect x="4" y="8" width="72" height="8" rx="10" fill="#1f2937" />
       <rect x="6" y="10" width="68" height="4" rx="6" fill="#374151" />
       <rect x="10" y="18" width="60" height="58" rx="6" fill="#030712" />
@@ -257,7 +257,7 @@ function ChecklistSVG() {
           <stop offset="100%" stopColor="#5b21b6" />
         </linearGradient>
       </defs>
-      <rect x="8" y="12" width="64" height="76" rx="6" fill="#1e1b4b" style={{ filter:"drop-shadow(0 4px 12px rgba(0,0,0,.4))" }} />
+      <rect x="8" y="12" width="64" height="76" rx="6" fill="#1e1b4b" style={{ filter: "none" }} />
       <rect x="8" y="12" width="64" height="8" rx="6" fill="url(#mpClipGrad)" />
       <rect x="28" y="8" width="24" height="10" rx="4" fill="#4c1d95" stroke="rgba(167,139,250,.3)" strokeWidth="1" />
       <rect x="32" y="10" width="16" height="6" rx="2" fill="#3b0764" />
@@ -289,7 +289,7 @@ function BarChartSVG() {
       {bars.map((b,i)=>(
         <g key={i}>
           <rect x={14+i*26} y={80-b.h-4} width="18" height={b.h} rx="4" fill={b.color}
-            style={{ transformOrigin:`${14+i*26+9}px 76px`,animation:`mapKfBarGrow .7s cubic-bezier(.34,1.2,.64,1) ${.2+i*.18}s both`,opacity:0,filter:`drop-shadow(0 0 8px ${b.color}60)` }} />
+            style={{ transformOrigin:`${14+i*26+9}px 76px`,animation:`mapKfBarGrow .7s cubic-bezier(.34,1.2,.64,1) ${.2+i*.18}s both`,opacity:0,filter: "none" }} />
           <text x={14+i*26+9} y={80-b.h-8} fontSize="8" fill={b.color} textAnchor="middle" fontWeight="bold"
             style={{ animation:`mapKfFadeUp .4s ease ${.55+i*.18}s both`, opacity:0 }}>{b.pct}</text>
         </g>
@@ -334,7 +334,7 @@ function MemberSVG() {
           <stop offset="0%" stopColor="#0c4a6e"/><stop offset="100%" stopColor="#082f49"/>
         </linearGradient>
       </defs>
-      <rect x="7" y="14" width="66" height="68" rx="8" fill="url(#mpCardBg)" style={{ filter:"drop-shadow(0 4px 12px rgba(0,0,0,.4))" }}/>
+      <rect x="7" y="14" width="66" height="68" rx="8" fill="url(#mpCardBg)" style={{ filter: "none" }}/>
       <rect x="7" y="14" width="66" height="10" rx="8" fill="#0369a1"/>
       <text x="40" y="22" fontSize="7" fill="rgba(186,230,253,.8)" textAnchor="middle" fontWeight="bold" letterSpacing="1">MEMBER</text>
       <circle cx="40" cy="44" r="18" fill="url(#mpAvGrad)"/>
@@ -372,7 +372,7 @@ function WalletSVG() {
           <text x={x} y={18-i*6+2} fontSize="5" fill="rgba(255,255,255,.7)" textAnchor="middle">$</text>
         </g>
       ))}
-      <rect x="4" y="30" width="82" height="44" rx="8" fill="url(#mpWMain)" style={{ filter:"drop-shadow(0 4px 12px rgba(0,0,0,.4))" }}/>
+      <rect x="4" y="30" width="82" height="44" rx="8" fill="url(#mpWMain)" style={{ filter: "none" }}/>
       <path d="M4 30 Q4 18 12 16 L78 16 Q86 18 86 30" fill="url(#mpWTop)" stroke="rgba(255,255,255,.1)" strokeWidth="1"/>
       <rect x="12" y="36" width="30" height="18" rx="3" fill="rgba(255,255,255,.07)"/>
       <rect x="15" y="40" width="20" height="3" rx="1.5" fill="rgba(255,255,255,.2)"/>
@@ -439,7 +439,7 @@ function BackpackSVG() {
       </defs>
       <path d="M24 14 Q16 14 16 26 L16 70" stroke="#c2410c" strokeWidth="7" strokeLinecap="round" fill="none"/>
       <path d="M56 14 Q64 14 64 26 L64 70" stroke="#c2410c" strokeWidth="7" strokeLinecap="round" fill="none"/>
-      <rect x="10" y="12" width="60" height="68" rx="12" fill="url(#mpBpGrad)" style={{ filter:"drop-shadow(0 4px 14px rgba(0,0,0,.4))" }}/>
+      <rect x="10" y="12" width="60" height="68" rx="12" fill="url(#mpBpGrad)" style={{ filter: "none" }}/>
       <rect x="16" y="52" width="48" height="24" rx="8" fill="url(#mpBpFront)"/>
       <path d="M22 60 Q40 58 58 60" fill="none" stroke="rgba(255,255,255,.4)" strokeWidth="2" strokeLinecap="round"/>
       <circle cx="40" cy="59" r="3" fill="rgba(255,255,255,.6)"/>
@@ -471,7 +471,7 @@ function PaymentSVG() {
       ))}
       <ellipse cx="46" cy="70" rx="32" ry="3" fill="rgba(0,0,0,.3)"/>
       <rect x="8" y="18" width="74" height="46" rx="8" fill="url(#mpPayCard)"
-        style={{ animation:"mapKfCardSwipe .6s cubic-bezier(.34,1.2,.64,1) .15s both",filter:"drop-shadow(0 4px 16px rgba(8,145,178,.4))",opacity:0 }}/>
+        style={{ animation:"mapKfCardSwipe .6s cubic-bezier(.34,1.2,.64,1) .15s both",filter: "none",opacity:0 }}/>
       <rect x="8" y="18" width="74" height="46" rx="8" fill="url(#mpPayShine)"/>
       <rect x="18" y="28" width="16" height="12" rx="2.5" fill="rgba(245,158,11,.7)" stroke="rgba(245,158,11,.4)" strokeWidth=".5"/>
       <line x1="24" y1="28" x2="24" y2="40" stroke="rgba(0,0,0,.2)" strokeWidth=".7"/>
@@ -536,11 +536,11 @@ function HotelSVG() {
       </defs>
       <ellipse cx="43" cy="89" rx="34" ry="3" fill="rgba(0,0,0,.3)"/>
       {/* Building body */}
-      <rect x="10" y="24" width="66" height="62" rx="6" fill="url(#mpHotelBody)" style={{ filter:"drop-shadow(0 4px 14px rgba(219,39,119,.4))" }}/>
+      <rect x="10" y="24" width="66" height="62" rx="6" fill="url(#mpHotelBody)" style={{ filter: "none" }}/>
       {/* Roof / canopy */}
       <rect x="6" y="16" width="74" height="12" rx="4" fill="url(#mpHotelRoof)"/>
       <rect x="34" y="6" width="18" height="12" rx="3" fill="#92400e"/>
-      <circle cx="43" cy="8" r="3" fill="#fde68a" style={{ filter:"drop-shadow(0 0 6px rgba(253,230,138,.8))" }}/>
+      <circle cx="43" cy="8" r="3" fill="#fde68a" style={{ filter: "none" }}/>
       {/* Window grid */}
       {[0, 1, 2].map((row) =>
         [0, 1, 2].map((col) => (
@@ -617,7 +617,7 @@ function TripPopup({ action, onClose }) {
       <div className="absolute pointer-events-none"
         style={{ top:"8%",right:"12%",width:46,height:46,borderRadius:"50%",
           background:"linear-gradient(130deg,#e8e0c8,#c8bfa0)",
-          boxShadow:"0 0 26px rgba(240,228,180,.26)" }}/>
+          boxShadow:"0 1px 2px rgba(28,25,23,0.08)" }}/>
       {/* Speed lines streaming down */}
       {speedLines.map((l,i)=>(
         <div key={i} className="absolute pointer-events-none"
@@ -630,7 +630,7 @@ function TripPopup({ action, onClose }) {
         style={{ left:"calc(50% - 35px)",animation:"mapKfRocketLaunch 2.4s cubic-bezier(.4,0,.2,1) .1s both",opacity:0 }}>
         <div style={{ position:"relative",width:70,height:154 }}>
           <svg width="70" height="154" viewBox="0 0 40 88"
-            style={{ display:"block",filter:"drop-shadow(0 0 14px rgba(59,130,246,.6))" }}>
+            style={{ display:"block",filter: "none" }}>
             <defs>
               <linearGradient id="mpRocket" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stopColor="#c0cfe8"/><stop offset="50%" stopColor="#eef4ff"/><stop offset="100%" stopColor="#c0cfe8"/>
@@ -702,7 +702,7 @@ function TripPopup({ action, onClose }) {
           <div style={{ height:3,background:"linear-gradient(90deg,#ef4444,#8b5cf6,#3b82f6,#06b6d4)" }}/>
           <div className="px-7 py-8 text-center">
             <div className="mx-auto mb-5 w-16 h-16 rounded-2xl flex items-center justify-center"
-              style={{ background:"rgba(139,92,246,.14)",border:"1px solid rgba(139,92,246,.38)",boxShadow:"0 0 28px rgba(139,92,246,.3)" }}>
+              style={{ background:"rgba(139,92,246,.14)",border:"1px solid rgba(139,92,246,.38)",boxShadow:"0 1px 2px rgba(28,25,23,0.08)" }}>
               <svg width="32" height="32" viewBox="0 0 40 88">
                 <path d="M10 22 Q20 0 30 22Z" fill="#ef4444"/>
                 <rect x="10" y="22" width="20" height="46" rx="3" fill="rgba(192,207,232,.9)"/>
@@ -756,7 +756,7 @@ function VehiclesPopup({ action, onClose }) {
           delay="mapKfCardLand"
         >
           <div className="mx-auto mb-5 w-16 h-16 rounded-2xl flex items-center justify-center"
-            style={{ background:"rgba(74,222,128,.1)",border:"1px solid rgba(74,222,128,.32)",boxShadow:"0 0 22px rgba(74,222,128,.22)" }}>
+            style={{ background:"rgba(74,222,128,.1)",border:"1px solid rgba(74,222,128,.32)",boxShadow:"0 1px 2px rgba(28,25,23,0.08)" }}>
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="1.5">
               <path strokeLinecap="round" strokeLinejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
             </svg>
@@ -845,7 +845,7 @@ function ItineraryPopup({ action, onClose }) {
                 </linearGradient>
               </defs>
               <circle cx="44" cy="44" r="43" fill="none" stroke="rgba(6,182,212,.2)" strokeWidth="1"/>
-              <circle cx="44" cy="44" r="41" fill="url(#mpOcFace)" style={{ filter:"drop-shadow(0 4px 16px rgba(0,0,0,.5))" }}/>
+              <circle cx="44" cy="44" r="41" fill="url(#mpOcFace)" style={{ filter: "none" }}/>
               <circle cx="44" cy="44" r="38" fill="none" stroke="rgba(6,182,212,.15)" strokeWidth="1"/>
               <circle cx="44" cy="44" r="30" fill="none" stroke="rgba(6,182,212,.1)" strokeWidth="1" strokeDasharray="4 4"/>
               {Array.from({length:16},(_,i)=>{
@@ -862,7 +862,7 @@ function ItineraryPopup({ action, onClose }) {
                   fontSize="8" fill="#7dd3fc" textAnchor="middle" fontWeight="bold">{l}</text>
               ))}
               <g style={{ transformOrigin:"44px 44px",animation:"mapKfCompassSpin .9s cubic-bezier(.34,1.2,.64,1) .7s both" }}>
-                <path d="M44 44 L40 22 L44 16 L48 22 Z" fill="url(#mpOcNeedle)" style={{ filter:"drop-shadow(0 0 6px rgba(6,182,212,.6))" }}/>
+                <path d="M44 44 L40 22 L44 16 L48 22 Z" fill="url(#mpOcNeedle)" style={{ filter: "none" }}/>
                 <path d="M44 44 L40 66 L44 72 L48 66 Z" fill="rgba(255,255,255,.45)"/>
               </g>
               <circle cx="44" cy="44" r="5" fill="#020d24" stroke="rgba(6,182,212,.6)" strokeWidth="1.5"/>
@@ -1066,7 +1066,7 @@ function ExpensesPopup({ action, onClose }) {
             </defs>
             <ellipse cx="12" cy="7"   rx="12" ry="7" fill={`url(#mpEc${i})`}/>
             <ellipse cx="12" cy="6"   rx="12" ry="7" fill={`url(#mpEc${i})`}
-              style={{ filter:"drop-shadow(0 0 4px rgba(251,191,36,.55))" }}/>
+              style={{ filter: "none" }}/>
             <ellipse cx="12" cy="5.5" rx="8"  ry="4" fill="rgba(255,255,255,.22)"/>
             <text x="12" y="9.5" fontSize="6" fill="rgba(255,255,255,.75)"
               textAnchor="middle" fontWeight="bold">$</text>
@@ -1109,7 +1109,7 @@ function ExpensesPopup({ action, onClose }) {
                 <circle cx="44" cy="44" r="44" fill="url(#mpVglow)"/>
                 {/* Rim ring */}
                 <circle cx="44" cy="44" r="43" fill="url(#mpVring)"
-                  style={{ filter:"drop-shadow(0 0 16px rgba(251,191,36,.5))" }}/>
+                  style={{ filter: "none" }}/>
                 {/* Face */}
                 <circle cx="44" cy="44" r="39" fill="url(#mpVface)"/>
                 {/* Inner groove ring */}
@@ -1145,7 +1145,7 @@ function ExpensesPopup({ action, onClose }) {
                 </g>
                 {/* Center lock indicator */}
                 <circle cx="44" cy="44" r="4" fill="#fbbf24"
-                  style={{ filter:"drop-shadow(0 0 10px rgba(251,191,36,1))" }}/>
+                  style={{ filter: "none" }}/>
                 <text x="44" y="48" fontSize="7" fill="rgba(0,0,0,.55)"
                   textAnchor="middle" fontWeight="900">$</text>
                 {/* Left hinge bars */}
@@ -1385,10 +1385,10 @@ function TrashSVG() {
       <rect x="26" y="4" width="18" height="8" rx="3.5" fill="url(#mpTrLid)" stroke="rgba(255,255,255,.2)" strokeWidth="1"/>
       {/* Lid */}
       <rect x="8" y="12" width="54" height="11" rx="4" fill="url(#mpTrLid)"
-        style={{ filter:"drop-shadow(0 3px 8px rgba(239,68,68,.5))" }}/>
+        style={{ filter: "none" }}/>
       {/* Body */}
       <path d="M12 23 L14 73 Q14 76 17 76 L53 76 Q56 76 56 73 L58 23 Z" fill="url(#mpTrBody)"
-        style={{ filter:"drop-shadow(0 4px 14px rgba(220,38,38,.5))" }}/>
+        style={{ filter: "none" }}/>
       <path d="M12 23 L14 73 Q14 76 17 76 L35 76 L35 23 Z" fill="url(#mpTrShine)" opacity=".5"/>
       {/* Vertical stripes */}
       {[30,42,54].map((x,i)=>(

@@ -102,7 +102,7 @@ function MemberPickerDropdown({ allMembers, selectedIds, onChange, loading }) {
             return m ? (
               <span
                 key={id}
-                className="inline-flex items-center gap-1.5 text-[11px] bg-emerald-700/20 text-emerald-400 border border-emerald-700/30 px-2.5 py-1 rounded-full"
+                className="inline-flex items-center gap-1.5 text-[11px] bg-white text-stone-700 border border-[#e0d6c7] px-2.5 py-1 rounded-full"
               >
                 <span className="w-4 h-4 rounded-full bg-emerald-700/40 flex items-center justify-center text-[9px] font-bold shrink-0">
                   {(m.name || "?").charAt(0).toUpperCase()}

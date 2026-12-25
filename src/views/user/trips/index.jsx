@@ -24,9 +24,9 @@ const TRIP_TYPES = [
 const tripTypeMap = Object.fromEntries(TRIP_TYPES.map((t) => [t.value, t]));
 
 const STATUS_BADGE = {
-  planned:   "bg-blue-600/20 text-blue-400 border border-blue-700/40",
-  active:    "bg-emerald-600/20 text-emerald-400 border border-emerald-700/40",
-  completed: "bg-amber-600/20 text-amber-300 border border-amber-700/40",
+  planned:   "bg-white text-stone-700 border border-[#e0d6c7]",
+  active:    "bg-white text-stone-700 border border-[#e0d6c7]",
+  completed: "bg-white text-stone-700 border border-[#e0d6c7]",
   cancelled: "bg-red-600/20 text-red-400 border border-red-700/40",
 };
 
@@ -138,7 +138,7 @@ function CountdownTile({ value, label, glow, size = "sm" }) {
         className={`digit-drop font-bold tabular-nums leading-none ${isLg ? "text-3xl sm:text-4xl" : "text-lg"}`}
         style={{
           color: `rgb(${glow})`,
-          textShadow: `0 0 12px rgba(${glow}, 0.6)`,
+          textShadow: "0 1px 2px rgba(28,25,23,0.08)",
         }}
       >
         {pad2(value)}
@@ -234,9 +234,9 @@ function TripCountdownFull({ trip }) {
     <div
       className="rounded-2xl p-5 relative overflow-hidden"
       style={{
-        background: `linear-gradient(135deg, rgba(${glow}, 0.12) 0%, rgba(255,255,255,0.9) 60%, rgba(${glow}, 0.06) 100%)`,
+        background: `linear-gradient(#ffffff,#ffffff)`,
         border: `1px solid rgba(${glow}, 0.25)`,
-        boxShadow: `0 0 30px rgba(${glow}, 0.1)`,
+        boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
         backgroundSize: "300% 300%",
         animation: "gradShift 6s ease infinite",
       }}
@@ -388,7 +388,7 @@ function TripCard({ trip, onView }) {
             <div
               className="absolute inset-0 flex flex-col items-center justify-center gap-1"
               style={{
-                background: `linear-gradient(135deg, rgba(${tripType.glow},0.12) 0%, #fff7ed 100%)`,
+                background: `linear-gradient(#ffffff,#ffffff)`,
               }}
             >
               <span className="text-3xl opacity-50"><Glyph value={tripType.icon} /></span>

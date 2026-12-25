@@ -177,13 +177,13 @@ function TripPopup({ trip, phase }) {
           </span>
         </div>
         {(trip.startDate || trip.endDate) && (
-          <p style={{ fontSize: 11, color: "#78716c", margin: "0 0 8px" }}>
+          <p style={{ fontSize: 11, color: "#78716c", margin: "0 1px 2px rgba(28,25,23,0.08)" }}>
             <AppIcon e="📅" /> {fmtTripDateShort(trip.startDate)}
             {trip.endDate ? ` → ${fmtTripDateShort(trip.endDate)}` : ""}
           </p>
         )}
         {trip.location?.name && (
-          <p style={{ fontSize: 10, color: "#57534e", margin: "0 0 6px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+          <p style={{ fontSize: 10, color: "#57534e", margin: "0 1px 2px rgba(28,25,23,0.08)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
             <AppIcon e="📍" /> {trip.location.name.split(",").slice(0, 2).join(", ")}
           </p>
         )}
@@ -264,7 +264,7 @@ export default function TripsMapSection({ trips, selectedTripId, tripsLink = "/a
                     borderRadius: "50%",
                     background: l.color,
                     display: "inline-block",
-                    boxShadow: `0 0 6px ${l.color}`,
+                    boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
                   }}
                 />
                 {l.count} {l.label}

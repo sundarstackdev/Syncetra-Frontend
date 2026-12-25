@@ -38,8 +38,8 @@ const IconTrash = () => (
 const formatStatus = formatAlarmStatus;
 
 const LOG_STATUS_BADGE = {
-  pending: { glow: "245,158,11", badge: "bg-amber-600/20 text-amber-300 border border-amber-600/40" },
-  stopped: { glow: "34,197,94", badge: "bg-emerald-600/20 text-emerald-300 border border-emerald-600/40" },
+  pending: { glow: "245,158,11", badge: "bg-white text-stone-700 border border-[#e0d6c7]" },
+  stopped: { glow: "34,197,94", badge: "bg-white text-stone-700 border border-[#e0d6c7]" },
   failed: { glow: "239,68,68", badge: "bg-red-600/20 text-red-300 border border-red-600/40" },
 };
 
@@ -47,12 +47,12 @@ function LogStatusBadge({ status }) {
   const key = (status || "").toLowerCase();
   const theme = LOG_STATUS_BADGE[key] || {
     glow: "100,116,139",
-    badge: "bg-slate-600/20 text-slate-300 border border-slate-600/40",
+    badge: "bg-white text-stone-700 border border-[#e0d6c7]",
   };
   return (
     <span
       className={`inline-flex items-center text-[10px] font-semibold px-2.5 py-1 rounded-md shrink-0 ${theme.badge}`}
-      style={{ boxShadow: `0 0 12px rgba(${theme.glow}, 0.45), inset 0 1px 0 rgba(255,255,255,0.06)` }}
+      style={{ boxShadow: "0 1px 2px rgba(28,25,23,0.08)" }}
     >
       {formatStatus(status)}
     </span>
@@ -122,7 +122,7 @@ export default function AlarmList() {
               className="master-list-item flex-col overflow-hidden transition-shadow"
               style={{
                 border: `1px solid rgba(${theme.glow}, 0.5)`,
-                boxShadow: `0 0 18px rgba(${theme.glow}, 0.28), inset 0 0 24px rgba(${theme.glow}, 0.07)`,
+                boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
                 background: `linear-gradient(135deg, rgba(${theme.glow}, 0.1) 0%, rgb(15 23 42 / 0.92) 55%)`,
               }}
             >

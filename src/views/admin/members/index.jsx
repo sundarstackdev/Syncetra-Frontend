@@ -405,7 +405,7 @@ export default function AdminMembers() {
                     <td className="px-4 py-3">
                       {m.hasPassword
                         ? <span className="text-xs px-2 py-0.5 rounded-full bg-green-600/20 text-green-400 border border-green-700">Set</span>
-                        : <span className="text-xs px-2 py-0.5 rounded-full bg-amber-600/20 text-amber-400 border border-amber-700">Pending</span>
+                        : <span className="text-xs px-2 py-0.5 rounded-full bg-white text-stone-700 border border-amber-700">Pending</span>
                       }
                     </td>
                     <td className="px-4 py-3">
@@ -449,7 +449,7 @@ export default function AdminMembers() {
                   <div className="flex items-center gap-1.5 shrink-0">
                     {m.hasPassword
                       ? <span className="text-xs px-1.5 py-0.5 rounded-full bg-green-600/20 text-green-400 border border-green-700">Pwd <AppIcon e="✓" /></span>
-                      : <span className="text-xs px-1.5 py-0.5 rounded-full bg-amber-600/20 text-amber-400 border border-amber-700">Pwd?</span>
+                      : <span className="text-xs px-1.5 py-0.5 rounded-full bg-white text-stone-700 border border-amber-700">Pwd?</span>
                     }
                   </div>
                 </div>

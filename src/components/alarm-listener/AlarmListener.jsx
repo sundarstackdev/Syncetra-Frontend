@@ -17,7 +17,7 @@ function ScheduledAlarmToast({ toasts, onDismiss }) {
         <div
           key={t.id}
           className="pointer-events-auto bg-slate-800 border border-blue-500/50 rounded-xl px-4 py-3 shadow-[0_20px_50px_-12px_rgba(194,65,12,0.20)] flex items-start gap-3 animate-slide-in"
-          style={{ boxShadow: "0 0 24px rgba(59,130,246,0.25)" }}
+          style={{ boxShadow: "0 1px 2px rgba(28,25,23,0.08)" }}
         >
           <span className="text-2xl shrink-0"><AppIcon e="📅" /></span>
           <div className="flex-1 min-w-0">

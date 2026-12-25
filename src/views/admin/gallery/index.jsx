@@ -153,7 +153,7 @@ function MediaTile({ item, onView, canDelete, onDelete, isMultiselect, isSelecte
             background: `hsla(${hue},55%,8%,0.88)`,
             backdropFilter: "blur(6px)",
             border: `1px solid hsla(${hue},70%,60%,0.45)`,
-            boxShadow: `0 0 8px 2px hsla(${hue},70%,50%,0.35), 0 0 18px 4px hsla(${hue},65%,45%,0.15)`,
+            boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
             borderRadius: 7, padding: "2px 8px",
             fontSize: 9, fontWeight: 800, letterSpacing: ".04em",
             color: `hsl(${hue},85%,82%)`, pointerEvents: "none",
@@ -849,7 +849,7 @@ export default function TripGallery() {
                       background: `linear-gradient(135deg,rgba(${r},${g},${b},.5),rgba(${r},${g},${b},.25))`,
                       border: `1.5px solid rgba(${r},${g},${b},.65)`,
                       color: `rgb(${Math.min(r+120,255)},${Math.min(g+120,255)},${Math.min(b+120,255)})`,
-                      boxShadow: `0 0 18px 4px rgba(${r},${g},${b},.25)`,
+                      boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
                     } : { background:"rgba(255,255,255,.8)", border:"1.5px solid rgba(214,196,170,.7)", color:"#78716c" }}>
                     <span style={{ color: typeFilter !== "all" ? `rgb(${Math.min(r+120,255)},${Math.min(g+120,255)},${Math.min(b+120,255)})` : "#78716c" }}><Glyph value={active.icon} /></span>
                     {active.label}
@@ -868,7 +868,7 @@ export default function TripGallery() {
                             className="w-full flex items-center gap-3.5 px-5 py-3.5 transition-all duration-150 text-left"
                             style={{ animation:`gal-row-in .15s ease ${idx*0.05}s both`, background: sel ? `linear-gradient(90deg,rgba(${tr},${tg},${tb},.2),rgba(${tr},${tg},${tb},.08))` : "transparent", borderBottom:"1px solid rgba(255,255,255,.03)" }}>
                             <div className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-all"
-                              style={{ background: sel ? `linear-gradient(135deg,rgba(${tr},${tg},${tb},.5),rgba(${tr},${tg},${tb},.3))` : "rgba(255,255,255,.8)", border:`1px solid rgba(${tr},${tg},${tb},${sel?.5:.2})`, color: sel ? `rgb(${Math.min(tr+100,255)},${Math.min(tg+100,255)},${Math.min(tb+100,255)})` : "#57534e", boxShadow: sel ? `0 0 14px 3px rgba(${tr},${tg},${tb},.4)` : "none" }}>
+                              style={{ background: sel ? `linear-gradient(135deg,rgba(${tr},${tg},${tb},.5),rgba(${tr},${tg},${tb},.3))` : "rgba(255,255,255,.8)", border:`1px solid rgba(${tr},${tg},${tb},${sel?.5:.2})`, color: sel ? `rgb(${Math.min(tr+100,255)},${Math.min(tg+100,255)},${Math.min(tb+100,255)})` : "#57534e", boxShadow: sel ? "0 1px 2px rgba(28,25,23,0.08)" : "none" }}>
                               <Glyph value={icon} />
                             </div>
                             <div className="flex-1">
@@ -876,7 +876,7 @@ export default function TripGallery() {
                               <p className="text-[10px] mt-0.5" style={{ color:"#57534e" }}>{cnt} item{cnt!==1?"s":""}</p>
                             </div>
                             {sel && (
-                              <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0" style={{ background:`rgba(${tr},${tg},${tb},.3)`, border:`1.5px solid rgba(${tr},${tg},${tb},.7)`, boxShadow:`0 0 10px rgba(${tr},${tg},${tb},.5)` }}>
+                              <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0" style={{ background:`rgba(${tr},${tg},${tb},.3)`, border:`1.5px solid rgba(${tr},${tg},${tb},.7)`, boxShadow:"0 1px 2px rgba(28,25,23,0.08)" }}>
                                 <svg style={{ animation:"gal-cb-pop .2s ease both" }} className="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
                               </div>
                             )}
@@ -909,7 +909,7 @@ export default function TripGallery() {
                       background: `linear-gradient(135deg,rgba(${r},${g},${b},.5),rgba(${r},${g},${b},.25))`,
                       border: `1.5px solid rgba(${r},${g},${b},.65)`,
                       color: `rgb(${Math.min(r+120,255)},${Math.min(g+120,255)},${Math.min(b+120,255)})`,
-                      boxShadow: `0 0 18px 4px rgba(${r},${g},${b},.25)`,
+                      boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
                     } : { background:"rgba(255,255,255,.8)", border:"1.5px solid rgba(214,196,170,.7)", color:"#78716c" }}>
                     <span className="text-sm leading-none"><Glyph value={active.emoji} /></span>
                     {active.label}
@@ -928,7 +928,7 @@ export default function TripGallery() {
                             className="w-full flex items-center gap-3.5 px-5 py-3 transition-all duration-150 text-left"
                             style={{ animation:`gal-row-in .15s ease ${idx*0.04}s both`, background: sel ? `linear-gradient(90deg,rgba(${cr},${cg},${cb},.2),rgba(${cr},${cg},${cb},.07))` : "transparent", borderBottom:"1px solid rgba(255,255,255,.03)" }}>
                             <div className="w-8 h-8 rounded-xl flex items-center justify-center text-base shrink-0"
-                              style={{ background: sel ? `rgba(${cr},${cg},${cb},.2)` : "rgba(255,255,255,.8)", border:`1px solid rgba(${cr},${cg},${cb},${sel?.5:.15})`, boxShadow: sel ? `0 0 14px 3px rgba(${cr},${cg},${cb},.35)` : "none", transition:"all .2s" }}>
+                              style={{ background: sel ? `rgba(${cr},${cg},${cb},.2)` : "rgba(255,255,255,.8)", border:`1px solid rgba(${cr},${cg},${cb},${sel?.5:.15})`, boxShadow: sel ? "0 1px 2px rgba(28,25,23,0.08)" : "none", transition:"all .2s" }}>
                               <Glyph value={emoji} />
                             </div>
                             <div className="flex-1">
@@ -936,7 +936,7 @@ export default function TripGallery() {
                               <p className="text-[10px] mt-0.5" style={{ color:"#57534e" }}>{cnt} item{cnt!==1?"s":""}</p>
                             </div>
                             {sel && (
-                              <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0" style={{ background:`rgba(${cr},${cg},${cb},.3)`, border:`1.5px solid rgba(${cr},${cg},${cb},.7)`, boxShadow:`0 0 10px rgba(${cr},${cg},${cb},.5)` }}>
+                              <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0" style={{ background:`rgba(${cr},${cg},${cb},.3)`, border:`1.5px solid rgba(${cr},${cg},${cb},.7)`, boxShadow:"0 1px 2px rgba(28,25,23,0.08)" }}>
                                 <svg style={{ animation:"gal-cb-pop .2s ease both" }} className="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
                               </div>
                             )}
@@ -967,7 +967,7 @@ export default function TripGallery() {
                   background: "linear-gradient(135deg,rgba(79,70,229,.6) 0%,rgba(251,191,36,.4) 100%)",
                   border: "1.5px solid rgba(165,180,252,.55)",
                   color: "#e0e7ff",
-                  boxShadow: "0 0 24px 6px rgba(251,191,36,.28), inset 0 1px 0 rgba(255,255,255,.08)",
+                  boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
                 } : {
                   background: "rgba(255,255,255,.8)",
                   border: "1.5px solid rgba(214,196,170,.7)",
@@ -1065,7 +1065,7 @@ export default function TripGallery() {
                       style={{
                         background: userFilters.size === uploaders.length ? "linear-gradient(135deg,#fbbf24,#4338ca)" : "rgba(255,255,255,1)",
                         border: userFilters.size === uploaders.length ? "1.5px solid #d97706" : "1.5px solid rgba(214,196,170,.5)",
-                        boxShadow: userFilters.size === uploaders.length ? "0 0 12px 3px rgba(251,191,36,.5)" : "none",
+                        boxShadow: userFilters.size === uploaders.length ? "0 1px 2px rgba(28,25,23,0.08)" : "none",
                       }}>
                       {userFilters.size === uploaders.length && (
                         <svg style={{ animation: "gal-cb-pop .2s ease both" }} className="w-3 h-3 text-slate-100" fill="currentColor" viewBox="0 0 20 20">
@@ -1115,7 +1115,7 @@ export default function TripGallery() {
                             </div>
                             {checked && (
                               <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full flex items-center justify-center"
-                                style={{ background: `hsl(${hue},70%,48%)`, border: "1.5px solid rgba(6,8,22,1)", boxShadow: `0 0 8px hsl(${hue},70%,40%,.8)` }}>
+                                style={{ background: `hsl(${hue},70%,48%)`, border: "1.5px solid rgba(6,8,22,1)", boxShadow: "0 1px 2px rgba(28,25,23,0.08)" }}>
                                 <svg style={{ animation: "gal-cb-pop .22s ease both" }} className="w-2 h-2 text-slate-100" fill="currentColor" viewBox="0 0 20 20">
                                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"/>
                                 </svg>
@@ -1138,7 +1138,7 @@ export default function TripGallery() {
                                     background: checked
                                       ? `linear-gradient(90deg,hsl(${hue},80%,55%),hsl(${hue},70%,42%))`
                                       : `linear-gradient(90deg,rgba(214,196,170,.6),rgba(214,196,170,.4))`,
-                                    boxShadow: checked ? `0 0 6px hsl(${hue},70%,45%,.7)` : "none",
+                                    boxShadow: checked ? "0 1px 2px rgba(28,25,23,0.08)" : "none",
                                   }} />
                               </div>
                               <span className="text-[10px] font-semibold shrink-0"
@@ -1155,7 +1155,7 @@ export default function TripGallery() {
                                 ? `linear-gradient(135deg,hsl(${hue},70%,48%),hsl(${hue},80%,35%))`
                                 : "rgba(255,255,255,1)",
                               border: checked ? `1px solid hsl(${hue},70%,60%)` : "1px solid rgba(214,196,170,.4)",
-                              boxShadow: checked ? `0 0 14px 3px hsl(${hue},70%,40%,.55)` : "none",
+                              boxShadow: checked ? "0 1px 2px rgba(28,25,23,0.08)" : "none",
                             }}>
                             <div className="absolute top-0.5 w-4 h-4 rounded-full transition-all duration-250"
                               style={{
@@ -1176,7 +1176,7 @@ export default function TripGallery() {
                         className="w-full py-2.5 rounded-2xl text-xs font-black text-slate-100 tracking-wide transition-all"
                         style={{
                           background: "linear-gradient(135deg,#fbbf24 0%,#4338ca 100%)",
-                          boxShadow: "0 0 24px 6px rgba(251,191,36,.35), inset 0 1px 0 rgba(255,255,255,.15)",
+                          boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
                         }}>
                         <AppIcon e="✦" /> Show {filtered.length} result{filtered.length !== 1 ? "s" : ""}
                       </button>
@@ -1220,7 +1220,7 @@ export default function TripGallery() {
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3 mb-4">
             {/* size limit note */}
             <div style={{
-              background: "linear-gradient(135deg,rgba(255,255,255,1) 0%,rgba(10,14,35,1) 100%)",
+              background: "linear-gradient(#ffffff,#ffffff)",
               border: "1px solid rgba(251,191,36,.35)",
               borderRadius: 14,
               overflow: "hidden",

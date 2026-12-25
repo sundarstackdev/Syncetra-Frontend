@@ -10,7 +10,7 @@ import { AppIcon } from "../../../components/ui/AppIcon";
 const fmtDate = (iso) => (iso ? formatDateTimeDisplay(iso) : null);
 
 const ACK_BADGE = {
-  accepted: "bg-emerald-600/20 text-emerald-400 border border-emerald-600/40",
+  accepted: "bg-white text-stone-700 border border-[#e0d6c7]",
   pending:  "bg-amber-600/20  text-amber-400  border border-amber-600/40",
   refused:  "bg-red-600/20    text-red-400    border border-red-600/40",
 };
@@ -200,7 +200,7 @@ export default function UserTasks() {
                         {ACK_LABEL[ackStatus] || "Pending to Accept"}
                       </span>
                       {isPending && (
-                        <span className="text-[10px] bg-amber-900/30 text-amber-500 border border-amber-700/30 px-2 py-0.5 rounded-full font-medium animate-pulse shrink-0">
+                        <span className="text-[10px] bg-white text-stone-700 border border-[#e0d6c7] px-2 py-0.5 rounded-full font-medium animate-pulse shrink-0">
                           Action Needed
                         </span>
                       )}

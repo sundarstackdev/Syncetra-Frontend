@@ -680,7 +680,7 @@ function VehicleDetailModal({ vehicle, onClose, onEdit, onDelete }) {
 function PendingBadge() {
   return (
     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-300 text-[10px] font-semibold tracking-wide uppercase">
-      <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shadow-[0_0_6px_#fbbf24]" />
+      <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shadow-sm" />
       Not Synced
     </span>
   );
@@ -696,7 +696,7 @@ function VehicleCard({ vehicle, onView, onEdit, onDelete }) {
   const typeLabel = VEHICLE_TYPES.find((t) => t.value === vehicle.type)?.label || vehicle.type;
 
   return (
-    <div className={`border rounded-2xl overflow-hidden ${vehicle._pending ? "bg-amber-950/20 border-amber-600/40 shadow-[0_0_12px_rgba(251,191,36,0.12)]" : "bg-slate-900/80 border-slate-700/60"}`}>
+    <div className={`border rounded-2xl overflow-hidden ${vehicle._pending ? "bg-amber-950/20 border-amber-600/40 shadow-sm" : "bg-slate-900/80 border-slate-700/60"}`}>
       {/* Images */}
       {imgs.length > 0 && (
         <div className="relative">

@@ -609,7 +609,7 @@ function HotelCard({ hotel, memberCount, onView, onEdit, onDelete }) {
 
   return (
     <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70 transition-all duration-200"
-      style={{ boxShadow: `0 0 22px rgba(${statusStyle.rgb},0.18)` }}>
+      style={{ boxShadow: "0 1px 2px rgba(28,25,23,0.08)" }}>
       <div className="flex flex-col sm:flex-row gap-4 p-4">
         {/* Cover */}
         <div className="relative shrink-0 w-full h-36 sm:w-32 sm:h-32 rounded-xl overflow-hidden border"
@@ -631,7 +631,7 @@ function HotelCard({ hotel, memberCount, onView, onEdit, onDelete }) {
             <div className="flex items-center gap-2 shrink-0">
               <PaymentStatusBadge hotel={hotel} />
               <div className="text-right px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-600/30"
-                style={{ boxShadow: "0 0 14px rgba(249,115,22,0.16)" }}>
+                style={{ boxShadow: "0 1px 2px rgba(28,25,23,0.08)" }}>
                 <p className="text-[9px] text-emerald-400/80 uppercase tracking-wide">Total Cost</p>
                 <p className="font-black text-emerald-400 font-mono text-base leading-tight">{fmt(totalCost)}</p>
               </div>

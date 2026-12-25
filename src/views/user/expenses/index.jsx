@@ -173,8 +173,8 @@ export default function UserExpenses() {
                       <p className="text-sm font-medium text-slate-200 capitalize">{x.category || "Other"}</p>
                       <span className={`px-1.5 py-0.5 rounded-full text-[9px] font-semibold uppercase tracking-wide ${
                         x.fundSource === "sponsor"
-                          ? "bg-violet-500/15 text-violet-300 border border-violet-700/40"
-                          : "bg-blue-500/15 text-blue-300 border border-blue-700/40"
+                          ? "bg-white text-stone-700 border border-[#e0d6c7]"
+                          : "bg-white text-stone-700 border border-[#e0d6c7]"
                       }`}>
                         {x.fundSource === "sponsor" ? "Sponsor Fund" : "Share Collection"}
                       </span>

@@ -8,11 +8,11 @@ export const SYNC_SELECT_TRIGGER =
   "bg-white " +
   "border border-[#f5c4a1] text-slate-100 " +
   "shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_0_0_1px_rgba(249,115,22,0.06)] " +
-  "hover:border-[#e8a07a] hover:shadow-[0_0_16px_rgba(249,115,22,0.08)] " +
+  "hover:border-[#e8a07a] hover:shadow-sm " +
   "focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed";
 
 export const SYNC_SELECT_TRIGGER_OPEN =
-  "border-cyan-400/55 ring-2 ring-cyan-500/25 shadow-[0_0_20px_rgba(249,115,22,0.12)]";
+  "border-cyan-400/55 ring-2 ring-cyan-500/25 shadow-sm";
 
 export const SYNC_SELECT_PANEL =
   "absolute z-50 mt-1.5 left-0 min-w-full w-max max-w-[min(calc(100vw-1.5rem),36rem)] rounded-xl overflow-hidden " +
@@ -49,7 +49,7 @@ export const SYNC_SELECT_TRIGGER_ALARM =
   "shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_0_0_1px_rgba(239,68,68,0.08)]";
 
 export const SYNC_SELECT_TRIGGER_ALARM_OPEN =
-  "border-red-400/55 ring-2 ring-red-500/25 shadow-[0_0_20px_rgba(239,68,68,0.12)]";
+  "border-red-400/55 ring-2 ring-red-500/25 shadow-sm";
 
 export const SYNC_DATE_INPUT =
   "sync-date-input w-full min-h-[2.75rem] px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-100 " +

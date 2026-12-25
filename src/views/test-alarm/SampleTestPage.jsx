@@ -43,7 +43,7 @@ export default function SampleTestPage() {
 
       <div className="relative max-w-lg mx-auto px-4 py-16">
         <div className="text-center mb-8">
-          <span className="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold mb-3">
+          <span className="inline-block px-3 py-1 rounded-full bg-white text-stone-700 text-xs font-bold mb-3">
             SAMPLE TEST SCRIPT
           </span>
           <h1 className="text-3xl font-black text-red-400">Alarm Test by Mobile</h1>

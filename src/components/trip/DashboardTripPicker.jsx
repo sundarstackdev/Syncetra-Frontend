@@ -112,7 +112,7 @@ export default function DashboardTripPicker({ className = "" }) {
           setQuery("");
         }}
         className={`w-full flex items-center gap-3 px-4 py-3 sm:px-3 sm:py-2.5 text-left transition-colors border-b border-cyan-500/10 last:border-b-0 ${
-          selected ? "bg-cyan-950/45 text-cyan-200" : "text-slate-200 hover:bg-slate-800/70 active:bg-slate-800"
+          selected ? "bg-cyan-950/45 text-white" : "text-slate-200 hover:bg-slate-800/70 active:bg-slate-800"
         }`}
       >
         <TripThumb trip={t} size="md" />

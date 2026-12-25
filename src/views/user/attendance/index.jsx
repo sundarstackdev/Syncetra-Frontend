@@ -15,9 +15,9 @@ const fmtTime = (iso) => {
 };
 
 const STATUS_CLS = {
-  present: "bg-emerald-600/20 text-emerald-400 border-emerald-600/40",
+  present: "bg-white text-stone-700 border-emerald-600/40",
   absent:  "bg-red-600/20 text-red-400 border-red-600/40",
-  late:    "bg-amber-600/20 text-amber-400 border-amber-600/40",
+  late:    "bg-white text-stone-700 border-amber-600/40",
   checked_out: "bg-slate-600/20 text-slate-300 border-slate-600/40",
 };
 const STATUS_ICON = { present: "✓", absent: "✗", late: "~", checked_out: "↪" };
@@ -36,7 +36,7 @@ function CheckpointInfoButton({ onClick, label }) {
       onClick={onClick}
       aria-label={`View checkpoint details for ${label}`}
       title="View checkpoint details"
-      className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 bg-emerald-600/15 border border-emerald-500/50 text-emerald-300 shadow-[0_0_10px_rgba(251,146,60,0.4)] hover:shadow-[0_0_16px_rgba(251,146,60,0.65)] hover:bg-emerald-600/25 hover:text-emerald-200 transition-all"
+      className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 bg-emerald-600/15 border border-emerald-500/50 text-emerald-300 shadow-sm hover:shadow-sm hover:bg-emerald-600/25 hover:text-emerald-200 transition-all"
     >
       <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
