@@ -809,7 +809,7 @@ function ViewPollModal({ poll, trips, onClose }) {
                     >
                       <div className="flex items-center gap-3 mb-2">
                         <span
-                          className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-black text-stone-900"
+                          className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-black text-white"
                           style={{
                             background: OPT_COLORS[i % 8],
                             boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
@@ -832,12 +832,12 @@ function ViewPollModal({ poll, trips, onClose }) {
                           )}
                         </span>
                       </div>
-                      <div className="ml-10 h-2 bg-black/30 rounded-full overflow-hidden">
+                      <div className="ml-10 h-2 bg-[#ece6dc] rounded-full overflow-hidden">
                         <div
                           className="h-full rounded-full transition-all duration-500"
                           style={{
                             width: `${barPct}%`,
-                            background: `linear-gradient(90deg, ${OPT_COLORS[i % 8]}88, ${OPT_COLORS[i % 8]})`,
+                            background: OPT_COLORS[i % 8],
                             boxShadow:
                               barPct > 0
                                 ? "0 1px 2px rgba(28,25,23,0.08)"
@@ -1606,10 +1606,10 @@ function PollCard({
                 const barPct = optPcts[i];
                 const barColor =
                   isLeading && status === "completed"
-                    ? "bg-amber-500"
+                    ? "bg-[#d97706]"
                     : isLeading
-                      ? "bg-emerald-500"
-                      : "bg-slate-600";
+                      ? "bg-[#ea580c]"
+                      : "bg-[#a8a29e]";
 
                 return (
                   <div
@@ -1623,7 +1623,7 @@ function PollCard({
                       <div className="flex items-center gap-2.5 mb-2">
                         {/* Colored number circle */}
                         <span
-                          className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-black text-stone-900"
+                          className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-black text-white"
                           style={{
                             background: OPT_COLORS[i % 8],
                             boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
@@ -1666,7 +1666,7 @@ function PollCard({
                           {count} vote{count !== 1 ? "s" : ""} · {barPct}%
                         </span>
                       </div>
-                      <div className="ml-8 h-2 bg-black/30 rounded-full overflow-hidden">
+                      <div className="ml-8 h-2 bg-[#ece6dc] rounded-full overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all duration-700 ${barColor}`}
                           style={{
