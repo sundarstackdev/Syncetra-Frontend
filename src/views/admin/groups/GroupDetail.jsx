@@ -503,8 +503,9 @@ export default function GroupDetail() {
                 className="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm text-slate-100 transition-all disabled:opacity-40 disabled:cursor-not-allowed overflow-hidden"
                 style={{
                   background: selectedUsers.length
-                    ? "linear-gradient(135deg,#0891b2,#fbbf24)"
-                    : "linear-gradient(135deg,#334155,#475569)",
+                    ? "#ea580c"
+                    : "#f1ebe2",
+                  color: selectedUsers.length ? "#ffffff" : "#a8a29e",
                   boxShadow: selectedUsers.length ? "0 1px 2px rgba(28,25,23,0.08)" : "none",
                 }}
               >

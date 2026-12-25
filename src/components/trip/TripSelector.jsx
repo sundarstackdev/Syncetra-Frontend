@@ -87,7 +87,7 @@ export default function TripSelector({ label = "Select trip", className = "" }) 
 
   if (!trips.length) {
     return (
-      <p className="text-sm text-amber-400/90 bg-amber-950/30 border border-amber-700/40 rounded-lg px-3 py-2">
+      <p className="text-sm text-stone-600 bg-amber-950/30 border border-amber-700/40 rounded-lg px-3 py-2">
         No trips yet. Create a trip first (Admin → Trips).
       </p>
     );

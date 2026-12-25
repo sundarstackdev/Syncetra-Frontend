@@ -99,7 +99,7 @@ function GoldText({ children, className = "" }) {
         WebkitBackgroundClip: "text",
         backgroundClip: "text",
         WebkitTextFillColor: "transparent",
-        color: "#f59e0b",
+        color: "#b45309",
         animation: "si-shimmer 3.2s linear infinite",
       }}
     >

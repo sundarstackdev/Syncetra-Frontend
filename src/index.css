@@ -1333,3 +1333,6 @@ label { font-weight: 600; }
 [class*="bg-slate-950"]:not(.h-full):not([class*="rounded-full"][class*="h-"]):hover,
 [class*="bg-slate-600"]:not(.h-full):not([class*="rounded-full"][class*="h-"]):hover,
 [class*="bg-slate-700"]:not(.h-full):not([class*="rounded-full"][class*="h-"]):hover { background-color: #faf7f2 !important; }
+
+/* Legibility safety net: pale accent text on light surfaces */
+.text-yellow-400, .text-yellow-500, .text-amber-400, .text-amber-500, .text-orange-400 { color: #b45309; }

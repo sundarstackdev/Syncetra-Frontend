@@ -856,7 +856,7 @@ export default function TripGallery() {
                     <svg className="w-3 h-3 ml-1 transition-transform duration-300" style={{ transform: typeDropdownOpen?"rotate(180deg)":"rotate(0deg)", opacity:.5 }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7"/></svg>
                   </button>
                   {typeDropdownOpen && (
-                    <div className="absolute top-full left-0 mt-2 z-50 rounded-3xl overflow-hidden" style={{ minWidth:220, background:"linear-gradient(160deg,rgba(10,14,35,.98),rgba(6,8,22,.99))", border:"1px solid rgba(251,191,36,.25)", boxShadow:"0 24px 80px rgba(0,0,0,.8),0 0 60px rgba(251,191,36,.08)", animation:"gal-drop-in .2s cubic-bezier(.34,1.4,.64,1) both" }}>
+                    <div className="absolute top-full left-0 mt-2 z-50 rounded-3xl overflow-hidden" style={{ minWidth:220, background:"linear-gradient(#ffffff,#ffffff)", border:"1px solid rgba(251,191,36,.25)", boxShadow:"0 24px 80px rgba(0,0,0,.8),0 0 60px rgba(251,191,36,.08)", animation:"gal-drop-in .2s cubic-bezier(.34,1.4,.64,1) both" }}>
                       <div className="px-5 py-3.5" style={{ borderBottom:"1px solid rgba(255,255,255,.05)", background:"rgba(251,191,36,.06)" }}>
                         <p className="text-[10px] font-black tracking-widest uppercase" style={{ background:"linear-gradient(90deg,#a5b4fc,#d97706)", WebkitBackgroundClip:"text", backgroundClip:"text", WebkitTextFillColor:"transparent" }}>Media Type</p>
                       </div>
@@ -916,7 +916,7 @@ export default function TripGallery() {
                     <svg className="w-3 h-3 ml-1 transition-transform duration-300" style={{ transform: categoryDropdownOpen?"rotate(180deg)":"rotate(0deg)", opacity:.5 }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7"/></svg>
                   </button>
                   {categoryDropdownOpen && (
-                    <div className="absolute top-full left-0 mt-2 z-50 rounded-3xl overflow-hidden" style={{ minWidth:220, background:"linear-gradient(160deg,rgba(10,14,35,.98),rgba(6,8,22,.99))", border:"1px solid rgba(251,191,36,.25)", boxShadow:"0 24px 80px rgba(0,0,0,.8),0 0 60px rgba(251,191,36,.08)", animation:"gal-drop-in .2s cubic-bezier(.34,1.4,.64,1) both" }}>
+                    <div className="absolute top-full left-0 mt-2 z-50 rounded-3xl overflow-hidden" style={{ minWidth:220, background:"linear-gradient(#ffffff,#ffffff)", border:"1px solid rgba(251,191,36,.25)", boxShadow:"0 24px 80px rgba(0,0,0,.8),0 0 60px rgba(251,191,36,.08)", animation:"gal-drop-in .2s cubic-bezier(.34,1.4,.64,1) both" }}>
                       <div className="px-5 py-3.5" style={{ borderBottom:"1px solid rgba(255,255,255,.05)", background:"rgba(251,191,36,.06)" }}>
                         <p className="text-[10px] font-black tracking-widest uppercase" style={{ background:"linear-gradient(90deg,#a5b4fc,#d97706)", WebkitBackgroundClip:"text", backgroundClip:"text", WebkitTextFillColor:"transparent" }}>Category</p>
                       </div>
@@ -964,7 +964,7 @@ export default function TripGallery() {
                 onClick={() => { setUserDropdownOpen((o) => !o); setTypeDropdownOpen(false); setCategoryDropdownOpen(false); }}
                 className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all duration-200"
                 style={userFilters.size > 0 ? {
-                  background: "linear-gradient(135deg,rgba(79,70,229,.6) 0%,rgba(251,191,36,.4) 100%)",
+                  background: "linear-gradient(#ffffff,#ffffff)",
                   border: "1.5px solid rgba(165,180,252,.55)",
                   color: "#e0e7ff",
                   boxShadow: "0 1px 2px rgba(28,25,23,0.08)",
@@ -1016,7 +1016,7 @@ export default function TripGallery() {
                 <div className="absolute top-full left-0 mt-2 z-50 rounded-3xl overflow-hidden"
                   style={{
                     minWidth: 300,
-                    background: "linear-gradient(160deg,rgba(10,14,35,.98) 0%,rgba(6,8,22,.99) 100%)",
+                    background: "linear-gradient(#ffffff,#ffffff)",
                     border: "1px solid rgba(251,191,36,.3)",
                     boxShadow: "0 24px 80px rgba(0,0,0,.8), 0 0 0 1px rgba(251,191,36,.1), 0 0 60px rgba(251,191,36,.1)",
                     animation: "gal-drop-in .22s cubic-bezier(.34,1.4,.64,1) both",
@@ -1235,7 +1235,7 @@ export default function TripGallery() {
                 <svg style={{ color:"#d97706", flexShrink:0 }} width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
                   <circle cx="12" cy="12" r="10"/><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4m0 4h.01"/>
                 </svg>
-                <span style={{ fontSize: 13, fontWeight: 800, color: "#a5b4fc", letterSpacing: ".04em" }}>
+                <span style={{ fontSize: 13, fontWeight: 800, color: "#57534e", letterSpacing: ".04em" }}>
                   Upload Limits
                 </span>
               </div>

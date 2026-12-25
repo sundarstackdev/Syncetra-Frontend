@@ -162,7 +162,7 @@ export default function UserChecklist() {
           </div>
           <div className="bg-amber-700/10 border border-amber-700/30 rounded-xl p-3 text-center">
             <p className="text-2xl font-bold text-amber-400">{pendingCount}</p>
-            <p className="text-[10px] text-amber-600/70 uppercase tracking-wider mt-0.5">Remaining</p>
+            <p className="text-[10px] text-stone-600 uppercase tracking-wider mt-0.5">Remaining</p>
           </div>
         </div>
       )}

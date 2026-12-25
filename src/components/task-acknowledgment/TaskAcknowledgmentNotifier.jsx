@@ -163,7 +163,7 @@ function TaskCard({ task, onResponded, onClose }) {
       <div className="flex items-center gap-2 px-4 py-2.5 border-b border-amber-800/30" style={{ background: "rgba(120,53,15,0.25)" }}>
         <span className="warn-pulse text-amber-400 text-sm">⚠️</span>
         <p className="text-xs font-bold text-amber-300 uppercase tracking-wider">Action Required</p>
-        <span className="ml-auto text-[10px] text-amber-600 bg-amber-900/40 px-2 py-0.5 rounded-full border border-amber-700/30">
+        <span className="ml-auto text-[10px] text-amber-700 bg-amber-900/40 px-2 py-0.5 rounded-full border border-amber-700/30">
           Awaiting your response
         </span>
       </div>

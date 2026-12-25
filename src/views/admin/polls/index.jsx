@@ -1072,7 +1072,7 @@ function EditPollModal({ poll, trips, onClose, onSaved, isSuperAdmin }) {
             </div>
           )}
           {!canEditOptions && (
-            <div className="rounded-lg bg-amber-950/20 border border-amber-700/30 px-3 py-2 text-xs text-amber-400/90">
+            <div className="rounded-lg bg-amber-950/20 border border-amber-700/30 px-3 py-2 text-xs text-stone-600">
               <AppIcon e="⚠" /> Option labels are locked because votes have been recorded. You
               can still edit the title, question, and poll type/trip assignment.
             </div>

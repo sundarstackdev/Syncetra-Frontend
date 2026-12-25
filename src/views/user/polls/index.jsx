@@ -364,7 +364,7 @@ function VoteSuccessOverlay({ onDone }) {
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   style={{
-                    color: "#f0abfc",
+                    color: "#57534e",
                     animation: "psLightning 1.5s ease-in-out infinite",
                   }}
                 >
@@ -1256,7 +1256,7 @@ function PollCard({ poll, userId, trips, onVoteConfirm, onView, index }) {
           </p>
         )}
         {isClosed && !hasVoted && (
-          <p className="text-xs text-amber-400/70 text-center">
+          <p className="text-xs text-stone-600 text-center">
             This poll is {poll.pollStatus} — no more votes accepted
           </p>
         )}

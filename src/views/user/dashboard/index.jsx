@@ -114,7 +114,7 @@ export default function UserDashboard() {
       {/* active alarm banner */}
       {data?.activeAlarm && (
         <div className="rounded-2xl p-4 sm:p-5 border border-red-500/80"
-          style={{ background: "linear-gradient(135deg,rgba(220,38,38,0.8),rgba(185,28,28,0.7))" }}>
+          style={{ background: "#fef2f2" }}>
           <p className="font-black text-base sm:text-lg"><AppIcon e="🚨" /> Active alarm now</p>
           <p className="text-slate-100/90 text-sm sm:text-base">{data.activeAlarm.title}</p>
           <p className="text-xs sm:text-sm text-slate-100/70 mt-1">Open the app to enter stop code</p>

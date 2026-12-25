@@ -151,14 +151,14 @@ function SponsorViewModal({ sponsor, onClose }) {
 
           {/* Name */}
           <div className="text-center">
-            <p className="text-[10px] text-amber-400/70 uppercase tracking-widest mb-1">Sponsor</p>
+            <p className="text-[10px] text-stone-600 uppercase tracking-widest mb-1">Sponsor</p>
             <p className="sp-shimmer-text text-2xl font-black">{sponsor.sponsorName}</p>
           </div>
 
           {/* Amount glow card */}
           <div className="rounded-xl p-4 text-center"
             style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.3)" }}>
-            <p className="text-[10px] text-amber-500/70 uppercase tracking-widest mb-1">Contribution Amount</p>
+            <p className="text-[10px] text-stone-600 uppercase tracking-widest mb-1">Contribution Amount</p>
             <p className="text-3xl font-black"
               style={{ color: "#b45309", textShadow: "0 1px 2px rgba(28,25,23,0.08)", animation: "countUp 0.5s cubic-bezier(0.34,1.4,0.64,1) both" }}>
               {fmt(sponsor.amount)}
@@ -280,7 +280,7 @@ export default function UserSponsors() {
                       className="sp-card-in relative rounded-2xl overflow-hidden border transition-all duration-300 hover:-translate-y-0.5"
                       style={{
                         animationDelay: `${Math.min(i, 8) * 70}ms`,
-                        background: isTop ? "linear-gradient(135deg,rgba(245,158,11,0.08),rgba(30,27,58,0.9))" : "rgba(255,255,255,0.6)",
+                        background: isTop ? "linear-gradient(#ffffff,#ffffff)" : "rgba(255,255,255,0.6)",
                         borderColor: isTop ? "rgba(245,158,11,0.35)" : "rgba(214,196,170,1)",
                         boxShadow: isTop ? "0 1px 2px rgba(28,25,23,0.08)" : "none",
                       }}

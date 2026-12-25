@@ -198,7 +198,7 @@ function SolarBurstRegPopup({ devSetupUrl, onClose }) {
             </div>
           </div>
 
-          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-amber-600/70 mb-1.5" style={{ animation: "sb-fade-up 0.5s ease 0.5s both", opacity: 0 }}>
+          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-stone-600 mb-1.5" style={{ animation: "sb-fade-up 0.5s ease 0.5s both", opacity: 0 }}>
             Registration
           </p>
           <h2 className="sb-title text-3xl font-black mb-2" style={{ animation: "sb-fade-up 0.45s ease 0.6s both" }}>
@@ -214,7 +214,7 @@ function SolarBurstRegPopup({ devSetupUrl, onClose }) {
           {devSetupUrl && (
             <div className="bg-slate-900/80 border border-amber-700/40 rounded-xl p-3 text-left mb-4"
               style={{ animation: "sb-fade-up 0.5s ease 0.82s both", opacity: 0 }}>
-              <p className="text-[10px] text-amber-400/80 uppercase tracking-widest font-semibold mb-1">DEV — Setup link</p>
+              <p className="text-[10px] text-stone-600 uppercase tracking-widest font-semibold mb-1">DEV — Setup link</p>
               <a href={devSetupUrl} className="text-xs text-cyan-400 break-all hover:text-cyan-300">{devSetupUrl}</a>
             </div>
           )}

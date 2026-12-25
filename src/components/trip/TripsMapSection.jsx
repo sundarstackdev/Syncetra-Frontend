@@ -85,11 +85,11 @@ function injectActiveSparkleCSS() {
 }
 
 const SPARK_DEFS = [
-  { anim: "tm-sp1", dur: 1.9, delay: 0,    color: "#86efac", size: 4 },
+  { anim: "tm-sp1", dur: 1.9, delay: 0,    color: "#15803d", size: 4 },
   { anim: "tm-sp2", dur: 2.0, delay: 0.28, color: "#b45309", size: 3 },
   { anim: "tm-sp3", dur: 1.8, delay: 0.55, color: "#4ade80", size: 4 },
   { anim: "tm-sp4", dur: 2.1, delay: 0.82, color: "#a3e635", size: 3 },
-  { anim: "tm-sp5", dur: 1.9, delay: 1.10, color: "#86efac", size: 5 },
+  { anim: "tm-sp5", dur: 1.9, delay: 1.10, color: "#15803d", size: 5 },
   { anim: "tm-sp6", dur: 2.0, delay: 1.38, color: "#b45309", size: 3 },
   { anim: "tm-sp7", dur: 1.8, delay: 1.65, color: "#4ade80", size: 4 },
   { anim: "tm-sp8", dur: 2.2, delay: 0.42, color: "#a3e635", size: 3 },
